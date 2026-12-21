@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Running a Keystead mining pool: a guide for pool operators</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Keystead (KSTD): a fair-launch, self-custody Layer-1 coin. Hold, send, stake, mine, trade and chat from one app, with your keys on your own device.">
+<meta property="og:title" content="Keystead: your keys, your ground">
+<meta property="og:description" content="Keystead (KSTD): a fair-launch, self-custody Layer-1 coin. Hold, send, stake, mine, trade and chat from one app, with your keys on your own device.">
+<meta property="og:image" content="https://keysteadcoin.com/assets/kstd-coin-256.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/kstd-coin-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/kstd-coin-64.png">
+<link rel="apple-touch-icon" href="/assets/kstd-coin-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0E1211}
+a{color:#E2B958}a:hover{color:#F3D58E}
+</style>
+<style>
+.live{max-width:1200px;margin:0 auto;padding:64px 24px 88px;color:#C3CAC6;font-size:17px;line-height:1.6}
+.live h1{margin:0 0 8px;font-size:44px;line-height:1.1;letter-spacing:-.02em;color:#E7EAE8}
+.live h2{margin:44px 0 14px;font-size:26px;letter-spacing:-.01em;color:#E7EAE8}
+.live h3{margin:0 0 12px;font-size:20px;color:#E7EAE8}.live h4{margin:18px 0 8px;font-size:16px;color:#E7EAE8}
+.live p{margin:0 0 14px}.lead{font-size:19px;max-width:760px}
+.live-status{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9AA39F}
+.live-warn{color:#F3D58E;background:#231D0E;border:1px solid #4A3F22;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px}
+.live-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.live-tile,.live-card,.live-box{background:#161C1A;border:1px solid #2A3330;border-radius:16px;padding:18px 20px}
+.live-tile p{margin:0}.live-label{font-size:14px;color:#9AA39F}.live-value{font-size:24px;font-weight:700;color:#E7EAE8}.live-hint{font-size:13px;color:#8C9590}
+.live-scroll{overflow-x:auto;background:#161C1A;border:1px solid #2A3330;border-radius:16px}
+.live-card .live-scroll{background:transparent;border:0;border-radius:0}
+.live-table{width:100%;border-collapse:collapse;font-size:15px}
+.live-table th{text-align:left;font-weight:500;color:#9AA39F;font-size:13px;padding:12px 16px;border-bottom:1px solid #2A3330;white-space:nowrap}
+.live-table td{padding:12px 16px;border-top:1px solid #222A27;vertical-align:middle}
+.live-table tbody tr:first-child td{border-top:0}
+.mono,.live code{font-family:'IBM Plex Mono',monospace;font-size:14px}.break{word-break:break-all}
+.live-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#2A2312;color:#E2B958;font-size:12px;font-weight:600}
+.live-search{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.live-search input{flex:1 1 320px;min-width:0;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #3A4440;background:#121716;color:#E7EAE8;font:inherit;font-size:16px}
+.live-search button,.live-btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#D9AE4E;color:#14110A;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.live-list{margin:0;padding-left:20px}.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.live a{color:#E2B958}.live a.live-btn{color:#14110A}
+.live-pre{overflow-x:auto;background:#121716;border:1px solid #2A3330;border-radius:12px;padding:14px 16px;margin:0 0 14px;line-height:1.5}
+.live-doc{max-width:900px}.live-doc .live-list li{margin:0 0 6px}.live-doc h2{scroll-margin-top:16px}
+</style>
+</head>
+<body data-page="pool-operators">
+<div style="background: #0E1211; color: #E7EAE8; font-family: 'IBM Plex Sans', system-ui, sans-serif; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #222A27">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E7EAE8">
+<img src="/assets/kstd-coin-64.png" width="34" height="34" alt="" style="display: block; border-radius: 50%">
+<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em">Keystead</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-size: 15px">
+<a href="/" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Home</a>
+<a href="/explorer" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Explorer</a>
+<a href="/pools" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Mining pools</a>
+<a href="/network" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Network</a>
+<a href="/exchanges" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Exchanges</a>
+<a href="/#roadmap" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Roadmap</a>
+<a href="/whitepaper" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Whitepaper</a>
+<a href="/download" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Download</a>
+<a href="/#join" style="background: #D9AE4E; color: #14110A; font-weight: 600; text-decoration: none; padding: 11px 18px; border-radius: 10px">Join the testnet</a>
+</nav>
+</div>
+</header>
+
+<main class="live live-doc">
+<h1 id="running-a-keystead-mining-pool-a-guide-for-pool-operators">Running a Keystead mining pool: a guide for pool operators</h1>
+<p>Keystead (KSTD) has four proof-of-work lanes: <strong>SHA-256d</strong>, <strong>Scrypt</strong>, <strong>RandomX</strong> and <strong>KawPow</strong>. This guide covers each way a pool can mine them, what works with existing pool software today, what doesn't yet, and how to pay your miners.</p>
+<p class="live-warn"><strong>Status.</strong> Keystead mainnet hasn't launched yet. Everything here runs on the public testnet, release 0.2.5 or later (the JSON-RPC compatibility in §8, <code>--rpc-bind</code>, and looking a block up by the hash you mined are new in it). Testnet coins have no value. Mainnet values (ports, address prefix) are given for planning; they apply from launch. Parts marked "planned" don't exist yet, and nothing here promises a date.</p>
+<p>The exact consensus rules are in Keystead's multi-algo specification (<code>docs/spec/multi-algo.md</code> in the source), with the chain ID in ADR 0055, Monero merged mining in ADR 0071 and the block id in ADR 0114. The official pool's own rules are in <code>docs/design/merged-mining-pool.md</code>.</p>
+<h2 id="1-four-lanes-five-routes">1. Four lanes, five routes</h2>
+<p>Each lane targets a quarter of blocks, with its own difficulty retargeted every block. One block arrives about every 60 seconds overall, so each lane gets <strong>one block about every 4 minutes</strong>. Native and merged blocks on a lane share its difficulty and its quarter.</p>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Route</th><th>Lane</th><th>Software</th><th>Status</th></tr></thead><tbody><tr><td>§3. Merged under a real parent</td><td>SHA-256d (Bitcoin parent), Scrypt (Litecoin parent)</td><td>Stock merged-mining pool software, as for Namecoin or Dogecoin</td><td>Works on the testnet. KSTD payouts need your own tool (§7).</td></tr><tr><td>§4. Standalone, with a dummy parent</td><td>SHA-256d, Scrypt</td><td>Your own parent builder, or stock software adapted to it</td><td>Works: the testnet accepts these blocks all the time.</td></tr><tr><td>§5. Monero merged mining</td><td>RandomX</td><td>Stock P2Pool with <code>--merge-mine</code></td><td>Built in the node, <strong>not yet run live</strong> against P2Pool.</td></tr><tr><td>§6. Native RandomX</td><td>RandomX (CPU)</td><td><code>kstd-pool</code></td><td>Third-party mode <strong>planned</strong>, not available yet.</td></tr><tr><td>§6. Native KawPow</td><td>KawPow (GPU)</td><td><code>kstd-pool</code></td><td>Third-party mode <strong>planned</strong>, not available yet.</td></tr></tbody></table></div>
+<ul class="live-list"><li>No lane may produce more than 40% of the last 100 blocks once at least three lanes are active. Blocks that would break this are invalid. The node's templates respect the rule for you (§3.2, item 3).</li><li>On SHA-256d and Scrypt, Keystead checks only that the parent header's work meets <strong>Keystead's</strong> target. It never checks the parent block's own validity, version bits or chain ID. That is why a dummy parent (§4) works.</li><li>ASICs hash 80-byte headers. Keystead's own header is 217 bytes, so ASICs mine Keystead only through AuxPoW, under a real parent or a dummy one.</li></ul>
+<h2 id="2-running-the-node">2. Running the node</h2>
+<p>Every route needs <code>kstd-node</code>, the Keystead full node. Your pool software talks to it over JSON-RPC.</p>
+<div class="live-scroll"><table class="live-table"><thead><tr><th></th><th>Mainnet (from launch)</th><th>Testnet</th></tr></thead><tbody><tr><td>Start with</td><td><code>kstd-node</code></td><td><code>kstd-node --network testnet</code></td></tr><tr><td>P2P port</td><td>19333</td><td>29333</td></tr><tr><td>RPC port</td><td>19332 (on 127.0.0.1)</td><td>29332 (on 127.0.0.1)</td></tr><tr><td>Address prefix</td><td><code>kstd1…</code></td><td><code>tkstd1…</code></td></tr></tbody></table></div>
+<p><strong>Node options for pools:</strong></p>
+<ul class="live-list"><li><code>--rpc-password-file &lt;file&gt;</code>: a fixed RPC password, at least 32 printable characters on one line. The node accepts it as the password of HTTP Basic auth with <strong>any user name</strong>, which is what merged-mining pool software sends, or as <code>Authorization: Bearer &lt;password&gt;</code>.<ul class="live-list"><li>Without it, the node writes a fresh token to <code>.cookie</code> in its data folder at each start; use that as a Bearer token.</li></ul></li><li><code>--auxpow-algo sha256d|scrypt</code>: the lane used when a call doesn't name one (Dogecoin's <code>createauxblock &lt;address&gt;</code> and Namecoin's <code>getauxblock</code>). Default <code>sha256d</code>. Set <code>scrypt</code> for a Litecoin-parent pool.</li><li><code>--aux-address &lt;address&gt;</code>: the KSTD address that <code>getauxblock</code> (no parameters) pays. The node holds no key for it. Without this option, use <code>createauxblock &lt;address&gt;</code>.</li></ul>
+<p><strong>The RPC listens on 127.0.0.1 by default.</strong> Run the pool software on the same host as the node, or reach it through an SSH tunnel or similar. Don't expose it with a proxy.</p>
+<p>If the pool software runs on another machine of a <strong>private network</strong>, the node can also serve the RPC on one private address, by explicit opt-in:</p>
+<pre class="live-pre"><code>kstd-node --rpc-bind 10.0.0.5 --rpc-allow 10.0.0.0/24 --rpc-password-file /path/to/rpc-password</code></pre>
+<ul class="live-list"><li><code>--rpc-bind &lt;IP&gt;</code>: one private address of this machine (in 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10 or fc00::/7), on the same RPC port. The node refuses 0.0.0.0, <code>::</code> and public addresses. The RPC stays on 127.0.0.1 as well.</li><li><code>--rpc-allow &lt;network&gt;</code>: who may connect, as <code>10.0.0.0/24</code> or one address; give it more than once for several. Required, and it must lie inside the private ranges. Connections from anywhere else are closed before anything is read.</li><li><code>--rpc-password-file</code> is required with it.</li></ul>
+<p class="live-warn"><strong>Warning.</strong> The RPC is plain HTTP. The password crosses the network unencrypted, and whoever has it controls the node. Use <code>--rpc-bind</code> only on a private network you control, or over a VPN (WireGuard, Tailscale). Never forward the RPC port from the internet.</p>
+<p>There is no <code>blocknotify</code> and no long polling: pools poll the node (§3.1).</p>
+<h2 id="3-sha-256d-and-scrypt-merged-under-a-real-parent">3. SHA-256d and Scrypt, merged under a real parent</h2>
+<p>Keystead uses the same AuxPoW format as Namecoin and Dogecoin. A pool that already merge-mines either of them, through <code>createauxblock</code>/<code>submitauxblock</code> or <code>getauxblock</code>, adds Keystead as one more aux chain. Your miners keep mining Bitcoin or Litecoin as before.</p>
+<h3 id="3-1-what-to-configure">3.1 What to configure</h3>
+<ul class="live-list"><li><strong>The node:</strong> <code>kstd-node</code> with <code>--rpc-password-file</code>, and <code>--auxpow-algo scrypt</code> on a Litecoin-parent pool (§2).</li><li><strong>The aux chain entry</strong> in your pool software:<ul class="live-list"><li>RPC <code>127.0.0.1:19332</code> on mainnet, <code>127.0.0.1:29332</code> on the testnet;</li><li>the password from your file, with any user name;</li><li>chain ID <code>0x4B53</code> (19283);</li><li>your KSTD payout address (<code>kstd1…</code>, or <code>tkstd1…</code> on the testnet).</li></ul></li><li><strong>The aux merkle tree:</strong> at least 8 slots. Keystead's slot is 5 at tree size 8 and nonce 0 (§10). Check the slots of every other chain you merge; there's no registry of chain IDs.</li><li><strong>Polling:</strong> ask for a new aux block every few seconds, and at once when <code>previousblockhash</code> changes. Keystead's tip moves about once a minute, much more often than Bitcoin's or Litecoin's.</li></ul>
+<h3 id="3-2-four-things-that-differ-from-namecoin-and-dogecoin">3.2 Four things that differ from Namecoin and Dogecoin</h3>
+<p>Stock software won't handle these by itself. Each needs a setting, a small patch or an operating procedure.</p>
+<ol class="live-list"><li><strong>The hash you mine is not the block id.</strong> <code>createauxblock</code> gives a <code>hash</code> to commit to: the double SHA-256 of the 217-byte Keystead header. Keystead's block id also covers the proof (ADR 0114), so it is known only once the block exists, and it differs from that hash.<ul class="live-list"><li><strong>Look your block up by the hash you mined:</strong> <code>getblock &lt;hash from createauxblock&gt;</code> finds it for about a week of blocks (10,080) after it was mined. The reply's <code>hash</code> is the block id and <code>aux_hash</code> is the hash you mined.</li><li><strong>Don't</strong> decide a block is orphaned by comparing <code>getblockhash &lt;height&gt;</code> with the hash you mined: they never match, so every Keystead block would look orphaned.</li></ul></li><li><strong>Stakers can cancel a block's coinbase.</strong> The next block carries five stakers' votes on yours. If at least three of them reject it, for example because it was withheld or built on a minority fork, all of its transactions are cancelled, <strong>its coinbase included</strong>. The block stays in the chain but pays nothing.<ul class="live-list"><li>Before crediting, check that <code>transactions_cancelled</code> is <code>false</code>, and wait 100 confirmations (§3.4).</li><li>Nothing like this exists on Namecoin or Dogecoin.</li></ul></li><li><strong>The node may refuse a template for a while.</strong> <code>createauxblock</code> then answers with an error (code -1) instead of a block:<ul class="live-list"><li><code>waiting for stake votes on the latest block (n of 3 so far)</code>: the next block needs at least three votes on the tip, and they haven't arrived yet;</li><li><code>algorithm n has 40 of the last 100 blocks while the cap is in force; wait, or mine another</code>: this lane has its full share for now.</li><li><strong>Retry a few seconds later. Don't disable the aux chain</strong> on these errors, as some software does after repeated failures.</li></ul></li><li><strong>The node has no wallet.</strong> It can't pay your miners: there is no <code>sendmany</code>, <code>getbalance</code>, <code>validateaddress</code>, <code>gettransaction</code> or <code>getnewaddress</code>. See §7.<ul class="live-list"><li>Payment processors that call <code>validateaddress</code> on payout addresses will fail against the node. Keystead addresses are bech32: <code>kstd1…</code> on mainnet, <code>tkstd1…</code> on the testnet.</li></ul></li></ol>
+<p>Everything else is as on Namecoin: JSON-RPC ids and batches, <code>false</code> for a refused proof, error -8 for an unknown hash (§8).</p>
+<h3 id="3-3-example-calls">3.3 Example calls</h3>
+<p>With <code>curl</code>, on the testnet, the password in the file <code>rpc-password</code>:</p>
+<pre class="live-pre"><code>curl -s --user pool:$(cat rpc-password) \
+  --data-binary &#x27;{&quot;id&quot;:1,&quot;method&quot;:&quot;createauxblock&quot;,&quot;params&quot;:[&quot;tkstd1…&quot;,&quot;scrypt&quot;]}&#x27; \
+  http://127.0.0.1:29332/
+
+curl -s --user pool:$(cat rpc-password) \
+  --data-binary &#x27;{&quot;id&quot;:2,&quot;method&quot;:&quot;submitauxblock&quot;,&quot;params&quot;:[&quot;&lt;hash&gt;&quot;,&quot;&lt;auxpow hex&gt;&quot;]}&#x27; \
+  http://127.0.0.1:29332/
+
+curl -s --user pool:$(cat rpc-password) \
+  --data-binary &#x27;{&quot;id&quot;:3,&quot;method&quot;:&quot;getblock&quot;,&quot;params&quot;:[&quot;&lt;hash from createauxblock&gt;&quot;]}&#x27; \
+  http://127.0.0.1:29332/</code></pre>
+<p>Or with <code>kstd-cli</code>, which finds the node's token by itself: <code>kstd-cli --network testnet createauxblock tkstd1… scrypt</code>.</p>
+<h3 id="3-4-when-to-credit-a-block">3.4 When to credit a block</h3>
+<p><strong>Wait 100 blocks (about 100 minutes) before crediting a block, then check:</strong></p>
+<ol class="live-list"><li><code>getblock &lt;hash you mined&gt;</code> shows <code>confirmations</code> of at least 100. It is 1 for the tip block, as in Bitcoin, and −1 once the block is off the active chain (orphaned);</li><li>it shows <code>transactions_cancelled: false</code>.</li></ol>
+<p>Why both:</p>
+<ul class="live-list"><li><strong>Coinbase maturity is 100 blocks.</strong> Keystead coinbase outputs can't be spent until then, as in Bitcoin.</li><li><strong>Cancellation</strong> (§3.2, item 2) is decided in the very next block, well within the 100.</li><li>Keystead also has finality checkpoints, which wallets show as "Final". Pools don't need to wait for them: 100 blocks and the two checks above are enough.</li></ul>
+<h2 id="4-standalone-with-a-dummy-parent">4. Standalone, with a dummy parent</h2>
+<p>Keystead never checks that a parent block belongs to any real chain. A pool can build its own parent: a Bitcoin-format coinbase and 80-byte header that carry only Keystead's commitment. ASICs hash it as usual, through standard Bitcoin stratum, and the pool submits any header whose hash meets Keystead's target. The miners earn KSTD only, as there's no parent coin.</p>
+<h3 id="4-1-what-consensus-checks">4.1 What consensus checks</h3>
+<p>For an AuxPoW block, a node checks only:</p>
+<ol class="live-list"><li>the parent coinbase's double SHA-256, through <code>coinbase_branch</code> at index 0, gives the parent header's merkle root (bytes 36 to 67);</li><li>the chain tree: <code>chain_branch</code> from Keystead's leaf at <code>chain_index</code> gives the root <code>R</code>;</li><li>the marker <code>fa be 6d 6d</code> appears exactly once in the coinbase's first input script, immediately before <code>R</code> (byte-reversed), followed by the tree size and nonce, and the size matches the branch;</li><li><code>chain_index</code> is Keystead's slot for that size and nonce (§10);</li><li>the parent header's work meets Keystead's target, read as a little-endian number: double SHA-256 of the 80 bytes on SHA-256d, scrypt (N=1024, r=1, p=1) on Scrypt;</li><li>the proof's <code>parent_hash</code> field is zero (the node's <code>submitauxblock</code> sets it for you), and the Keystead header's own nonce is zero (the node's template has it so);</li><li>the whole proof is at most 101,000 bytes.</li></ol>
+<p>Nothing else is checked: not the parent's version, previous-block field, time, bits, chain ID or outputs, nor the coinbase's input outpoint.</p>
+<h3 id="4-2-building-the-parent">4.2 Building the parent</h3>
+<p><strong>The coinbase</strong> is a Bitcoin transaction in non-witness serialization, with at least one input:</p>
+<ul class="live-list"><li>version <code>01000000</code>, one input with any outpoint (all zeros and index <code>ffffffff</code>, as a real coinbase, is the usual choice);</li><li>the input script, in this order:<ul class="live-list"><li>optionally a height push, as BIP34 (not checked);</li><li>the marker <code>fabe6d6d</code>;</li><li>the aux root <code>R</code>, byte-reversed;</li><li>the tree size, u32 little-endian (<code>08000000</code> for 8 slots);</li><li>the tree nonce, u32 little-endian (<code>00000000</code>);</li><li>then anything else you need: extranonce space for your stratum, a pool tag. Keep the whole script within Bitcoin's 100 bytes if ASICs or stock stratum code must handle it;</li></ul></li><li>one output, for example 0 value to <code>OP_RETURN</code> (<code>6a</code>), since it pays nothing anywhere.</li></ul>
+<p><strong>The aux tree</strong> with Keystead alone: 8 slots, Keystead's leaf in slot 5, zeros in the other seven. The leaf is the <code>hash</code> from <code>createauxblock</code> reversed back to the hash function's byte order. <code>R</code> is that tree's root, hashed as Bitcoin's merkle tree (double SHA-256 of each pair).</p>
+<p><strong>The header,</strong> 80 bytes, Bitcoin format:</p>
+<ul class="live-list"><li>version: any (<code>0x20000000</code> with a version-rolling mask is a common choice);</li><li>previous block: any 32 bytes;</li><li>merkle root: the coinbase's double SHA-256, when the coinbase is the only transaction (empty <code>coinbase_branch</code>);</li><li>time and bits: any; Keystead's target, from <code>createauxblock</code>'s <code>target</code>, is what counts;</li><li>nonce: whatever the miner finds.</li></ul>
+<p><strong>The proof</strong> you submit with <code>submitauxblock</code> is Namecoin's serialization (§9): the coinbase, 32 zero bytes, an empty coinbase branch (<code>00</code>), index <code>00000000</code>, the three-hash chain branch, <code>chain_index</code> 5, the header.</p>
+<h3 id="4-3-a-live-example">4.3 A live example</h3>
+<p>Testnet block <strong>29701</strong>, on the Scrypt lane, has a dummy parent built this way:</p>
+<ul class="live-list"><li>block id <code>3984f95fc1c448db7b6c90836e8bb8b95493f31e16d60fd0bcb61e73c743548d</code>;</li><li>the hash that was mined (<code>aux_hash</code>) <code>8ef9f6f21cd2ee98feec9907826e085bec0623892ab1730518dad0eea4e9f7bd</code>;</li><li>tree size 8, tree nonce 0, slot 5; an empty coinbase branch.</li></ul>
+<p>Parent header (80 bytes; bits <code>1d00ffff</code>, which nobody checks):</p>
+<pre class="live-pre"><code>00000020a5d39e287bd18fd4040650536712687d4d84be09f72055888f3dbc655fadf9d3
+a419769c37500010d00356b167969b78a472c87e3309a3d31ff8e0261d55f35bc2e2226b
+ffff001d001c6d24</code></pre>
+<p>Parent coinbase, spaced by field (the input's outpoint is 32 zero bytes, shortened here):</p>
+<pre class="live-pre"><code>01000000 01 0000…0000 ffffffff
+42 020574 fabe6d6d 6b341efeda1cbca300521be3eaf0baeb30640a47e1afb24420b4bba131ff5fba
+   08000000 00000000 0000000367000000 2f6b7374642d706f6f6c2f
+ffffffff 01 0000000000000000 01 6a 00000000</code></pre>
+<p>In the script: a height push (29701), the marker, <code>R</code> reversed, size 8, nonce 0, eight bytes of extranonce, and the pool tag <code>/kstd-pool/</code>. The coinbase hashes to the header's merkle root, and the header's scrypt hash, read little-endian, is <code>000000031d4b…</code>, below the lane's target at that height.</p>
+<h2 id="5-monero-merged-mining-through-p2pool">5. Monero merged mining through P2Pool</h2>
+<p>RandomX blocks can carry a Monero merged-mining proof instead of native work. Keystead follows the tag convention P2Pool and Tari use, so stock P2Pool can merge-mine it (ADR 0071).</p>
+<p class="live-warn"><strong>Not yet run live.</strong> The node side is built and tested against real P2Pool blocks, but no live P2Pool has merge-mined Keystead on the testnet yet. Treat this route as untested until a release says otherwise.</p>
+<ul class="live-list"><li><strong>The node</strong> serves P2Pool's three calls (<code>merge_mining_get_chain_id</code>, <code>merge_mining_get_aux_block</code>, <code>merge_mining_submit_solution</code>) on a separate listener, off unless asked for: <code>kstd-node --network testnet --merge-mining-rpc 127.0.0.1:&lt;port&gt;</code></li><li><strong>P2Pool</strong> takes the node's listener and your KSTD address through its <code>--merge-mine</code> option, next to your usual Monero options. The form of that option differs between P2Pool versions: <strong>check your version's help</strong> (<code>--help</code>) for it.</li><li><strong>The listener takes no token</strong>, because P2Pool can't send one. Only a loopback address is accepted. Another address needs <code>--merge-mining-insecure</code>, and then anyone who can reach it can fetch templates and submit solutions. Prefer P2Pool on the same host, or an SSH tunnel.</li><li><strong>A reverse proxy</strong> on the node's host in front of the listener? Add <code>--no-mm-local-exempt</code>, so forwarded callers don't share the local P2Pool's exemption from the shared limits.</li><li>The KSTD from a merge-mined block goes to the address that P2Pool node was given. P2Pool doesn't split it among its miners.</li><li>Centralized Monero pools would need new code: a tag in their miner transaction and these three calls. A proxy for XMRig with solo monerod is planned, not built.</li></ul>
+<h2 id="6-native-randomx-and-kawpow">6. Native RandomX and KawPow</h2>
+<p><strong>Stock Monero and Ravencoin pool software can't mine native Keystead.</strong> The node's template (<code>getblocktemplate &lt;address&gt; randomx|kawpow</code>) is a whole block in hex, with Keystead's own 217-byte header:</p>
+<ul class="live-list"><li>the nonce is a u64 at offset 177; <code>extra</code> (32 bytes, offset 185) holds the RandomX seed, or KawPow's mix;</li><li>the pool patches the nonce (and the mix) and sends the whole block back with <code>submitblock &lt;block hex&gt;</code>;</li><li>addresses are bech32, and there is no wallet RPC (§7).</li></ul>
+<p>Per lane:</p>
+<ul class="live-list"><li><strong>RandomX:</strong> stock XMRig and Monero pool software work on Monero's block-hashing blob, whose layout doesn't match Keystead's header: the nonce isn't where XMRig writes it. Keystead's own miners (the wallet and <code>kstd-miner</code>) mine RandomX through Keystead's stratum.</li><li><strong>KawPow:</strong> stock GPU miners see only the header hash, seed hash, target and height, so they could work behind a stratum server that understands Keystead. Keystead's KawPow header hash is the double SHA-256 of the header with nonce and <code>extra</code> zeroed, <strong>not byte-reversed</strong> (unlike Ravencoin), and the epoch is the Keystead height divided by 7,500.</li></ul>
+<p><strong>The planned route for both lanes is Keystead's own pool server,</strong> <code>kstd-pool</code>. A third-party mode is planned; it isn't available yet:</p>
+<ul class="live-list"><li>your own pool fee, default 0, paid to your own fee address;</li><li>the consensus outputs, 0.5% to Keystead's dev fund and 0.5% to its liquidity-pool fund, are always in the block: the node's template builds them, whoever runs the pool;</li><li>the official Keystead pool's extra 1% fee is its own off-chain rule and doesn't apply to third-party pools.</li></ul>
+<p>Today <code>kstd-pool</code> runs on regtest and the testnet only, with the official pool's fee fixed in. Keystead's own miners connect only to the official pool (<code>kstd-miner</code>), or, from the wallet, to plain stratum pools on test networks. Mining other pools on mainnet needs wallet and miner changes that aren't released yet.</p>
+<h2 id="7-payouts">7. Payouts</h2>
+<p><strong>Today the node has no wallet RPC, and stock pool software can't pay KSTD by itself.</strong> It has no <code>sendmany</code>, <code>getbalance</code>, <code>validateaddress</code> or <code>gettransaction</code>. Your block rewards arrive at the address you gave the node; paying your miners from there is up to you:</p>
+<ul class="live-list"><li>the Keystead desktop wallet can send to many addresses, by hand;</li><li><code>kstd-pool pay</code> pays from <code>kstd-pool</code>'s own ledger, so it serves only <code>kstd-pool</code> (test networks today).</li></ul>
+<p><strong>Planned: a standalone KSTD payout service</strong> with a Bitcoin-compatible subset of the wallet RPC (<code>sendmany</code>, <code>getbalance</code>, <code>validateaddress</code>, <code>gettransaction</code>), so stock pool software can pay KSTD unchanged. It isn't available yet, and has no release date.</p>
+<p>Whatever pays out:</p>
+<ul class="live-list"><li>credit only blocks that pass §3.4 (100 confirmations, not cancelled);</li><li>keep the payout key offline or in a separate, locked-down service, never on the stratum host.</li></ul>
+<h2 id="8-the-auxpow-rpc">8. The AuxPoW RPC</h2>
+<p>JSON-RPC over HTTP, as Bitcoin, Namecoin and Dogecoin serve it:</p>
+<ul class="live-list"><li>Requests are <code>POST /</code> with a JSON body <code>{&quot;method&quot;: &quot;...&quot;, &quot;params&quot;: [...], &quot;id&quot;: ...}</code>.</li><li>Replies are <code>{&quot;result&quot;: ..., &quot;error&quot;: null, &quot;id&quot;: ...}</code> with HTTP 200, or <code>{&quot;result&quot;: null, &quot;error&quot;: {&quot;code&quot;: n, &quot;message&quot;: &quot;...&quot;}, &quot;id&quot;: ...}</code> with HTTP 400. Each reply carries its request's <code>id</code>.</li><li><strong>Batches:</strong> a JSON array of up to 16 calls is answered with HTTP 200 by an array of replies in the same order, each with its own <code>id</code>, and its own <code>error</code> if that call failed.</li></ul>
+<h3 id="8-1-createauxblock-address-algo">8.1 <code>createauxblock &lt;address&gt; [algo]</code></h3>
+<p>Dogecoin's form. Builds a block paying <code>address</code> and keeps it for a proof.</p>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Param</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>address</code></td><td>string</td><td>Your KSTD payout address (<code>kstd1…</code> on mainnet, <code>tkstd1…</code> on testnet)</td></tr><tr><td><code>algo</code></td><td>string, optional</td><td><code>&quot;sha256d&quot;</code> or <code>&quot;scrypt&quot;</code>. Omitted: the node's <code>--auxpow-algo</code></td></tr></tbody></table></div>
+<p>Reply:</p>
+<pre class="live-pre"><code>{
+  &quot;hash&quot;: &quot;9c2e…(64 hex)&quot;,
+  &quot;chainid&quot;: 19283,
+  &quot;algo&quot;: &quot;sha256d&quot;,
+  &quot;previousblockhash&quot;: &quot;00a1…(64 hex)&quot;,
+  &quot;coinbasevalue&quot;: 494360211,
+  &quot;bits&quot;: &quot;1c09a3f1&quot;,
+  &quot;height&quot;: 29510,
+  &quot;target&quot;: &quot;0000…(64 hex)&quot;,
+  &quot;_target&quot;: &quot;0000…(64 hex)&quot;
+}</code></pre>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>hash</code></td><td>What to commit to in the aux merkle tree, <strong>byte-reversed</strong> as Namecoin and Dogecoin show it. Reverse it to get the leaf (§10). It's the double SHA-256 of the 217-byte Keystead header. It is <strong>not</strong> the final block id (§3.2).</td></tr><tr><td><code>chainid</code></td><td><code>19283</code> = <code>0x4B53</code> ("KS"). The same on every network.</td></tr><tr><td><code>algo</code></td><td>The lane this block is for.</td></tr><tr><td><code>previousblockhash</code></td><td>The tip it builds on, byte-reversed as <code>hash</code> is.</td></tr><tr><td><code>coinbasevalue</code></td><td>What the block pays <strong>your</strong> address, in base units (1 KSTD = 100,000,000). Excludes the protocol's dev-fund and liquidity-pool outputs, which the node adds.</td></tr><tr><td><code>bits</code></td><td>Keystead's compact target for this lane, 8 hex digits.</td></tr><tr><td><code>height</code></td><td>The height the block would have.</td></tr><tr><td><code>target</code>, <code>_target</code></td><td>The full 256-bit target, little-endian hex (Dogecoin's <code>_target</code> name included for software that expects it). The parent header's hash, read as a little-endian number, must be at or below it.</td></tr></tbody></table></div>
+<p>The node may refuse with an error for a while (§3.2, item 3): retry.</p>
+<h3 id="8-2-submitauxblock-hash-auxpow">8.2 <code>submitauxblock &lt;hash&gt; &lt;auxpow&gt;</code></h3>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Param</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>hash</code></td><td>string</td><td>The <code>hash</code> from <code>createauxblock</code>, exactly as returned (byte-reversed)</td></tr><tr><td><code>auxpow</code></td><td>string</td><td>The AuxPoW, hex, in Namecoin's serialization (§9)</td></tr></tbody></table></div>
+<p>Reply, as Namecoin's and Dogecoin's:</p>
+<ul class="live-list"><li><code>true</code>: the block was accepted.</li><li><code>false</code>: the proof or the block was refused. The reason is written to the node's log.</li><li>An error (code -8, <code>block hash unknown or expired</code>) if the node never handed out that hash or has dropped it since (§8.4). Malformed parameters are also an error.</li></ul>
+<h3 id="8-3-getauxblock-namecoin-s-form">8.3 <code>getauxblock</code> (Namecoin's form)</h3>
+<ul class="live-list"><li><strong>No parameters:</strong> same as <code>createauxblock &lt;--aux-address&gt; &lt;--auxpow-algo&gt;</code>, same reply. If the node was started without <code>--aux-address</code>, it refuses and says so.</li><li><strong>With a hash and a proof,</strong> <code>getauxblock &lt;hash&gt; &lt;auxpow&gt;</code>: same as <code>submitauxblock</code>.</li></ul>
+<h3 id="8-4-kept-blocks">8.4 Kept blocks</h3>
+<ul class="live-list"><li>Each block from <code>createauxblock</code> is kept until a proof for it is accepted or <strong>the tip moves</strong>. When a new Keystead block arrives, every kept block is dropped, and a late proof gets the <code>block hash unknown or expired</code> error.</li><li>The node keeps at most 16 blocks per payout address and 48 in all. The oldest of an address's blocks makes room for its newest, so one pool can't push out another's work.</li></ul>
+<h3 id="8-5-other-calls-a-pool-uses">8.5 Other calls a pool uses</h3>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Call</th><th>Use</th></tr></thead><tbody><tr><td><code>getblockcount</code></td><td>Current height</td></tr><tr><td><code>getbestblockhash</code></td><td>Current tip's block id</td></tr><tr><td><code>getblockhash &lt;height&gt;</code></td><td>Block id at a height on the active chain</td></tr><tr><td><code>getblock &lt;hash&gt;</code></td><td>A block, by its id <strong>or</strong> by the <code>hash</code> <code>createauxblock</code> gave you (§3.2): <code>hash</code> (its id), <code>height</code>, <code>confirmations</code>, <code>in_active_chain</code>, <code>aux_hash</code>, <code>algo</code>, <code>txids</code>, <code>transactions_cancelled</code>, and the raw <code>hex</code></td></tr><tr><td><code>getblockchaininfo</code></td><td>Sync state</td></tr><tr><td><code>getblocktemplate &lt;address&gt; [algo]</code>, <code>submitblock &lt;hex&gt;</code></td><td>Native mining (§6)</td></tr></tbody></table></div>
+<h2 id="9-the-auxpow-format">9. The AuxPoW format</h2>
+<p>Exactly Namecoin's serialization (as in Namecoin's and Dogecoin's <code>CAuxPow</code>):</p>
+<pre class="live-pre"><code>parent_coinbase   Bitcoin transaction, no witness data (at most 100,000 bytes)
+parent_hash       32 bytes (ignored; the node stores it as zero)
+coinbase_branch   compact-size count, then 32-byte hashes (at most 32)
+coinbase_index    u32 LE, must be 0
+chain_branch      compact-size count, then 32-byte hashes (at most 30)
+chain_index       u32 LE
+parent_header     80 bytes, Bitcoin header format</code></pre>
+<p>Valid when:</p>
+<ol class="live-list"><li><strong>Parent coinbase.</strong> It has at least one input. <code>coinbase_branch</code> links its double SHA-256 to <code>parent_header</code>'s merkle root, with Bitcoin's merkle rules. A coinbase serialized with the segwit marker is refused: send it without witness data.</li><li><strong>Chain tree.</strong> <code>chain_branch</code> links the leaf (§10) to the aux merkle root <code>R</code>, with the same merkle rules, and <code>chain_index &lt; 2^len(chain_branch)</code>.</li><li><strong>Marker.</strong> In the first input's script, the <strong>first</strong> occurrence of <code>R</code> written in reverse byte order follows the 4-byte marker <code>fa be 6d 6d</code>. The marker appears nowhere else in the script. After <code>R</code> come <code>size</code> (u32 LE) and <code>nonce</code> (u32 LE), with <code>size == 2^len(chain_branch)</code>. The old marker-less form isn't accepted.</li><li><strong>Slot.</strong> <code>chain_index</code> equals Keystead's slot (§10).</li><li><strong>Work.</strong> The parent header's hash meets Keystead's target, read as a <strong>little-endian</strong> number: double SHA-256 of the 80 bytes on the SHA-256d lane, scrypt (N=1024, r=1, p=1, as Litecoin) on the Scrypt lane.</li></ol>
+<p>The whole proof may be at most 101,000 bytes.</p>
+<h2 id="10-the-aux-merkle-tree-and-the-slot">10. The aux merkle tree and the slot</h2>
+<p><strong>The leaf</strong> is the reverse of the <code>hash</code> that <code>createauxblock</code> returned: the double SHA-256 of the Keystead header in the byte order the hash function produces. Pool software that already handles Namecoin or Dogecoin reverses it this way.</p>
+<p><strong>The slot</strong> is Namecoin's <code>getExpectedIndex</code>, with chain ID <code>0x4B53</code>:</p>
+<pre class="live-pre"><code>r = nonce * 1103515245 + 12345      (mod 2^32)
+r = r + 0x4B53                      (mod 2^32)
+r = r * 1103515245 + 12345          (mod 2^32)
+slot = r mod size</code></pre>
+<p><strong>Use a tree of at least 8 slots.</strong> Keystead's consensus accepts any power-of-two size, a one-slot tree included, but in trees of 2 or 4 slots Keystead's slot collides with other merge-mined chains for <strong>every</strong> nonce, and changing the nonce can't fix it (ADR 0055):</p>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Tree size</th><th>2</th><th>4</th><th>8</th><th>16</th><th>32</th><th>64</th></tr></thead><tbody><tr><td>Keystead's slot at nonce 0</td><td>1</td><td>1</td><td>5</td><td>5</td><td>21</td><td>21</td></tr><tr><td>Chains always colliding with it</td><td>Namecoin (1), Pepecoin (63), ESF (1,175)</td><td>Pepecoin (63), ESF (1,175)</td><td>none known</td><td>none known</td><td>none known</td><td>none known</td></tr></tbody></table></div>
+<p>Two chains collide for every nonce exactly when their chain IDs are equal modulo the tree size. From 8 slots up, Keystead's slot is distinct from Namecoin (1), Dogecoin (98), Syscoin (16), Myriadcoin (90), Pepecoin (63), Bellscoin (16), Elastos (1,224) and Fractal Bitcoin (0x2024). There's no registry of chain IDs, so check any other chain you merge before you add it.</p>
+<h2 id="11-testing-on-the-testnet">11. Testing on the testnet</h2>
+<p>Use release 0.2.5 or later. The testnet uses the same chain ID and the same calls as mainnet will.</p>
+<ol class="live-list"><li><strong>Download the node</strong> (and <code>kstd-cli</code>) from <a href="https://keysteadcoin.com/download">https://keysteadcoin.com/download</a>, the "Command-line tools" section:<ul class="live-list"><li>Linux: <code>https://updates.keysteadcoin.com/testnet/binaries/linux/kstd-node</code> and <code>.../linux/kstd-cli</code></li><li>Windows: <code>https://updates.keysteadcoin.com/testnet/binaries/kstd-node.exe</code> and <code>.../kstd-cli.exe</code></li></ul></li><li><strong>Verify them</strong> before running. Each file has a minisign signature at the same URL plus <code>.minisig</code>:<br><code>minisign -Vm kstd-node -P RWRiF1DIeqXYPqPZHOcHmLhf85Onbs+cQD9D7N4wreFraIq5zrxFRHdk</code><br>It must say <em>Signature and comment signature verified</em>. The release's hashes are in <a href="https://updates.keysteadcoin.com/testnet/SHA256SUMS">https://updates.keysteadcoin.com/testnet/SHA256SUMS</a> (signed the same way).</li><li><strong>Start the node</strong> and let it sync (a few minutes):<br><code>kstd-node --network testnet --rpc-password-file /path/to/rpc-password --auxpow-algo sha256d</code><br>It finds the testnet's seed servers by itself. <code>kstd-cli --network testnet getblockchaininfo</code> shows progress.</li><li><strong>Get a testnet address.</strong> In the Keystead wallet (testnet build, same download page), open Receive. Or on a server: <code>kstd-keytool new-key --network testnet --out pool.secret</code> prints a <code>tkstd1…</code> address and writes its secret key to <code>pool.secret</code>.</li><li><strong>Point your merge-mining at it</strong> as an extra aux chain: RPC <code>127.0.0.1:29332</code>, the password from your file (any user name), chain ID <code>0x4B53</code>, a tree of at least 8 slots.</li><li><strong>Check it works:</strong><ul class="live-list"><li><code>createauxblock &lt;your tkstd1 address&gt; sha256d</code> returns a block, <code>chainid</code> 19283;</li><li>once your parent work meets the target, <code>submitauxblock</code> returns <code>true</code> and <code>getblockcount</code> goes up by one;</li><li><code>getblock &lt;the hash you mined&gt;</code> finds it, and the block appears at <a href="https://keysteadcoin.com/explorer">https://keysteadcoin.com/explorer</a> and on <a href="https://keysteadcoin.com/pools">https://keysteadcoin.com/pools</a> under the lane.</li></ul></li></ol>
+<p><strong>About testnet difficulty.</strong> The parent can be any chain on the lane's algorithm (Bitcoin mainnet, testnet or signet) or a dummy parent (§4), because Keystead checks only the parent header's work against its own target. That target follows the testnet's own hashrate on the lane, set by whoever is mining it at the time. The live figures are on the pools page. On the SHA-256d and Scrypt lanes it takes real ASIC hashrate today: a CPU won't find a block in any useful time.</p>
+<h2 id="12-operating-responsibly">12. Operating responsibly</h2>
+<p><strong>You hold your miners' coins.</strong> Between a block and a payout, every coin your miners earned sits in your wallet. That is custody: keep the keys safe, pay on a published schedule, and find out which rules apply to you where you operate. Keystead doesn't run, back, insure or check third-party pools, and can't recover coins a pool loses or keeps.</p>
+<p><strong>Fees:</strong></p>
+<ul class="live-list"><li>Every block pays 0.5% of its reward to Keystead's dev fund and 0.5% to its liquidity-pool fund. These are consensus outputs: the node builds them, <code>coinbasevalue</code> already excludes them, and they aren't your fee. Don't present them as one.</li><li>Your pool fee is yours to set. Show it publicly, with your payout scheme and threshold.</li><li>Keystead itself charges pools nothing. The official Keystead pool's 1% fee applies only to the official pool.</li></ul>
+<p><strong>Don't withhold blocks.</strong> Stakers reject blocks that were withheld or built on a minority fork, and a rejected block pays nothing (§3.2). Submit every block as soon as you find it.</p>
+<p><strong>Getting listed.</strong> Pools that meet these criteria are listed on the pools page (<a href="https://keysteadcoin.com/pools">https://keysteadcoin.com/pools</a>):</p>
+<ul class="live-list"><li>working on <strong>mainnet</strong> (testnet pools aren't listed);</li><li>its fee is shown publicly;</li><li>no payment is asked or taken for a listing;</li><li>a listing is not an endorsement. Keystead doesn't check a pool's payouts or how it holds miners' coins.</li></ul>
+<p>To be listed, or with questions about this guide, write to pools@keysteadcoin.com with your pool's name, URL, lanes, fee and payout scheme.</p>
+</main>
+<footer style="border-top: 1px solid #222A27">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 460px">
+<div style="font-weight: 700; font-size: 18px">Keystead</div>
+<div style="font-size: 14px; line-height: 1.6; color: #9AA39F">SC1E Network: the first Self-Custody, One-Ecosystem Layer-1 currency. The source code publishes under the MIT licence at mainnet launch. In development: testnet coins have no value, and nothing on this site is financial advice.</div>
+<div style="font-size: 14px; line-height: 1.6; color: #9AA39F"><strong style="color: #E7EAE8">keysteadcoin.com</strong> is the only official site. Download Keystead only from here or from inside the app, and check the file's signature. Report security bugs privately to <a href="mailto:security@keysteadcoin.com">security@keysteadcoin.com</a>.</div>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
+<a href="/explorer" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Explorer</a>
+<a href="/pools" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Mining pools</a>
+<a href="/network" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Network</a>
+<a href="/exchanges" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Exchanges</a>
+<a href="/whitepaper" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Whitepaper</a>
+<a href="/security" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Security</a>
+<a href="/#roadmap" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Roadmap</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

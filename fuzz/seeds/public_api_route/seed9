@@ -1,0 +1,3 @@
+GET /testnet/api/getblockcount HTTP/1.1
+Host: api
+CF-Connecting-IP: 192.0.2.1

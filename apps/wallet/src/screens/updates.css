@@ -1,0 +1,165 @@
+/* Settings → Updates, the team's announcement banners and the critical
+   notice (Updates.tsx). App tokens only, so light, dark and high
+   contrast follow. */
+
+.updates-version {
+  font-size: 1rem;
+}
+
+.updates-notes {
+  margin: 4px 0 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.updates-notes p {
+  margin: 0;
+}
+
+.updates-notes-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.updates-notes-text {
+  margin-top: 4px !important;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.updates-confirm {
+  margin: 8px 0;
+  padding: 14px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+}
+
+.updates-confirm p {
+  margin: 0 0 8px;
+}
+
+.updates-confirm .row {
+  gap: 10px;
+}
+
+.updates-fine {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* Banners: above every screen's content, under the app's own banners. */
+.update-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.update-banner p {
+  flex: 1 1 320px;
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.update-banner-important {
+  border-color: transparent;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.update-banner-important strong {
+  color: inherit;
+}
+
+.update-banner button {
+  flex: none;
+}
+
+:root[data-contrast="high"] .update-banner {
+  border: 2px solid currentColor;
+}
+
+/* Critical: covers the app until the user chooses. */
+.critical-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.critical-notice {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-contrast="high"] .critical-notice {
+  border: 2px solid var(--text);
+}
+
+.critical-kicker {
+  margin: 0 0 6px;
+  color: var(--warn-icon);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.critical-notice h2 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+
+/* Focus lands on the heading so screen readers start there; no ring. */
+.critical-notice h2:focus {
+  outline: none;
+}
+
+.critical-text {
+  margin: 0 0 20px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.critical-notice .row {
+  gap: 10px;
+}
+
+.critical-fine {
+  margin: 16px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* The app's small-button rule sets a text colour; keep Update now readable. */
+.update-banner button.primary,
+.update-banner button.primary:hover:not(:disabled) {
+  color: var(--btn-text);
+}

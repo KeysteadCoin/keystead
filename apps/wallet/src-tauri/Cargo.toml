@@ -1,0 +1,59 @@
+[package]
+name = "keystead-wallet-app"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead desktop wallet"
+
+[lib]
+name = "keystead_wallet_app"
+path = "src/lib.rs"
+# All logic and its tests live in ../app-core; this crate is only glue.
+test = false
+doctest = false
+
+[[bin]]
+name = "keystead-wallet"
+path = "src/main.rs"
+test = false
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+keystead-consensus.workspace = true
+# Light mode (ADR 0034).
+keystead-light.workspace = true
+keystead-node.workspace = true
+keystead-wallet-app-core.workspace = true
+keystead-wallet-core.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-notification.workspace = true
+# In-app updates, signature-checked (updates-and-vaults.md Part 1); only
+# registered once the release key is set (DECISION #60).
+tauri-plugin-updater.workspace = true
+# The updater plugin's settings, put in at startup from the build's key and
+# manifest address. Already a workspace dependency.
+serde_json.workspace = true
+
+# Linux: looking for the tray's library before Tauri loads it (it panics
+# without one). Already a workspace dependency (the miner's GPU sensors).
+[target.'cfg(target_os = "linux")'.dependencies]
+libloading.workspace = true
+# Asking the session bus whether the desktop shows tray icons at all. The
+# same version GTK (through wry) already builds, so no new code.
+gio = "0.18.4"
+
+# Windows: checking that Enter and Space are let go before an approval
+# dialog opens, and seeing when it is on screen (ADR 0086 item 11).
+# Already in the lock file through other crates; only the bindings, no
+# code of its own.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }

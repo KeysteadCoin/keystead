@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Self-custody swap — review & start</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design mock: the review-and-start screen after accepting a self-custody swap offer (Keystead 0.1.8).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#FAFAF7;--card:#FFFFFF;--ink:#17140D;--ink2:#5E5A50;--ink3:#8C877A;--line:#E7E3D9;--line2:#EFEBE1;--gold:#C9962B;--gold-ink:#17140D;--gold-soft:#F4E7C6;--go:#2E7D52;--go-soft:#E3F1E8;--warn:#B4701A;--warn-soft:#FBEEDB;--field:#FBFAF5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121311;--card:#1A1C19;--ink:#ECEAE3;--ink2:#AFABA0;--ink3:#7E7A6E;--line:#2A2D28;--line2:#232621;--gold:#E2B958;--gold-ink:#17140D;--gold-soft:#3A3115;--go:#6FcF9b;--go-soft:#16271d;--warn:#E0A24E;--warn-soft:#2d2211;--field:#15171400}}
+:root[data-theme="dark"]{--bg:#121311;--card:#1A1C19;--ink:#ECEAE3;--ink2:#AFABA0;--ink3:#7E7A6E;--line:#2A2D28;--line2:#232621;--gold:#E2B958;--gold-soft:#3A3115;--go:#6FcF9b;--go-soft:#16271d;--warn:#E0A24E;--warn-soft:#2d2211;--field:#15171400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:540px;margin:0 auto;padding:28px 16px 64px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.eyebrow{font-size:12.5px;color:var(--ink3);display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--go-soft);color:var(--go);border:1px solid color-mix(in srgb,var(--go) 30%,transparent)}
+h1{font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:2px 0 4px}
+.from{font-size:13px;color:var(--ink2);margin:0 0 20px}
+.from .mono{color:var(--ink);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.terms{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line2)}
+.leg .lab{font-size:12px;color:var(--ink3);margin:0 0 3px}
+.leg .amt{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.leg .amt small{font-size:13px;color:var(--ink2);font-weight:500}
+.leg.r{text-align:right}
+.arrow{color:var(--gold);font-size:19px}
+.rate{font-size:12px;color:var(--ink3);text-align:center;margin:12px 0 2px}
+.rows{margin:14px 0 2px}
+.r{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0}
+.r .k{color:var(--ink2)}
+.r .v{font-weight:600}
+.protect{margin-top:16px;padding:14px 15px;border-radius:12px;background:var(--go-soft);border:1px solid color-mix(in srgb,var(--go) 24%,transparent);font-size:13.5px;color:var(--ink);display:flex;gap:10px}
+.protect .i{font-size:16px}
+.protect b{color:var(--go)}
+.keep{margin-top:11px;padding:13px 15px;border-radius:12px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);font-size:13.5px;display:flex;gap:10px}
+.keep b{color:var(--warn)}
+.steps{margin:20px 0 4px;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-left:30px;margin-bottom:9px;font-size:13.5px;color:var(--ink2);counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:20px;height:20px;border-radius:50%;background:var(--line2);color:var(--ink2);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps li b{color:var(--ink);font-weight:600}
+.actions{display:flex;gap:10px;margin-top:24px}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:600;border-radius:12px;font-size:15px}
+.btn.primary{flex:1;background:var(--gold);color:var(--gold-ink);padding:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:14px 20px}
+.foot{font-size:12px;color:var(--ink3);text-align:center;margin-top:14px}
+.note{font-size:12px;color:var(--ink3);text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Swap · self-custody <span class="badge">🔒 Self-custody</span></p>
+  <h1>Review and start</h1>
+  <p class="from">You accepted <span class="mono">k1 9fA…e3c</span>'s offer. Check it before you commit.</p>
+
+  <div class="card">
+    <div class="terms">
+      <div class="leg"><p class="lab">You give</p><p class="amt mono">0.00214 <small>BTC</small></p></div>
+      <div class="arrow">→</div>
+      <div class="leg r"><p class="lab">You get</p><p class="amt mono">100.00 <small>KSTD</small></p></div>
+    </div>
+    <p class="rate">Rate ≈ 46,700 KSTD / BTC · no fee to swap, Bitcoin network fee only</p>
+
+    <div class="rows">
+      <div class="r"><span class="k">Counterparty</span><span class="v mono">k1 9fA…e3c · online</span></div>
+      <div class="r"><span class="k">You refund by</span><span class="v">~9:40 pm tomorrow</span></div>
+      <div class="r"><span class="k">They refund by</span><span class="v">~3:40 am, in 2 days</span></div>
+    </div>
+
+    <div class="protect"><span class="i">🔒</span><div>Your BTC locks <b>only after</b> they lock their KSTD — and if the swap doesn't complete, it <b>refunds to you automatically</b>. Keystead never holds your coins, and the other side can never take your BTC without giving you the KSTD.</div></div>
+
+    <div class="keep"><span class="i">⏱</span><div><b>Keep Keystead open</b> until about 9:40 pm tomorrow (in ~26 hours). The app has to run to finish the swap and to refund you if needed.</div></div>
+
+    <ol class="steps">
+      <li><b>They lock their 100 KSTD</b> — you'll see it confirm.</li>
+      <li><b>Your 0.00214 BTC locks automatically</b> — nothing for you to click.</li>
+      <li><b>Both coins swap</b> — the KSTD lands in your wallet. Done.</li>
+    </ol>
+
+    <div class="actions">
+      <button class="btn ghost">Back</button>
+      <button class="btn primary">Confirm and start swap</button>
+    </div>
+    <p class="foot">Starting locks nothing yet — your BTC only locks once they've locked theirs.</p>
+  </div>
+
+  <p class="note">Design mock · Keystead 0.1.8 · taker's review after accepting an offer · maker sees a matching "someone accepted — lock your KSTD" confirm</p>
+</div>
+</body>
+</html>

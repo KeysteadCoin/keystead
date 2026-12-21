@@ -1,0 +1,54 @@
+{
+  "comment": "Solana vectors from tests/vectors/sol_slip10.py; the generator first reproduces SLIP-0010 ed25519 vector 1 and RFC 8032 test 1. Still to check: the standard address against a real Phantom or Solflare wallet.",
+  "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "candidates": [
+    {
+      "label": "standard (Phantom, Solflare)",
+      "path": "m/44'/501'/0'/0'",
+      "public_key": "f036276246a75b9de3349ed42b15e232f6518fc20f5fcd4f1d64e81f9bd258f7",
+      "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk"
+    },
+    {
+      "label": "Solana CLI --derivation-path",
+      "path": "m/44'/501'",
+      "public_key": "b2a722dc18dd5c49c3f48e9b0726f11be66786e91cac573498d6ee88392cc96a",
+      "address": "D2PPQSYFe83nDzk96FqGumVU8JA7J8vj2Rhjc2oXzEi5"
+    },
+    {
+      "label": "Ledger-style account 0",
+      "path": "m/44'/501'/0'",
+      "public_key": "e9b6062841bb977ad21de71ec961900633c26f21384e015b014a637a61499547",
+      "address": "GjJyeC1r2RgkuoCWMyPYkCWSGSGLcz266EaAkLA27AhL"
+    },
+    {
+      "label": "Ledger-style account 1",
+      "path": "m/44'/501'/1'",
+      "public_key": "8b4564d4b6be05d6ead16d246c5e30773da9459040370284b57c944a3d0a1481",
+      "address": "ANf3TEKFL6jPWjzkndo4CbnNdUNkBk4KHPggJs2nu8Xi"
+    },
+    {
+      "label": "Ledger-style account 2",
+      "path": "m/44'/501'/2'",
+      "public_key": "8fbdb0bf4cfb56b3393d8f41985ce37c0a4bf749715fa8f8f153b6f35590d6de",
+      "address": "Ag74i82rUZBTgMGLacCA1ZLnotvAca8CLscXcrG6Nwem"
+    },
+    {
+      "label": "Phantom account 2",
+      "path": "m/44'/501'/1'/0'",
+      "public_key": "f8029acf5cbcbdd5ac46ec147f3b78a3df6e5022ef0411db2bab650d329a4cd4",
+      "address": "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb"
+    },
+    {
+      "label": "Phantom account 3",
+      "path": "m/44'/501'/2'/0'",
+      "public_key": "60c5985f58a32ff8ab91e2fbd1d211b8de6b4acc4f6ce4458830efc0c801ca1c",
+      "address": "7WktogJEd2wQ9eH2oWusmcoFTgeYi6rS632UviTBJ2jm"
+    },
+    {
+      "label": "Solana CLI without a derivation path",
+      "path": "seed[0..32]",
+      "public_key": "c5785e1865b708938aff8161d573006496663b1aa10834e396dc566869a2c66a",
+      "address": "EHqmfkN89RJ7Y33CXM6uCzhVeuywHoJXZZLszBHHZy7o"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+/* Liquidity pools (wallet-prototype.dc.html, Pools). App tokens only. */
+
+.pools-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1050px) {
+  .pools-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pools-main,
+.pools-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pools-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  padding-bottom: 12px;
+}
+
+.pools-head h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.position {
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+.position-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.position-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.position-head > span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.position-wait {
+  color: var(--warn-icon);
+}
+
+.position-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 8px 16px;
+  margin: 10px 0 0;
+}
+
+.position-figures dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.position-figures dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.position-net {
+  margin: 10px 0;
+  font-size: 0.8125rem;
+}
+
+.position-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.pools-table .soon-table-head,
+.pools-table .soon-table-row {
+  grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)) auto;
+}
+
+.pools-table .soon-table-row {
+  padding: 10px 2px;
+}
+
+.pools-table button.small {
+  min-width: 80px;
+}
+
+.pools-toggle {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  background: var(--soft);
+  font-weight: 500;
+}
+
+/* Add to a pool: three steps. */
+.deposit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deposit h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.deposit .field {
+  margin: 0;
+}
+
+.deposit-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deposit-steps li {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.deposit-steps .step-now {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.deposit-steps .step-done {
+  background: var(--kstd-bg);
+  color: var(--kstd-fg);
+}
+
+.deposit-q {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
+  gap: 6px;
+}
+
+.choice-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choice {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.choice[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+  background: var(--soft);
+}
+
+.choice-main {
+  font-weight: 700;
+}
+
+.choice-sub {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.deposit-review {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.deposit-review div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.deposit-review dt {
+  color: var(--muted);
+}
+
+.deposit-review dd {
+  margin: 0;
+  text-align: right;
+}
+
+.pools-warn {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.deposit-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.pools-info h2 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+}
+
+.pools-info p {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.proof {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 0.8125rem;
+}
+
+.proof div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.proof dt {
+  color: var(--muted);
+}
+
+.proof dd {
+  margin: 0;
+  text-align: right;
+}
+
+.deposit .choice-grid > .choice {
+  margin: 0;
+}

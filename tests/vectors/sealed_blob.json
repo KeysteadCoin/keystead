@@ -1,0 +1,26 @@
+{
+  "note": "Test seeds only. 'key' is HKDF-SHA256(no salt, ikm = seed, info = info); 'aad' is info|v1|network; 'file' is the format byte 01, the nonce, then XChaCha20-Poly1305 of 'plain'. A real write draws its nonce fresh from the operating system. Existing files must keep loading byte for byte.",
+  "spec": "crates/wallet-core/src/sealed.rs (SealedBlob: swaps.sealed, the sealed history files)",
+  "vectors": [
+    {
+      "aad": "keystead/swap-records/v1|v1|testnet",
+      "file": "01242424242424242424242424242424242424242424242424bd11e8808dd7127b207a9221bf47f493fcc3d22113309a6648577e63",
+      "info": "keystead/swap-records/v1",
+      "key": "c310766546ee64cd95368aa1d98fa583f1fa2a588d585ee949c5efa88c8916a5",
+      "network": "testnet",
+      "nonce": "242424242424242424242424242424242424242424242424",
+      "plain": "7b227377617073223a5b5d7d",
+      "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+    },
+    {
+      "aad": "history|sol_history.json|v1|mainnet",
+      "file": "017e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e22a0d064049139c028fa89c01bc34dc78c16fcbf38e970f294b73ecdfc86fe0fc2b6e126faa119f993b402",
+      "info": "history|sol_history.json",
+      "key": "710601b8ef99092e1a2c39a70b6cb106eb9f59486caa9d1e336ce673e0f00c96",
+      "network": "mainnet",
+      "nonce": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+      "plain": "5b7b22736967223a2274657374222c22616d6f756e74223a317d5d",
+      "seed": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+    }
+  ]
+}

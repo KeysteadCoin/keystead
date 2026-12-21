@@ -1,0 +1,53 @@
+[package]
+name = "keystead-pool"
+description = "The official Keystead mining pool: stratum server, share accounting, the 1% pool fee and unsigned payout plans (roadmap phase 6)"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kstd-pool"
+path = "src/bin/kstd-pool.rs"
+
+[[bin]]
+name = "kstd-payout"
+path = "src/bin/kstd-payout.rs"
+
+[dependencies]
+keystead-common = { workspace = true, features = ["rpc-server"] }
+keystead-consensus.workspace = true
+keystead-pow-algos.workspace = true
+hex.workspace = true
+primitive-types.workspace = true
+serde.workspace = true
+# kstd-payout reads amounts from their JSON text, never through a float.
+serde_json = { workspace = true, features = ["raw_value"] }
+# kstd-payout's journal (payout plan §2.10).
+rusqlite.workspace = true
+thiserror.workspace = true
+# The node's JSON-RPC, as the miner reaches it.
+ureq.workspace = true
+# Signing a payout with the operator's hot key (ADR 0105).
+keystead-wallet-core.workspace = true
+zeroize.workspace = true
+# Real parents for the ASIC lanes (docs/plans/asic-lanes.md, B): parent
+# payout addresses (BTC, LTC) as scripts, and HTTP Basic auth to bitcoind
+# and litecoind. Both already built into the pool through wallet-core.
+keystead-btc.workspace = true
+base64 = "0.22"
+# The read tokens a miner's signed registration gets (32 random bytes).
+getrandom.workspace = true
+# TLS stratum (ADR 0118): the listener and its PEM key and certificate.
+rustls.workspace = true
+rustls-pki-types.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+# `PayoutKey::from_secret` for the payout tests (review of 445b87e, M2):
+# tests only, never the shipped pool.
+keystead-wallet-core = { workspace = true, features = ["test-keys"] }
+# A real regtest node for the ASIC lanes' end-to-end test (tests/asic.rs).
+keystead-node.workspace = true
+proptest.workspace = true
+tempfile.workspace = true

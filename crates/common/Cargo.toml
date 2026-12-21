@@ -1,0 +1,24 @@
+[package]
+name = "keystead-common"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bech32.workspace = true
+hex.workspace = true
+primitive-types.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+base64 = { version = "0.22", optional = true }
+serde_json = { workspace = true, optional = true }
+subtle = { workspace = true, optional = true }
+zeroize = { workspace = true, optional = true }
+
+[features]
+# The shared HTTP JSON-RPC server (the node's RPC and kstd-payout).
+rpc-server = ["dep:base64", "dep:serde_json", "dep:subtle", "dep:zeroize"]
+
+[dev-dependencies]
+proptest.workspace = true

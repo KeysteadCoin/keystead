@@ -1,0 +1,18 @@
+{
+    "comment": "Policies (ADR 0050). Preimages written out field by field from spec section 3.6: a branch is after:u32 | condition; the lock is Tagged(KSTD/lock/v1, count:u8 | branch hashes in order); a branch's hash is Tagged(KSTD/branch/v1, preimage). The witness spending branch 1 is: version 01 | index | after | others: list<32> | condition | sigs, where others is branch 0's hash. A reserved witness is version | program: list<u8> | data: list<list<u8>>, and its lock is Tagged(KSTD/lock/v<n>, program). The hashes were computed by a separate Python implementation of spec sections 2 and 3.6, not by the Rust code.",
+    "branch0_preimage": "000000000101000000020202020202020202020202020202020202020202020202020202020202020202",
+    "branch1_preimage": "200508000101000000030303030303030303030303030303030303030303030303030303030303030303",
+    "branch1_after": 525600,
+    "branch0_hash": "904eeb282c728e49b47e9ae3dca461fbdeca2cb519ec75ba5a982e028369845a",
+    "branch1_hash": "bf9f9f1ca6ae48904ab132fdcfb09a73c3ef7b4ffa2720fda532506f59fecef2",
+    "lock": "791917897f26841c07b2445cab7df69f55e6af7e84ae2094818fd1e7276af9de",
+    "witness_prefix": "01012005080001000000",
+    "witness_suffix": "0101000000030303030303030303030303030303030303030303030303030303030303030303010000000009090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909",
+    "reserved": {
+        "version": 7,
+        "program": "abcd",
+        "data": ["01", ""],
+        "lock": "85372be678b4018a8f6cdcf778997dec8b5be14d79372a087f42ffbfffc321af",
+        "witness_hex": "0702000000abcd02000000010000000100000000"
+    }
+}

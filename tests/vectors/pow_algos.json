@@ -1,0 +1,102 @@
+{
+ "_source": {
+  "scrypt_unit": "Litecoin src/test/scrypt_tests.cpp (master, fetched 2026-10-22): 80-byte headers and their scrypt hashes, shown as Litecoin's uint256::ToString (bytes reversed)",
+  "scrypt_blocks": "Real Litecoin headers from litecoinspace.org (2026-10-22); each must meet its own target with the scrypt hash read little-endian",
+  "randomx": "RandomX reference tests (src/tests/tests.cpp, test_a to test_f) in randomx-rs 1.6.0's bundled RandomX; test_e's input is a Monero block hashing blob",
+  "kawpow_blocks": "Real Ravencoin KawPow headers (120 bytes: version, prev, merkle, time, bits, height, nonce64, mix) from blockbook.ravencoin.org (2026-10-22); 1222499 and 1222500 straddle the epoch 162/163 boundary",
+  "kawpow_unit": "Ravencoin's progpow_test_vectors.hpp, read from the vendored copy by the test itself"
+ },
+ "scrypt_unit": [
+  {
+   "input": "020000004c1271c211717198227392b029a64a7971931d351b387bb80db027f270411e398a07046f7d4a08dd815412a8712f874a7ebf0507e3878bd24e20a3b73fd750a667d2f451eac7471b00de6659",
+   "expected_reversed": "00000000002bef4107f882f6115e0b01f348d21195dacd3582aa2dabd7985806"
+  },
+  {
+   "input": "0200000011503ee6a855e900c00cfdd98f5f55fffeaee9b6bf55bea9b852d9de2ce35828e204eef76acfd36949ae56d1fbe81c1ac9c0209e6331ad56414f9072506a77f8c6faf551eac7471b00389d01",
+   "expected_reversed": "00000000003a0d11bdd5eb634e08b7feddcfbbf228ed35d250daf19f1c88fc94"
+  },
+  {
+   "input": "02000000a72c8a177f523946f42f22c3e86b8023221b4105e8007e59e81f6beb013e29aaf635295cb9ac966213fb56e046dc71df5b3f7f67ceaeab24038e743f883aff1aaafaf551eac7471b0166249b",
+   "expected_reversed": "00000000000b40f895f288e13244728a6c2d9d59d8aff29c65f8dd5114a8ca81"
+  },
+  {
+   "input": "010000007824bc3a8a1b4628485eee3024abd8626721f7f870f8ad4d2f33a27155167f6a4009d1285049603888fe85a84b6c803a53305a8d497965a5e896e1a00568359589faf551eac7471b0065434e",
+   "expected_reversed": "00000000003007005891cd4923031e99d8e8d72f6e8e7edc6a86181897e105fe"
+  },
+  {
+   "input": "0200000050bfd4e4a307a8cb6ef4aef69abc5c0f2d579648bd80d7733e1ccc3fbc90ed664a7f74006cb11bde87785f229ecd366c2d4e44432832580e0608c579e4cb76f383f7f551eac7471b00c36982",
+   "expected_reversed": "000000000018f0b426a4afc7130ccb47fa02af730d345b4fe7c7724d3800ec8c"
+  }
+ ],
+ "scrypt_blocks": [
+  {
+   "height": 1,
+   "hash": "80ca095ed10b02e53d769eb6eaf92cd04e9e0759e5be4a8477b42911ba49c78f",
+   "header": "01000000e2bf047e7e5a191aa4ef34d314979dc9986e0f19251edaba5940fd1fe365a712f6509b1757baa71bc746e17cb4d0ed22e8935f71e2d0724336789021a40639fabfed8f4ef0ff0f1e7f270400"
+  },
+  {
+   "height": 1000000,
+   "hash": "8ceae698f0a2d338e39b213eb9c253a91a270ca6451a4d9bba7bf2c9e637dfda",
+   "header": "0400000030bc541055967d4170a213cce3fc31c15f32b12e566a49df6b9e6d934b048ba0abc5248638219b3ea2c0237987a3d37696385c0b1f0fbfd1d980e33a4cff7384130f4b571853011b6758d810"
+  },
+  {
+   "height": 2900000,
+   "hash": "a7fdae9364c0e02c30ba9ea99c94eb6d63f5c74efca1f2874e164a78761ed387",
+   "header": "0000002093ea73bccaf4d5e157da41dda56dc898b0126a1f5ca24cdacf631d15dc477d60b844727b35e36a4538158ebafae7a0dda1d6e72d73da357e00bc96e3d40575ba36f32b68403f32193b4d41b3"
+  }
+ ],
+ "randomx": [
+  {
+   "key_utf8": "test key 000",
+   "input_utf8": "This is a test",
+   "hash": "639183aae1bf4c9a35884cb46b09cad9175f04efd7684e7262a0ac1c2f0b4e3f"
+  },
+  {
+   "key_utf8": "test key 000",
+   "input_utf8": "Lorem ipsum dolor sit amet",
+   "hash": "300a0adb47603dedb42228ccb2b211104f4da45af709cd7547cd049e9489c969"
+  },
+  {
+   "key_utf8": "test key 000",
+   "input_utf8": "sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+   "hash": "c36d4ed4191e617309867ed66a443be4075014e2b061bcdaf9ce7b721d2b77a8"
+  },
+  {
+   "key_utf8": "test key 001",
+   "input_utf8": "sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+   "hash": "e9ff4503201c0c2cca26d285c93ae883f9b1d30c9eb240b820756f2d5a7905fc"
+  },
+  {
+   "key_utf8": "test key 001",
+   "input_hex": "0b0b98bea7e805e0010a2126d287a2a0cc833d312cb786385a7c2f9de69d25537f584a9bc9977b00000000666fd8753bf61a8631f12984e3fd44f4014eca629276817b56f32e9b68bd82f416",
+   "hash": "c56414121acda1713c2f2a819d8ae38aed7c80c35c2a769298d34f03833cd5f1"
+  },
+  {
+   "key_hex": "7797373ea4633194640bf8d8c3b66724d6aa7bd2dc20e009df2f8f1710abe8",
+   "input_hex": "1010e1eaf8cf067b37b5f0ee031ab23ed1755e090a3af4415830145853e2be3e1f6821fed84dae58d00e00da5214d6c1f2d0622e0abd51f9373d04e0b0f8e6d6514d90689721c4aac5a9bb0d",
+   "hash": "78af2a1864c42abce36d2e8983e13df99b2af0ce1362999af09fab004d4435a8"
+  }
+ ],
+ "kawpow_blocks": [
+  {
+   "height": 1219736,
+   "hash": "0000000000491c987674f5d8ba570ca0a2e0540bda5c8533056c5a58e27b014c",
+   "header": "000000304d2f878b86f6493b14caf364d8df6ac2e8c11ae9f2a09416e722000000000000c14fec6cc9b44d6b64fee7072ead38ea44e586d4daccce5a99be68ece8481c1937fbb25effff001c989c1200d9d59f0c00efa7a93c38bc351238848b9f6e55f54a493a2b5002dd88c02e9df1340e0b4d47fc4f5f"
+  },
+  {
+   "height": 1222499,
+   "hash": "000000000000570f2cfdd7deb1c5186c7a8ec18f5c26000cb88542405da45e2e",
+   "header": "000100304069e70dc5efb9522308d15d498d628c092413507a2879d71c1b01000000000016ff1e151685d7abe00e6d0a637e8d88a90b32ec97aa6950f64280aa38fab84e970eb55e6662011b63a7120098fbbe0a51cefa102b72f163a13c82ec45b6ca1682bcf1cf996c49c1c30c86c2c4f226f1f02625dc"
+  },
+  {
+   "height": 1222500,
+   "hash": "00000000000043cbef297dc7607ce3abd6b8184f8fa7bfa71ef62970d1a41e87",
+   "header": "000100302e5ea45d404285b80c00265c8fc18e7a6c18c5b1ded7fd2c0f57000000000000530d6c234fd72d4eabd66e9f92db4bcb5571595db725009711a5e978ed2e40e69f0eb55e5260011b64a71200a536c73300c51ac0fd70a34481ce181dbabe15538989b3a3b519d16223db643bcde39bbc4c12be21"
+  },
+  {
+   "height": 3500000,
+   "hash": "0000000000007d69bf8de4ad59368871dfc340bebdb2dd2ff81689c3459e2e3a",
+   "header": "000000304af9a0cfd9040331d1bfbcde4aedeaa5c2b675e8c4c0a3a47366000000000000e66f48f2e32f615e3274d6aef31aab4fef4b446efbfffb7b5eb159fb9071d65b9f85e76686ee001be067350026398a67cabee30c28ac8ec3c90d7e62ac27751e527ef7d732818bcf3ddfffc600fbc3240122a998"
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "description": "Service-node registry commitments (delegation \u00a75) computed by tests/vectors/registry.py, a separate implementation of the spec text. Each case lists the nodes in full, the delegation map, the tombstones and the epoch's figures, and gives the registry hash and node count.",
+ "cases": [
+  {
+   "name": "empty",
+   "nodes": [],
+   "entries": [],
+   "tombs": [],
+   "min_self_stake": 10000000000,
+   "active_count": 0,
+   "registry": "47a4bc010483f011c3ccda90f7dbb78cd0690f86fb4bb947dfa11ae3a22f8462",
+   "count": 0
+  },
+  {
+   "name": "one active node",
+   "nodes": [
+    {
+     "node_key": "030d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c",
+     "seq": 1,
+     "reward_lock": "51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a",
+     "commission": 500,
+     "services": 0,
+     "address": "31302e302e302e313a3339333333",
+     "pending_fields": null,
+     "pending_commission": null,
+     "new": 0,
+     "retiring": 0,
+     "active": 1,
+     "met_min": 10000000000,
+     "grace_until": null,
+     "inactive_epochs": 0,
+     "seats": 0,
+     "carried": 0,
+     "degraded": 0,
+     "degraded_epochs": 0
+    }
+   ],
+   "entries": [],
+   "tombs": [],
+   "min_self_stake": 10000000000,
+   "active_count": 1,
+   "registry": "8368bca11c8c06aece7e20ec061ece8b8c5a3a17f9e7a4af718612923589bc29",
+   "count": 1
+  },
+  {
+   "name": "every optional field set",
+   "nodes": [
+    {
+     "node_key": "021a1b1c1d1e1f202122232425262728292a2b2c2d2e2f30313233343536373839",
+     "seq": 4,
+     "reward_lock": "525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b",
+     "commission": 500,
+     "services": 0,
+     "address": "31302e302e302e323a3339333333",
+     "pending_fields": {
+      "reward_lock": "5960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b32",
+      "services": 7,
+      "address": "6e65772e6578616d706c653a31"
+     },
+     "pending_commission": {
+      "commission": 1000,
+      "from": 160
+     },
+     "new": 1,
+     "retiring": 1,
+     "active": 0,
+     "met_min": 10000000000,
+     "grace_until": 9,
+     "inactive_epochs": 2,
+     "seats": 6,
+     "carried": 0,
+     "degraded": 1,
+     "degraded_epochs": 2
+    }
+   ],
+   "entries": [],
+   "tombs": [],
+   "min_self_stake": 10100000000,
+   "active_count": 0,
+   "registry": "2b8cfae11be3e6a45a4517e36f2170a2df9bfb65278f993c639691dfa3e4f128",
+   "count": 1
+  },
+  {
+   "name": "nodes, delegations, tombstones and figures",
+   "nodes": [
+    {
+     "node_key": "032728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546",
+     "seq": 1,
+     "reward_lock": "535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c",
+     "commission": 500,
+     "services": 0,
+     "address": "31302e302e302e333a3339333333",
+     "pending_fields": null,
+     "pending_commission": null,
+     "new": 0,
+     "retiring": 0,
+     "active": 1,
+     "met_min": 10000000000,
+     "grace_until": null,
+     "inactive_epochs": 0,
+     "seats": 0,
+     "carried": 0,
+     "degraded": 0,
+     "degraded_epochs": 0
+    },
+    {
+     "node_key": "023435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253",
+     "seq": 1,
+     "reward_lock": "545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d",
+     "commission": 0,
+     "services": 0,
+     "address": "31302e302e302e343a3339333333",
+     "pending_fields": null,
+     "pending_commission": null,
+     "new": 0,
+     "retiring": 0,
+     "active": 1,
+     "met_min": 10000000000,
+     "grace_until": null,
+     "inactive_epochs": 0,
+     "seats": 4,
+     "carried": 1,
+     "degraded": 0,
+     "degraded_epochs": 0
+    },
+    {
+     "node_key": "030d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c",
+     "seq": 1,
+     "reward_lock": "51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a",
+     "commission": 500,
+     "services": 3,
+     "address": "31302e302e302e313a3339333333",
+     "pending_fields": null,
+     "pending_commission": null,
+     "new": 0,
+     "retiring": 0,
+     "active": 1,
+     "met_min": 10000000000,
+     "grace_until": null,
+     "inactive_epochs": 0,
+     "seats": 0,
+     "carried": 0,
+     "degraded": 0,
+     "degraded_epochs": 0
+    }
+   ],
+   "entries": [
+    {
+     "stake": {
+      "txid": "c1237ef9052cd70496df11adaab1643af9a03d2e01d27059675e68e4dcbc61cb",
+      "vout": 0
+     },
+     "seq": 1,
+     "current": "032728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546",
+     "pending": null
+    },
+    {
+     "stake": {
+      "txid": "c02902ed8ad5fdc70e606adf0689cac8c578009a0414c75b7363ece8afc0171f",
+      "vout": 0
+     },
+     "seq": 2,
+     "current": null,
+     "pending": "023435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253"
+    },
+    {
+     "stake": {
+      "txid": "ff2ba5a3739eb3b219d5088e7ace0c294d97daf31dd470947f0935f4c07245f7",
+      "vout": 0
+     },
+     "seq": 3,
+     "current": "023435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253",
+     "pending": "revoke"
+    },
+    {
+     "stake": {
+      "txid": "991e9d3ee10302ca28829d82f41a88a65eb82eded62229eff0af8be467b6eaf4",
+      "vout": 0
+     },
+     "seq": 5,
+     "current": null,
+     "pending": null
+    },
+    {
+     "stake": {
+      "txid": "2be7cbea60caddcd694bb20e5b82b9f5b3e629f059a692d92545eb3d2ae38dab",
+      "vout": 256
+     },
+     "seq": 1,
+     "current": "030d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c",
+     "pending": "032728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546"
+    },
+    {
+     "stake": {
+      "txid": "2be7cbea60caddcd694bb20e5b82b9f5b3e629f059a692d92545eb3d2ae38dab",
+      "vout": 1
+     },
+     "seq": 1,
+     "current": null,
+     "pending": null
+    }
+   ],
+   "tombs": [
+    {
+     "node_key": "035b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a",
+     "seq": 3
+    },
+    {
+     "node_key": "024e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d",
+     "seq": 1
+    }
+   ],
+   "min_self_stake": 25000000000,
+   "active_count": 3,
+   "registry": "940d46c0fc05a4f52d4b7f796c65f87c64e99364d6cfaa162ea761af6819d450",
+   "count": 3
+  }
+ ]
+}

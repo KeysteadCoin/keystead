@@ -1,0 +1,34 @@
+/target/
+**/target/
+node_modules/
+__pycache__/
+*.pyc
+/apps/wallet/dist/
+/apps/wallet/src-tauri/gen/
+
+# Machine-local build settings (target dir, libclang path)
+/.cargo/config.toml
+
+# Secrets, wallets, chain data: never commit
+.env
+.env.*
+*.key
+*.keys
+*.secret
+*.wallet
+*.dat
+.cookie
+node_key
+*.db
+*.db-wal
+*.db-shm
+/data/
+/chaindata/
+keystead-keys/
+# Cloudflare wrangler's local state (the updates site, tools/updates-site/).
+/.wrangler/
+# Cloudflare Tunnel secrets (tools/public-api/README.md): the zone certificate
+# and any tunnel credentials, should one be copied into the repo by mistake.
+tools/public-api/*credentials*.json
+tools/public-api/*.json
+cert.pem

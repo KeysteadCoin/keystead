@@ -1,0 +1,60 @@
+[package]
+name = "keystead-btc"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Bitcoin self-custody (ADR 0088): BIP84 keys from the wallet's recovery
+# seed, a BDK wallet synced by compact block filters, and the HTLC used by
+# KSTD<->BTC atomic swaps. No UI code. Versions are pinned exactly (`=`):
+# this is key-handling code, and the light client is pre-1.0 and unaudited,
+# so every upgrade must be a deliberate, reviewed change.
+
+[features]
+# Hand-made light-client updates for other crates' tests. Never enabled
+# in a shipped build.
+test-util = []
+
+[dependencies]
+keystead-common.workspace = true
+keystead-consensus.workspace = true
+# Bitcoin Dev Kit's wallet: descriptors, coin selection, PSBT building,
+# change handling and its own SQLite store. Thousands of lines of reviewed
+# wallet logic we must not rewrite. The `rusqlite` feature uses the same
+# rusqlite 0.43 as the rest of the workspace, through bdk_chain patched in
+# third_party/ (its release pins 0.31).
+bdk_wallet = { version = "=3.2.0", features = ["rusqlite"] }
+# Named here so every build with BDK has the workspace's rusqlite features:
+# its store's u64 columns need `fallible_uint` (third_party/README.md).
+rusqlite.workspace = true
+# BDK's BIP157/158 compact-block-filter light client (Kyoto): the wallet
+# learns its coins from filters checked against block headers, so no server
+# learns our addresses or can hide a coin. Pre-1.0 and unaudited: pinned.
+bdk_kyoto = "=0.18.1"
+# rust-bitcoin and rust-miniscript, the versions bdk_wallet 3.2.0 is built
+# on, named directly so the HTLC code and the pins are explicit.
+bitcoin = { version = "=0.32.102", default-features = false, features = ["std"] }
+miniscript = { version = "=12.3.7", default-features = false, features = ["std"] }
+# Litecoin's light client (ADR 0092): scrypt for its headers' proof of
+# work, and 256-bit integers for its retarget, as Keystead's own chain uses.
+keystead-pow-algos.workspace = true
+primitive-types.workspace = true
+# Reads mempool sources' JSON answers (ADR 0117, mempool watch): hostile input,
+# bounded and fuzzed (`mempool.rs`).
+serde_json.workspace = true
+thiserror.workspace = true
+# Wipes the HTLC secret from memory when it is dropped.
+zeroize.workspace = true
+
+[dev-dependencies]
+# The BIP-39 phrase -> seed step for the official BIP84 vectors; production
+# code takes the 64-byte seed from wallet-core and never parses phrases.
+bip39.workspace = true
+# Tests only: Bitcoin Core's own script interpreter (libbitcoinconsensus),
+# so the HTLC and send tests prove spends are valid by Bitcoin's rules, not
+# by our reading of them. Never in a shipped build.
+bitcoin = { version = "=0.32.102", default-features = false, features = ["std", "bitcoinconsensus"] }
+# Reads tests/vectors/ltc_bip84.json in the Litecoin vector test.
+serde_json.workspace = true
+tempfile.workspace = true

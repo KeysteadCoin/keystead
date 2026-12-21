@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Keystead",
+  "version": "1.0.0",
+  "identifier": "org.keystead.wallet",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Keystead",
+        "width": 960,
+        "height": 720,
+        "minWidth": 640,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico", "icons/icon.png"],
+    "macOS": {
+      "entitlements": "Entitlements.plist"
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libayatana-appindicator3-1"],
+        "files": {
+          "/usr/share/applications/keystead-testnet.desktop": "linux/keystead-testnet.desktop"
+        }
+      },
+      "appimage": {
+        "files": {
+          "/usr/lib/libayatana-appindicator3.so.1": "/usr/lib/x86_64-linux-gnu/libayatana-appindicator3.so.1",
+          "/usr/lib/libayatana-indicator3.so.7": "/usr/lib/x86_64-linux-gnu/libayatana-indicator3.so.7",
+          "/usr/lib/libayatana-ido3-0.4.so.0": "/usr/lib/x86_64-linux-gnu/libayatana-ido3-0.4.so.0",
+          "/usr/lib/libdbusmenu-glib.so.4": "/usr/lib/x86_64-linux-gnu/libdbusmenu-glib.so.4",
+          "/usr/lib/libdbusmenu-gtk3.so.4": "/usr/lib/x86_64-linux-gnu/libdbusmenu-gtk3.so.4"
+        }
+      }
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNFRDhBNTdBQzg1MDE3NjIKUldSaUYxREllcVhZUHFQWkhPY0htTGhmODVPbmJzK2NRRDlEN040d3JlRnJhSXE1enJ4RlJIZGsK"
+    }
+  }
+}

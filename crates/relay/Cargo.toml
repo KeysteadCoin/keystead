@@ -1,0 +1,27 @@
+[package]
+name = "keystead-relay"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead chat relay store: sealed envelopes held for their mailboxes (ADR 0038)"
+
+[dependencies]
+keystead-common.workspace = true
+# The relay messages, IDs and stamp, shared with the clients that post.
+keystead-wire.workspace = true
+rusqlite.workspace = true
+# This relay's random salt for relay IDs, made once with the store.
+getrandom.workspace = true
+thiserror.workspace = true
+# Checks mailbox owners' proofs (signatures), never makes them.
+ed25519-dalek.workspace = true
+
+[features]
+# Pentest 2026-10: builds `tests/pentest_relay.rs`. Off by default; never
+# enabled by a shipped build.
+pentest = []
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true

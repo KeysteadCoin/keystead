@@ -1,0 +1,19 @@
+# cloudflared's configuration for the locally managed tunnel keystead-api.
+# Install to /etc/cloudflared/config.yml (README.md in this folder).
+#
+# PLACEHOLDER: __TUNNEL_UUID__ is the ID `cloudflared tunnel create
+# keystead-api` prints. Its credentials file, <UUID>.json, is a secret: it
+# lives in /etc/cloudflared/ on the server only, never in this repo.
+
+# The tunnel named keystead-api, by its UUID: run by name, cloudflared
+# would need the zone certificate (cert.pem), which isn't kept on the server.
+tunnel: __TUNNEL_UUID__
+credentials-file: /etc/cloudflared/__TUNNEL_UUID__.json
+
+ingress:
+  # The public API only, to the local service (which listens on this
+  # computer alone).
+  - hostname: api.keysteadcoin.com
+    service: http://127.0.0.1:3390
+  # Anything else that reaches this tunnel: 404.
+  - service: http_status:404

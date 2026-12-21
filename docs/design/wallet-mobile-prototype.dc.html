@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keystead mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--text); background: var(--bg); {{themeVars}}">
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 20px 18px 24px">
+
+<sc-if value="{{isLock}}" hint-placeholder-val="{{false}}">
+<div style="min-height: 780px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3"></path><path d="M17 6l3 3"></path><path d="M15 8l2 2"></path></svg>
+<div style="font-size: 28px; font-weight: 700">Keystead</div>
+<div style="font-size: 16px; color: var(--muted)">Your keys, your ground.</div>
+<div style="width: 96px; height: 96px; border-radius: 24px; background: var(--surface); display: flex; align-items: center; justify-content: center; margin-top: 24px"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--text)" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3M9 9.5v1.5M15 9.5v1.5M12 9.5v3.5h-1M9 16c1.6 1.2 4.4 1.2 6 0"></path></svg></div>
+<button onClick="{{unlock}}" style="font-family: inherit; cursor: pointer; width: 100%; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 18px; font-weight: 600; min-height: 56px; margin-top: 12px">Unlock with Face ID</button>
+<button onClick="{{unlock}}" style="font-family: inherit; cursor: pointer; background: transparent; border: none; color: var(--pos); font-size: 16px; font-weight: 600; min-height: 44px; padding: 0 12px">Use passcode instead</button>
+<div style="font-size: 13px; color: var(--muted); max-width: 300px; line-height: 1.45">Your keys are stored on this phone only, protected by its secure chip.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3"></path><path d="M17 6l3 3"></path><path d="M15 8l2 2"></path></svg>
+<div style="font-size: 20px; font-weight: 700; flex: 1">Keystead</div>
+<button onClick="{{goNotes}}" aria-label="Notifications" style="font-family: inherit; cursor: pointer; position: relative; width: 44px; height: 44px; border-radius: 12px; border: none; background: var(--surface); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--text)" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{hasUnread}}" hint-placeholder-val="{{true}}"><span style="position: absolute; top: 6px; right: 6px; min-width: 18px; height: 18px; border-radius: 9px; background: {{accent}}; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{unread}}</span></sc-if></button>
+<button onClick="{{goSettings}}" aria-label="Settings" style="font-family: inherit; cursor: pointer; width: 44px; height: 44px; border-radius: 12px; border: none; background: var(--surface); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--text)" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg></button>
+</div>
+<div style="background: var(--surface); border-radius: 18px; padding: 18px">
+<div style="font-size: 14px; color: var(--muted)">Everything you own</div>
+<div style="font-size: 38px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">{{totalAll}}</div>
+<div style="font-size: 14px; color: var(--pos); font-weight: 600">+$12.80 earned this week</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 13px; color: var(--muted)">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 3px; background: var(--pos)"></span><span style="flex: 1">In your wallet · your keys</span><span style="font-weight: 700; color: var(--text)">{{walletTotal}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 3px; background: var(--warnicon)"></span><span style="flex: 1">In the market and pools · held by Keystead</span><span style="font-weight: 700; color: var(--text)">{{marketTotal}}</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--bd); border-radius: 12px; font-size: 14px"><span style="font-weight: 700; color: var(--warnicon)">+{{pendingTotal}}</span><span style="color: var(--muted)">incoming · 3 payments confirming</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="4">
+<button onClick="{{q.go}}" style="font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; background: {{q.bg}}; color: {{q.fg}}; border: none; border-radius: 14px; padding: 12px 4px; font-size: 13px; font-weight: 600; min-height: 72px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{q.fg}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{q.d}}"></path></svg>{{q.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{goEarn}}" style="font-family: inherit; cursor: pointer; text-align: left; background: var(--surface); color: var(--text); border: none; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: var(--muted)">Staking</div><div style="font-size: 20px; font-weight: 700; margin-top: 2px">{{stakedTotal}} KSTD</div><div style="font-size: 13px; color: var(--pos); font-weight: 600; margin-top: 2px">14.2% a year</div></button>
+<button onClick="{{goMine}}" style="font-family: inherit; cursor: pointer; text-align: left; background: var(--surface); color: var(--text); border: none; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: var(--muted)">Your miners</div><div style="font-size: 20px; font-weight: 700; margin-top: 2px">{{minersRunning}} running</div><div style="font-size: 13px; color: var(--text2); margin-top: 2px">On your computer</div></button>
+</div>
+<div style="background: var(--surface); border-radius: 18px; padding: 6px 16px">
+<div style="font-size: 14px; color: var(--muted); padding: 10px 0 4px">Your coins · your keys</div>
+<sc-for list="{{holdings}}" as="h" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line)">
+<div style="width: 38px; height: 38px; border-radius: 50%; background: {{h.bg}}; color: {{h.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px">{{h.sym}}</div>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600">{{h.name}}</div><div style="font-size: 13px; color: var(--muted)">{{h.amount}}</div></div>
+<div style="text-align: right"><div style="font-weight: 600">{{h.value}}</div><div style="font-size: 13px; color: {{h.chgColor}}">{{h.chg}}</div></div>
+</div>
+</sc-for>
+</div>
+<div style="background: var(--surface); border-radius: 18px; padding: 6px 16px">
+<div style="font-size: 14px; color: var(--muted); padding: 10px 0 4px">Recent activity</div>
+<sc-for list="{{activity}}" as="a" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line)">
+<div style="width: 34px; height: 34px; border-radius: 50%; background: {{a.ibg}}; color: {{a.ifg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">{{a.icon}}</div>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 15px">{{a.title}}</div><div style="font-size: 12px; color: var(--muted)">{{a.when}} · {{a.status}}</div></div>
+<div style="text-align: right; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: {{a.color}}">{{a.amount}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; background: var(--warnbg); color: var(--warnfg); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--warnicon); flex: none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg><span style="color: var(--warnfg)">Keystead will never message you or ask for your recovery phrase.</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showBack}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px">
+<button onClick="{{back}}" aria-label="Back" style="font-family: inherit; cursor: pointer; width: 44px; height: 44px; border-radius: 12px; border: none; background: var(--surface); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--text)" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="font-size: 20px; font-weight: 700; flex: 1">{{backTitle}}</div>
+<div style="font-size: 13px; color: var(--muted)">{{stepText}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSend1}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 15px; color: var(--text2)">Which coin?</div>
+<div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{sendChips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="font-family: inherit; cursor: pointer; flex: none; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; min-height: 42px">{{c.sym}}</button></sc-for>
+</div>
+<div style="font-size: 15px; color: var(--text2)">Who are you paying?</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{goScan}}" style="font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--bd); border-radius: 12px; font-size: 15px; font-weight: 600; min-height: 52px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--text)" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"></path></svg>Scan QR</button>
+<button onClick="{{pasteNew}}" style="font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--bd); border-radius: 12px; font-size: 15px; font-weight: 600; min-height: 52px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--text)" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H5v15h14V5h-2"></path></svg>Paste address</button>
+</div>
+<div style="font-size: 14px; color: var(--muted)">Saved for {{sendCoin}}</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{book}}" as="b" hint-placeholder-count="3">
+<button onClick="{{b.pick}}" style="font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--surface); color: var(--text); border: none; border-radius: 14px; padding: 12px 14px; min-height: 60px"><span style="width: 38px; height: 38px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 700">{{b.initial}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{b.label}}</span><span style="display: block; font-family: 'DM Mono', monospace; font-size: 13px; color: var(--muted)">{{b.addr}}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--muted)" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</sc-for>
+<sc-if value="{{noBook}}" hint-placeholder-val="{{false}}"><div style="background: var(--surface); border-radius: 14px; padding: 16px; font-size: 14px; color: var(--muted)">No saved {{sendCoin}} contacts yet. Scan a code or paste an address.</div></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isScan}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: center">
+<div style="width: 100%; height: 420px; border-radius: 22px; background: #141714; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 230px; height: 230px; border: 3px solid #FFFFFF; border-radius: 22px"></div>
+<div style="position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #FFFFFF; font-size: 15px">Point your camera at a payment code</div>
+</div>
+<div style="font-size: 14px; color: var(--muted); text-align: center; line-height: 1.45">Keystead checks the code's coin and address before you can pay.</div>
+<button onClick="{{scanDana}}" style="font-family: inherit; cursor: pointer; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--bd); border-radius: 14px; font-size: 16px; font-weight: 600; min-height: 52px">Prototype: scan Dana's code</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isSend2}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 14px; padding: 10px 12px"><span style="width: 34px; height: 34px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 700">{{toInitial}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">Paying</span><span style="display: block; font-weight: 600">{{toName}}</span></span><span style="background: {{sendMeta.bg}}; color: {{sendMeta.fg}}; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px">{{sendCoin}}</span></div>
+<div style="text-align: center; padding: 18px 0 4px">
+<div style="font-size: 46px; font-weight: 700; letter-spacing: -0.02em">{{amtShown}}</div>
+<div style="font-size: 16px; color: var(--muted)">about {{amtFiat}} · you have {{have}}</div>
+</div>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><div style="text-align: center; color: var(--neg); font-size: 15px; font-weight: 600">{{err}}</div></sc-if>
+<div style="display: flex; justify-content: center; gap: 8px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="4"><button onClick="{{p.pick}}" style="font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--bd); border-radius: 999px; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 14px">{{p.label}}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button onClick="{{k.press}}" aria-label="{{k.aria}}" style="font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: none; border-radius: 14px; font-size: 24px; font-weight: 600; min-height: 58px">{{k.label}}</button></sc-for>
+</div>
+<button onClick="{{toReview}}" style="font-family: inherit; cursor: pointer; width: 100%; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 18px; font-weight: 600; min-height: 56px; margin-top: 4px">Review</button>
+<div style="text-align: center; font-size: 13px; color: var(--muted)">Daily limit: {{limitLeft}} left today</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSend3}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; color: var(--muted)">Check before you send</div>
+<div style="font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1">{{rv.amount}}</div>
+<div style="font-size: 17px; color: var(--text2)">about {{rv.fiat}}</div>
+<div style="font-size: 17px; line-height: 1.45">{{rv.sentence}}</div>
+<div style="background: var(--surface); border-radius: 16px; padding: 4px 14px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0"><span style="color: var(--muted)">To</span><span style="text-align: right; font-weight: 600">{{rv.to}}<br><span style="font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 400">{{rv.addr}}</span></span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="color: var(--muted)">Network fee</span><span style="font-weight: 600; text-align: right">{{rv.fee}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="color: var(--muted)">Total</span><span style="font-weight: 700; text-align: right">{{rv.total}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="color: var(--muted)">Arrives</span><span style="font-weight: 600; text-align: right">{{rv.eta}}</span></div>
+</div>
+<button onClick="{{toggleMsg}}" style="font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; background: transparent; color: var(--text); border: none; padding: 4px 0; font-size: 15px; font-weight: 600; min-height: 44px; text-align: left"><span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--bd); background: {{msgBox}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">{{msgMark}}</span>Add a private message</button>
+<sc-if value="{{msgOn}}" hint-placeholder-val="{{false}}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text2)">Only {{rv.to}} can read it, in encrypted chat<input type="text" maxlength="80" value="{{msg}}" onChange="{{onMsg}}" placeholder="Like: My half of the bill" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--bd); border-radius: 12px; background: var(--surface); color: var(--text)"></label></sc-if>
+<sc-if value="{{rv.isNew}}" hint-placeholder-val="{{false}}"><div style="background: var(--warnbg); color: var(--warnfg); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45"><span style="font-weight: 700">First send to this address.</span> Check it starts and ends the same as the one you were given.</div></sc-if>
+<sc-if value="{{rv.delayed}}" hint-placeholder-val="{{false}}"><div style="background: var(--warnbg); color: var(--warnfg); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45"><span style="font-weight: 700">Safety wait: 24 hours.</span> Large sends to new addresses wait a day. You can cancel any time. If someone is rushing you, that's a warning sign.</div></sc-if>
+<button onClick="{{askFace}}" style="font-family: inherit; cursor: pointer; width: 100%; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 18px; font-weight: 600; min-height: 56px">{{rv.confirm}}</button>
+<div style="text-align: center; font-size: 13px; color: var(--muted)">Once it goes out on the blockchain, it can't be undone.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSend5}}" hint-placeholder-val="{{false}}">
+<div style="min-height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<div style="width: 72px; height: 72px; border-radius: 50%; background: {{done.bg}}; color: {{done.fg}}; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700">{{done.icon}}</div>
+<div style="font-size: 32px; font-weight: 700">{{done.title}}</div>
+<div style="font-size: 17px; color: var(--text2); line-height: 1.5">{{done.text}}</div>
+<button onClick="{{finishSend}}" style="font-family: inherit; cursor: pointer; width: 100%; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 18px; font-weight: 600; min-height: 56px; margin-top: 10px">Done</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isReceive}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{rcvChips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="font-family: inherit; cursor: pointer; flex: none; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; min-height: 42px">{{c.sym}}</button></sc-for>
+</div>
+<div style="background: {{rcvMeta.bg}}; color: {{rcvMeta.fg}}; border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 600">Receiving {{rcvMeta.name}} <span style="font-weight: 400; font-size: 13px">· {{rcvMeta.note}}</span></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; justify-content: center">
+<svg width="236" height="236" viewBox="0 0 25 25" role="img" aria-label="Payment code for your address" shape-rendering="crispEdges"><path d="{{qr}}" fill="#141714"></path></svg>
+</div>
+<div style="font-family: 'DM Mono', monospace; font-size: 15px; text-align: center; background: var(--surface); border-radius: 12px; padding: 12px; word-break: break-all">{{rcvAddr}}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{copyAddr}}" style="font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--bd); border-radius: 12px; font-size: 16px; font-weight: 600; min-height: 50px">{{copyLabel}}</button>
+<button style="font-family: inherit; cursor: pointer; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; min-height: 50px">Share</button>
+</div>
+<button onClick="{{toggleReq}}" style="font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; background: transparent; color: var(--text); border: none; padding: 4px 0; font-size: 15px; font-weight: 600; min-height: 44px; text-align: left"><span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--bd); background: {{reqBox}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">{{reqMark}}</span>Ask for an amount</button>
+<sc-if value="{{reqOn}}" hint-placeholder-val="{{false}}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text2)">Amount in {{rcvCoin}}<input type="text" value="{{reqAmt}}" onChange="{{onReqAmt}}" placeholder="0" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--bd); border-radius: 12px; background: var(--surface); color: var(--text)"></label></sc-if>
+<div style="font-size: 13px; color: var(--muted); line-height: 1.45">A fresh address each time keeps your history private. Every address comes from your one recovery phrase.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isTrade}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 26px; font-weight: 700">Trade</div>
+<div style="background: var(--surface); border-radius: 18px; padding: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700">{{pairName}}</span><span style="font-size: 14px; color: var(--pos); font-weight: 600">{{pairChg}}</span></div>
+<div style="font-size: 24px; font-weight: 700; margin-top: 2px">{{pairPrice}}</div>
+<svg viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="Price over the last day" style="width: 100%; height: 90px; display: block; margin-top: 8px"><polygon points="{{chartArea}}" fill="{{accent}}" fill-opacity="0.12"></polygon><polyline points="{{chartLine}}" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline></svg>
+</div>
+<div style="background: var(--surface); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; color: var(--muted)">You pay</div>
+<div style="display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{fromChips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="font-family: inherit; cursor: pointer; flex: none; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; min-height: 40px">{{c.sym}}</button></sc-for>
+</div>
+<input type="text" value="{{swapAmt}}" onChange="{{onSwapAmt}}" aria-label="Amount to pay" style="font-family: inherit; font-size: 22px; font-weight: 600; padding: 12px; border: 1px solid var(--bd); border-radius: 12px; background: var(--field); color: var(--text)">
+<div style="display: flex; justify-content: center"><button onClick="{{flip}}" aria-label="Swap direction" style="font-family: inherit; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--bd); background: var(--surface); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--text)" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg></button></div>
+<div style="font-size: 14px; color: var(--muted)">You get</div>
+<div style="display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{toChips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="font-family: inherit; cursor: pointer; flex: none; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; min-height: 40px">{{c.sym}}</button></sc-for>
+</div>
+<div style="background: var(--soft); border-radius: 12px; padding: 12px"><div style="font-size: 13px; color: var(--muted)">About</div><div style="font-size: 24px; font-weight: 700">{{sw.get}}</div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: var(--muted)">Fee</span><span>0.40% · {{sw.fee}}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: var(--muted)">Price impact</span><span style="color: {{sw.impColor}}; font-weight: 600">{{sw.impact}}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: var(--muted)">Route</span><span>{{sw.route}}</span></div>
+<sc-if value="{{swapped}}" hint-placeholder-val="{{false}}"><div style="background: var(--posbg); color: var(--posfg); border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.45">Done. {{sw.get}} is in your market balance. Move it to your wallet any time.</div></sc-if>
+<button onClick="{{doSwap}}" style="font-family: inherit; cursor: pointer; width: 100%; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 17px; font-weight: 600; min-height: 54px">Swap {{sw.from}} for {{sw.to}}</button>
+<div style="font-size: 13px; color: var(--muted); line-height: 1.45">Traded coins are held by Keystead in the market until you move them back to your wallet.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEarn}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 26px; font-weight: 700">Earn</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: var(--surface); border-radius: 14px; padding: 12px"><div style="font-size: 12px; color: var(--muted)">Staked</div><div style="font-size: 17px; font-weight: 700">{{stakedTotal}}</div></div>
+<div style="background: var(--surface); border-radius: 14px; padding: 12px"><div style="font-size: 12px; color: var(--muted)">Rate</div><div style="font-size: 17px; font-weight: 700; color: var(--pos)">14.2%</div></div>
+<div style="background: var(--surface); border-radius: 14px; padding: 12px"><div style="font-size: 12px; color: var(--muted)">Earned</div><div style="font-size: 17px; font-weight: 700">{{earnedTotal}}</div></div>
+</div>
+<div style="background: var(--posbg); color: var(--posfg); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45"><span style="color: var(--posfg)">Phones sleep, so stakes made here earn through a helper node. Your coins never leave your wallet, and they keep earning when your phone is off.</span></div>
+<sc-for list="{{stakes}}" as="st" hint-placeholder-count="2">
+<div style="background: var(--surface); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700">{{st.name}}</span><span style="font-weight: 700">{{st.amt}} KSTD</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span style="color: var(--muted)">{{st.how}}</span><span style="color: {{st.color}}; font-weight: 600">{{st.status}}</span></div>
+</div>
+</sc-for>
+<sc-if value="{{notNewStake}}" hint-placeholder-val="{{true}}"><button onClick="{{openStake}}" style="font-family: inherit; cursor: pointer; width: 100%; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 17px; font-weight: 600; min-height: 54px">+ New stake</button></sc-if>
+<sc-if value="{{newStake}}" hint-placeholder-val="{{false}}">
+<div style="background: var(--surface); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 17px">New stake</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text2)">Amount (you have {{freeKstd}} KSTD free)<input type="text" value="{{nsAmt}}" onChange="{{onNsAmt}}" placeholder="At least 100" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--bd); border-radius: 12px; background: var(--field); color: var(--text)"></label>
+<div style="font-size: 14px; color: var(--text2)">Helper node</div>
+<sc-for list="{{helpers}}" as="hp" hint-placeholder-count="2"><button onClick="{{hp.pick}}" style="font-family: inherit; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; background: {{hp.bg}}; color: var(--text); border: {{hp.border}}; border-radius: 12px; padding: 10px 12px; min-height: 52px"><span><span style="display: block; font-weight: 600">{{hp.name}}</span><span style="display: block; font-size: 12px; color: var(--muted)">{{hp.note}}</span></span><span style="font-size: 13px; font-weight: 600">{{hp.fee}}</span></button></sc-for>
+<sc-if value="{{hasNsErr}}" hint-placeholder-val="{{false}}"><div style="color: var(--neg); font-size: 14px; font-weight: 600">{{nsErr}}</div></sc-if>
+<div style="font-size: 13px; color: var(--muted)">About {{nsYearly}} KSTD a year at today's rate. Fees come out of rewards only.</div>
+<div style="display: flex; gap: 8px"><button onClick="{{startStake}}" style="font-family: inherit; cursor: pointer; flex: 1; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; min-height: 50px">Start staking</button><button onClick="{{closeStake}}" style="font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--bd); border-radius: 12px; font-size: 15px; min-height: 50px; padding: 0 16px">Cancel</button></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isMine}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 26px; font-weight: 700">Your miners</div>
+<div style="background: var(--surface); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: var(--text2); line-height: 1.45">Phones don't mine. They'd overheat and drain the battery. Watch and control the miners on your computer and home network from here.</div>
+<div style="display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 14px; padding: 12px 14px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--pos)"></span><span style="flex: 1; font-size: 14px"><span style="font-weight: 700">Home desktop</span> · linked through encrypted chat</span></div>
+<sc-for list="{{miners}}" as="mn" hint-placeholder-count="3">
+<div style="background: var(--surface); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="flex: 1"><span style="display: block; font-weight: 700">{{mn.name}}</span><span style="display: block; font-size: 13px; color: var(--muted)">{{mn.algo}}</span></span><button onClick="{{mn.toggle}}" style="font-family: inherit; cursor: pointer; background: {{mn.btnBg}}; color: {{mn.btnFg}}; border: 1px solid var(--bd); border-radius: 999px; font-size: 14px; font-weight: 700; min-height: 40px; min-width: 76px; padding: 0 14px">{{mn.btn}}</button></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: {{mn.stateColor}}; font-weight: 600">{{mn.state}}</span><span style="font-family: 'DM Mono', monospace">{{mn.rate}}</span></div>
+<div style="font-size: 13px; color: var(--muted)">{{mn.pays}}</div>
+</div>
+</sc-for>
+<div style="background: var(--surface); border-radius: 16px; padding: 14px">
+<div style="font-size: 13px; color: var(--muted)">Earned today</div>
+<div style="font-size: 18px; font-weight: 700; margin-top: 2px">{{minedToday}}</div>
+<div style="font-size: 13px; color: var(--muted); margin-top: 4px">Paid to your own addresses. Sample numbers.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isChatList}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 26px; font-weight: 700">Chat</div>
+<sc-for list="{{chats}}" as="ch" hint-placeholder-count="5">
+<button onClick="{{ch.open}}" style="font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--surface); color: var(--text); border: none; border-radius: 14px; padding: 12px 14px; min-height: 64px"><span style="width: 42px; height: 42px; border-radius: 50%; background: {{ch.av}}; color: {{ch.avFg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none">{{ch.initial}}</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700">{{ch.name}}</span><span style="font-size: 12px; color: var(--muted)">{{ch.time}}</span></span><span style="display: block; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ch.last}}</span></span><sc-if value="{{ch.unread}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{accent}}; flex: none"></span></sc-if></button>
+</sc-for>
+<div style="font-size: 13px; color: var(--muted); text-align: center; padding-top: 4px">Messages are end-to-end encrypted. Your chat name is separate from your money.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDm}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px; min-height: 660px">
+<div style="font-size: 13px; color: {{conv.secColor}}; text-align: center">{{conv.sec}}</div>
+<sc-if value="{{conv.isDm}}" hint-placeholder-val="{{true}}"><button onClick="{{sendToContact}}" style="font-family: inherit; cursor: pointer; align-self: center; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 999px; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 18px">Send money to {{conv.name}}</button></sc-if>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<sc-for list="{{msgs}}" as="mg" hint-placeholder-count="3">
+<div style="align-self: {{mg.side}}; max-width: 82%; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: var(--muted); font-weight: 600">{{mg.who}}</span>
+<div style="background: {{mg.bg}}; color: {{mg.fg}}; border-radius: 16px; padding: 10px 14px; line-height: 1.4">{{mg.text}}</div>
+<sc-if value="{{mg.hasReq}}" hint-placeholder-val="{{false}}"><div style="background: var(--surface); border: 1px solid var(--bd); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 230px"><div style="font-size: 12px; color: var(--muted)">Payment request</div><div style="font-size: 22px; font-weight: 700">25 KSTD</div><div style="font-size: 13px; color: var(--text2)">about {{reqFiat}}</div><sc-if value="{{canPay}}" hint-placeholder-val="{{true}}"><button onClick="{{payReq}}" style="font-family: inherit; cursor: pointer; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; min-height: 44px">Review and pay</button></sc-if><sc-if value="{{paid}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; font-weight: 700; color: var(--pos)">Paid ✓</div></sc-if></div></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{conv.canPost}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 8px; padding-top: 6px"><label style="flex: 1; display: flex"><span style="position: absolute; left: -9999px">Message</span><input type="text" value="{{draft}}" onChange="{{onDraft}}" placeholder="Write a message" style="flex: 1; font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--bd); border-radius: 999px; background: var(--surface); color: var(--text)"></label><button onClick="{{postMsg}}" style="font-family: inherit; cursor: pointer; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 999px; font-size: 15px; font-weight: 600; min-height: 46px; padding: 0 18px">Send</button></div></sc-if>
+<sc-if value="{{conv.readOnly}}" hint-placeholder-val="{{false}}"><div style="text-align: center; font-size: 13px; color: var(--muted)">Only the Keystead team posts here. Posts are signed and verified.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isNotes}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; background: {{n.bg}}; border: 1px solid var(--line); border-radius: 14px; padding: 14px"><span style="flex: none; width: 9px; height: 9px; border-radius: 50%; background: {{n.dot}}; margin-top: 7px"></span><span style="flex: 1"><span style="display: block; font-weight: 700">{{n.title}}</span><span style="display: block; font-size: 14px; color: var(--text2); margin-top: 2px; line-height: 1.4">{{n.text}}</span><span style="display: block; font-size: 12px; color: var(--muted); margin-top: 6px">{{n.when}}</span></span></div>
+</sc-for>
+<button onClick="{{markRead}}" style="font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--bd); border-radius: 12px; font-size: 15px; font-weight: 600; min-height: 48px">Mark all as read</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isSettings}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{setGroups}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: var(--muted); font-weight: 600; padding: 0 4px">{{g.title}}</div>
+<div style="background: var(--surface); border-radius: 16px; padding: 2px 14px">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: {{r.border}}"><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{r.label}}</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.35">{{r.hint}}</span></span><button onClick="{{r.act}}" style="font-family: inherit; cursor: pointer; flex: none; background: {{r.bg}}; color: {{r.fg}}; border: 1px solid var(--bd); border-radius: 999px; font-size: 13px; font-weight: 700; min-height: 38px; min-width: 64px; padding: 0 12px">{{r.value}}</button></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div style="background: var(--posbg); color: var(--posfg); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45"><span style="color: var(--posfg)">{{toast}}</span></div></sc-if>
+<button onClick="{{lockNow}}" style="font-family: inherit; cursor: pointer; background: var(--surface); color: var(--neg); border: 1px solid var(--bd); border-radius: 12px; font-size: 16px; font-weight: 600; min-height: 50px">Lock Keystead now</button>
+<div style="text-align: center; font-size: 12px; color: var(--muted)">Keystead 0.4.1 · testnet · signed release ✓</div>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{true}}">
+<div style="flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px 22px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button onClick="{{t.go}}" style="font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; background: transparent; border: none; color: {{t.color}}; font-size: 12px; font-weight: {{t.weight}}; min-height: 52px; padding: 4px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{t.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showFace}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: rgba(10, 12, 11, 0.55); display: flex; align-items: flex-end">
+<div style="width: 100%; background: var(--surface); border-radius: 24px 24px 0 0; padding: 26px 22px 34px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--pos)" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3M9 9.5v1.5M15 9.5v1.5M12 9.5v3.5h-1M9 16c1.6 1.2 4.4 1.2 6 0"></path></svg>
+<div style="font-size: 20px; font-weight: 700">Approve with Face ID</div>
+<div style="font-size: 15px; color: var(--text2)">{{rv.amount}} to {{rv.to}}</div>
+<button onClick="{{approve}}" style="font-family: inherit; cursor: pointer; width: 100%; background: {{accent}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 17px; font-weight: 600; min-height: 54px">Prototype: approve</button>
+<button onClick="{{cancelFace}}" style="font-family: inherit; cursor: pointer; background: transparent; border: none; color: var(--text); font-size: 16px; min-height: 44px; padding: 0 16px">Cancel</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["home","lock","send","review","receive","trade","earn","mine","dm","settings"],"default":"home"},"dark":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#1F5F4A","options":["#1F5F4A","#2F4B7C","#7A3E1D","#3D3D3A"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = this.startState(props.start || 'home');
+}
+startState(start) {
+const base = {
+screen: 'home', step: 1, coin: 'KSTD', to: 0, toNew: false, amt: '', err: '', msgOn: false, msg: '', sentToday: 0, face: false, sentInfo: null, payFlag: false, paid: false,
+rcvCoin: 'KSTD', reqOn: false, reqAmt: '', copied: false,
+from: 'BTC', toC: 'KSTD', swapAmt: '0.001', swapped: false,
+miners: { cpu: true, gpu: false, asic: true },
+stakes: [{ name: 'Retirement savings', amt: 6000, how: 'Helper node · Northstar', status: 'Earning', earned: 71.4 }, { name: 'Weekend fund', amt: 2200, how: 'While your desktop app is open', status: 'Earning', earned: 24.7 }],
+newStake: false, nsAmt: '', nsHelper: 0, nsErr: '',
+chat: 'dana', draft: '', dmExtra: {}, notesRead: false, extraAct: [],
+dark: null, faceOn: true, limit: 1, delay: true, toast: '', backTo: 'home'
+};
+if (start === 'lock') base.screen = 'lock';
+else if (start === 'send') { base.screen = 'send'; base.step = 2; base.amt = '25'; }
+else if (start === 'review') { base.screen = 'send'; base.step = 3; base.amt = '25'; base.backTo = 'chat'; }
+else if (start === 'dm') { base.screen = 'dm'; base.backTo = 'chat'; }
+else base.screen = start;
+return base;
+}
+componentDidUpdate(prev) {
+if (prev.start !== this.props.start) this.setState(this.startState(this.props.start || 'home'));
+}
+amt(n) {
+if (n >= 1000) return Math.round(n).toLocaleString('en-US');
+if (n >= 1) return n.toFixed(2);
+if (n === 0) return '0';
+return n.toFixed(6);
+}
+fmt(n) {
+if (n >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+if (n >= 1) return n.toFixed(4);
+if (n >= 0.01) return n.toFixed(5);
+return n.toPrecision(4);
+}
+usd(n) {
+if (n > 0 && n < 1) return '$' + n.toFixed(4);
+return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+renderVals() {
+const s = this.state;
+const accent = this.props.accent ?? '#1F5F4A';
+const dark = s.dark === null ? !!this.props.dark : s.dark;
+const T = dark
+? { bg: '#111412', surface: '#1E2320', soft: '#272D29', field: '#272D29', text: '#F4F3EF', text2: '#E4E2DC', muted: '#B9BFBA', line: '#2F3531', bd: '#4A524C', pos: '#82DBB0', posbg: '#1E3A2F', posfg: '#D2F0E1', neg: '#FFA08B', warnbg: '#3A2B15', warnfg: '#F7E0BD', warnicon: '#F2BE72', selrow: '#24382F' }
+: { bg: '#F3F2EE', surface: '#FFFFFF', soft: '#ECEAE3', field: '#FAFAF7', text: '#1B1F1C', text2: '#2E3531', muted: '#545B57', line: '#ECEAE3', bd: '#D3D0C6', pos: '#1F5F4A', posbg: '#DCEBE4', posfg: '#163F32', neg: '#8A2E1F', warnbg: '#FBF1E2', warnfg: '#5C3407', warnicon: '#8A4B0C', selrow: '#E3EFE9' };
+const themeVars = Object.keys(T).map((k) => '--' + k + ': ' + T[k]).join('; ');
+const sel = '2px solid ' + accent;
+const unsel = '1px solid var(--bd)';
+const go = (screen) => () => this.setState({ screen: screen, step: 1, err: '', face: false });
+
+const U = { KSTD: 0.12, BTC: 63317, ETH: 3351, XMR: 162, LTC: 68, DOGE: 0.11, USDC: 1 };
+const CHG = { KSTD: 4.8, BTC: 1.2, ETH: -0.6, XMR: 2.1, LTC: 1.6, DOGE: 3.4, USDC: 0 };
+const BAL = { KSTD: 10450, BTC: 0.0381, ETH: 0.185, XMR: 1.42, LTC: 2.4, DOGE: 1500, USDC: 250 };
+const NAMES = { KSTD: 'Keystead', BTC: 'Bitcoin', ETH: 'Ethereum', XMR: 'Monero', LTC: 'Litecoin', DOGE: 'Dogecoin', USDC: 'USD Coin' };
+const COL = { KSTD: ['#DCEBE4', '#163F32'], BTC: ['#FBEBD3', '#6B3A06'], ETH: ['#E6E3F6', '#3A2F7A'], XMR: ['#FBE3D6', '#7A3412'], LTC: ['#E2E9F2', '#2D4560'], DOGE: ['#F6EDCC', '#5E4A06'], USDC: ['#DCE8F7', '#1F4479'] };
+const NOTE = { KSTD: 'Keystead network', BTC: 'Bitcoin network', ETH: 'Ethereum network', XMR: 'a fresh private subaddress', LTC: 'Litecoin network', DOGE: 'Dogecoin network', USDC: 'on Ethereum, same address as ETH' };
+const ADDR = { KSTD: 'kst1qz4t8xw7…m2ha', BTC: 'bc1qx7k2wpd3…9rft', ETH: '0x4f2a9c71…e81b', XMR: '87Kd1xRa4q…mQ3a', LTC: 'ltc1qa8w3nf…6dzr', DOGE: 'DH5yaieqa8…qoKs', USDC: '0x4f2a9c71…e81b' };
+const assets = ['KSTD', 'BTC', 'ETH', 'XMR', 'LTC', 'DOGE', 'USDC'];
+const chg = (c) => (c > 0 ? '+' : (c < 0 ? '−' : '')) + Math.abs(c).toFixed(1) + '%';
+const chgColor = (c) => c > 0 ? 'var(--pos)' : (c < 0 ? 'var(--neg)' : 'var(--muted)');
+const meta = (c) => ({ bg: COL[c][0], fg: COL[c][1], name: NAMES[c] + ' (' + c + ')', note: NOTE[c] });
+const chips = (key, extra) => assets.filter((c) => !extra || c !== extra).map((c) => ({ sym: c, bg: c === s[key] ? COL[c][0] : 'var(--surface)', fg: c === s[key] ? COL[c][1] : 'var(--text)', border: c === s[key] ? '2px solid ' + COL[c][1] : unsel, pick: () => { const o = {}; o[key] = c; if (key === 'coin') { o.to = -1; o.toNew = false; o.amt = ''; } if (key === 'from' || key === 'toC') o.swapped = false; this.setState(o); } }));
+
+// home
+const walletUsd = assets.reduce((t, a) => t + BAL[a] * U[a], 0);
+const marketUsd = 620;
+const PEND = [[120, 'KSTD'], [0.0021, 'BTC'], [0.12, 'XMR']];
+const holdings = assets.map((a) => ({ sym: a, name: NAMES[a], bg: COL[a][0], fg: COL[a][1], amount: this.amt(BAL[a]) + ' ' + a, value: this.usd(BAL[a] * U[a]), chg: chg(CHG[a]) + ' today', chgColor: chgColor(CHG[a]) }));
+const ACT = [
+{ k: 'recv', title: 'Received from Dana', amt: '+120 KSTD', when: 'Today 2:14 PM', status: 'Confirming' },
+{ k: 'mine', title: 'Mining payout', amt: '+2.40 KSTD', when: 'Today 1:02 PM', status: 'Final' },
+{ k: 'stake', title: 'Staking reward', amt: '+3.90 KSTD', when: 'Today 6:00 AM', status: 'Final' },
+{ k: 'sent', title: 'Sent to Dana', amt: '−25 KSTD', when: 'Oct 11', status: 'Final' }];
+const KIND = { recv: ['↓', 'var(--posbg)', 'var(--posfg)'], sent: ['↑', 'var(--soft)', 'var(--text)'], mine: ['M', 'var(--warnbg)', 'var(--warnfg)'], stake: ['%', 'var(--posbg)', 'var(--posfg)'] };
+const activity = s.extraAct.concat(ACT).slice(0, 5).map((a) => ({ title: a.title, when: a.when, status: a.status, amount: a.amt, color: a.amt.charAt(0) === '+' ? 'var(--pos)' : 'var(--text)', icon: KIND[a.k][0], ibg: KIND[a.k][1], ifg: KIND[a.k][2] }));
+const quick = [
+['Send', 'M12 19V5M5 12l7-7 7 7', () => this.setState({ screen: 'send', step: 1, err: '', backTo: 'home', payFlag: false })],
+['Receive', 'M12 5v14M5 12l7 7 7-7', () => this.setState({ screen: 'receive', backTo: 'home' })],
+['Scan', 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10', () => this.setState({ screen: 'scan', backTo: 'home' })],
+['Swap', 'M7 7h13l-4-4M17 17H4l4 4', go('trade')]].map((q, i) => ({ label: q[0], d: q[1], go: q[2], bg: i === 0 ? accent : 'var(--surface)', fg: i === 0 ? '#FFFFFF' : (dark ? '#F4F3EF' : '#1B1F1C') }));
+
+// send
+const BOOK = [{ coin: 'KSTD', label: 'Dana', addr: 'kst1q8w3…r9vz' }, { coin: 'KSTD', label: 'Marcus', addr: 'kst1qp7e…d2wn' }, { coin: 'KSTD', label: 'Savings (hardware wallet)', addr: 'kst1qh3k…5mzq' }, { coin: 'BTC', label: 'Dana', addr: 'bc1qm3…8xhd' }, { coin: 'BTC', label: 'Savings (hardware wallet)', addr: 'bc1q9tz…4pwe' }, { coin: 'ETH', label: 'Marcus', addr: '0x91c4…07fa' }, { coin: 'XMR', label: 'Dana', addr: '86Hw2p…kR9c' }, { coin: 'USDC', label: 'Rent (landlord)', addr: '0x3b7e…c2d9' }, { coin: 'LTC', label: 'Marcus', addr: 'ltc1qd4…9hwk' }, { coin: 'DOGE', label: 'Dana', addr: 'D8vT3k…mWq2' }];
+const coin = s.coin;
+const book = [];
+BOOK.forEach((b, i) => { if (b.coin === coin) book.push({ label: b.label, addr: b.addr, initial: b.label.charAt(0), pick: () => this.setState({ to: i, toNew: false, step: 2, err: '' }) }); });
+const recip = s.toNew ? { label: 'New address', addr: { KSTD: 'kst1q5n9…t4ke', BTC: 'bc1q7vx…2mdl', ETH: '0x7d21…9ac0', XMR: '88aQp3…Hn2w', LTC: 'ltc1q2k…7fsa', DOGE: 'DJ4r8w…pP1x', USDC: '0x7d21…9ac0' }[coin] } : (BOOK[s.to] && BOOK[s.to].coin === coin ? BOOK[s.to] : { label: 'Dana', addr: 'kst1q8w3…r9vz' });
+const FEE = { KSTD: [0.01, 'KSTD'], BTC: [0.00002, 'BTC'], ETH: [0.0004, 'ETH'], XMR: [0.0001, 'XMR'], LTC: [0.0001, 'LTC'], DOGE: [1, 'DOGE'], USDC: [0.0006, 'ETH'] };
+const ETA = { KSTD: 'Final in about 10 to 20 min', BTC: 'About 30 min', ETH: 'About 1 min', XMR: 'About 20 min', LTC: 'About 10 min', DOGE: 'About 5 min', USDC: 'About 1 min' };
+const n = parseFloat(s.amt) || 0;
+const usdAmt = n * U[coin];
+const limitUsd = [500, 1000, 5000, 0][s.limit];
+const left = limitUsd ? Math.max(0, limitUsd - s.sentToday) : Infinity;
+const fee = FEE[coin];
+const same = fee[1] === coin;
+const delayed = s.toNew && s.delay && usdAmt > 500;
+const press = (d) => () => { let a = s.amt; if (d === 'del') a = a.slice(0, -1); else if (d === '.') { if (a.indexOf('.') < 0) a = (a || '0') + '.'; } else if (a.length < 12) a = (a === '0' ? '' : a) + d; this.setState({ amt: a, err: '' }); };
+const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map((d) => ({ label: d === 'del' ? '⌫' : d, aria: d === 'del' ? 'Delete' : (d === '.' ? 'Decimal point' : d), press: press(d) }));
+const presets = [['25%', 0.25], ['50%', 0.5], ['Max', 1]].map((p) => ({ label: p[0], pick: () => { const v = BAL[coin] * p[1] - (p[1] === 1 && same ? fee[0] : 0); this.setState({ amt: String(+v.toFixed(coin === 'BTC' ? 6 : 4)), err: '' }); } }));
+const toReview = () => {
+if (!n) { this.setState({ err: 'Enter an amount first.' }); return; }
+if (n + (same ? fee[0] : 0) > BAL[coin]) { this.setState({ err: 'Not enough ' + coin + ' for this plus the fee.' }); return; }
+if (usdAmt > left) { this.setState({ err: 'Over your daily limit. ' + this.usd(left) + ' left today.' }); return; }
+this.setState({ step: 3, err: '' });
+};
+const rv = {
+amount: this.amt(n) + ' ' + coin, fiat: this.usd(usdAmt), to: recip.label, addr: recip.addr, isNew: s.toNew, delayed: delayed,
+sentence: (delayed ? 'After a 24-hour safety wait, ' : '') + this.amt(n) + ' ' + coin + ' will leave your wallet and go to ' + recip.label + '.',
+fee: this.fmt(fee[0]) + ' ' + fee[1] + ' (' + this.usd(fee[0] * U[fee[1]]) + ')',
+total: same ? this.fmt(n + fee[0]) + ' ' + coin : this.amt(n) + ' ' + coin + ' + ' + this.fmt(fee[0]) + ' ETH',
+eta: delayed ? 'Tomorrow, then ' + ETA[coin].toLowerCase() : ETA[coin],
+confirm: delayed ? 'Schedule send' : 'Send ' + this.amt(n) + ' ' + coin
+};
+const approve = () => {
+const entry = { k: 'sent', title: (delayed ? 'Scheduled to ' : 'Sent to ') + recip.label, amt: '−' + this.amt(n) + ' ' + coin, when: 'Just now', status: delayed ? 'Waiting 24 hours' : 'Confirming' };
+const upd = { face: false, step: 5, sentToday: s.sentToday + usdAmt, extraAct: [entry].concat(s.extraAct), sentInfo: { delayed: delayed, amount: rv.amount, fiat: rv.fiat, to: recip.label } };
+if (s.payFlag) { upd.paid = true; const x = Object.assign({}, s.dmExtra); x.dana = (x.dana || []).concat([{ who: 'You', text: 'Paid ' + rv.amount + (s.msgOn && s.msg ? ' · “' + s.msg + '”' : '') + ' ✓' }]); upd.dmExtra = x; }
+else if (s.msgOn && s.msg && (recip.label === 'Dana' || recip.label === 'Marcus')) { const id = recip.label.toLowerCase(); const x = Object.assign({}, s.dmExtra); x[id] = (x[id] || []).concat([{ who: 'You', text: '“' + s.msg + '” · with ' + rv.amount }]); upd.dmExtra = x; }
+this.setState(upd);
+};
+const si = s.sentInfo;
+const done = si ? { icon: si.delayed ? '⏱' : '✓', bg: si.delayed ? 'var(--warnbg)' : 'var(--posbg)', fg: si.delayed ? 'var(--warnicon)' : 'var(--pos)', title: si.delayed ? 'Scheduled' : 'Sent', text: si.delayed ? si.amount + ' goes to ' + si.to + ' in 24 hours. We will remind you, and you can cancel any time until then.' : si.amount + ' (' + si.fiat + ') is on its way to ' + si.to + '.' } : { icon: '✓', bg: 'var(--posbg)', fg: 'var(--pos)', title: 'Sent', text: '' };
+
+// receive: deterministic sample QR
+let qr = '';
+const finder = (x, y) => { qr += 'M' + x + ' ' + y + 'h7v7h-7zM' + (x + 1) + ' ' + (y + 1) + 'v5h5v-5z'; qr += 'M' + (x + 2) + ' ' + (y + 2) + 'h3v3h-3z'; };
+finder(0, 0); finder(18, 0); finder(0, 18);
+let seed = 7 + assets.indexOf(s.rcvCoin) * 131 + (s.reqOn ? 977 : 0);
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
+const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+if (!inF && rnd() > 0.52) qr += 'M' + x + ' ' + y + 'h1v1h-1z';
+}
+
+// trade
+const LIQ = { 'KSTD/BTC': 41200, 'KSTD/ETH': 18900, 'KSTD/XMR': 12400, 'KSTD/USDC': 26300, 'ETH/BTC': 386000, 'XMR/BTC': 96000, 'BTC/USDC': 512000, 'ETH/USDC': 274000, 'KSTD/LTC': 14800, 'KSTD/DOGE': 9800, 'LTC/BTC': 142000, 'DOGE/BTC': 64000 };
+const pairLiq = (a, b) => LIQ[a + '/' + b] || LIQ[b + '/' + a] || 30000;
+const sa = parseFloat(s.swapAmt) || 0;
+const payUsd = sa * U[s.from];
+const imp = Math.pow(1 + payUsd / (pairLiq(s.from, s.toC) / 2), 2) - 1;
+const getAmt = payUsd * 0.996 / (1 + imp) / U[s.toC];
+const sw = { from: s.from, to: s.toC, get: this.amt(getAmt) + ' ' + s.toC, fee: this.usd(payUsd * 0.004), impact: (imp * 100 < 0.01 ? '<0.01' : (imp * 100).toFixed(2)) + '%', impColor: imp > 0.03 ? 'var(--neg)' : 'var(--text)', route: LIQ[s.from + '/' + s.toC] || LIQ[s.toC + '/' + s.from] ? 'Direct pool' : 'Through KSTD' };
+let x = 991;
+const r2 = () => { x = (x * 9301 + 49297) % 233280; return x / 233280; };
+let v = 50; const pts = [];
+for (let i = 0; i < 40; i++) { v += (r2() - 0.44) * 4; pts.push(v); }
+const lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
+const line = pts.map((p, i) => Math.round(i / 39 * 300) + ',' + Math.round(84 - (p - lo) / (hi - lo) * 76)).join(' ');
+
+// earn
+const stakedTotal = s.stakes.reduce((t, k) => t + k.amt, 0);
+const HELP = [['Northstar', '99.9% online · 120 stakers', '5% fee'], ['Ridgeline', '99.7% online · 84 stakers', '4% fee']];
+const ns = parseFloat(s.nsAmt) || 0;
+const free = BAL.KSTD - stakedTotal;
+const startStake = () => {
+if (ns < 100) { this.setState({ nsErr: 'The minimum is 100 KSTD.' }); return; }
+if (ns > free) { this.setState({ nsErr: 'You have ' + this.amt(free) + ' KSTD free.' }); return; }
+this.setState({ stakes: s.stakes.concat([{ name: 'New stake', amt: ns, how: 'Helper node · ' + HELP[s.nsHelper][0], status: 'Starts in about 1 day', earned: 0 }]), newStake: false, nsAmt: '', nsErr: '' });
+};
+
+// miners
+const MN = [['cpu', 'Desktop CPU', 'RandomX · merged with Monero', '1.21 kH/s', 'Pays KSTD + XMR'], ['gpu', 'Desktop GPU', 'KawPow', '24.6 MH/s', 'Pays KSTD'], ['asic', 'DG1 Lite', 'Scrypt ASIC · through your desktop', '11.0 GH/s', 'Pays KSTD + LTC + DOGE']];
+const miners = MN.map((m) => { const on = !!s.miners[m[0]]; return { name: m[1], algo: m[2], rate: on ? m[3] : '—', pays: m[4], state: on ? 'Running' : 'Stopped', stateColor: on ? 'var(--pos)' : 'var(--muted)', btn: on ? 'Stop' : 'Start', btnBg: on ? 'var(--surface)' : accent, btnFg: on ? 'var(--text)' : '#FFFFFF', toggle: () => { const o = Object.assign({}, s.miners); o[m[0]] = !on; this.setState({ miners: o }); } }; });
+const minersRunning = Object.keys(s.miners).filter((k) => s.miners[k]).length;
+
+// chat
+const CH = [
+['dana', 'Dana', 'Can you send your half of the rig power bill?', '2:20 PM', true, false],
+['miners', 'Miners chat', 'Marcus: RandomX difficulty jumped today.', '1:40 PM', false, false],
+['dev', 'Keystead Developers', 'Testnet 0.4.1 is out. Signed release.', 'Mon', true, true],
+['marcus', 'Marcus', 'Which pool are you on?', 'Sun', false, false],
+['general', 'General chat', 'Welcome! Say hi to other Keystead users.', 'Sat', false, true]];
+const chats = CH.map((c) => ({ name: c[1], last: c[2], time: c[3], unread: c[4] && !(c[0] === 'dana' && s.paid), initial: c[1].charAt(0), av: c[5] ? 'var(--posbg)' : 'var(--soft)', avFg: c[5] ? 'var(--posfg)' : 'var(--text)', open: () => this.setState({ screen: 'dm', chat: c[0], backTo: 'chat' }) }));
+const MSGS = {
+dana: [{ who: 'Dana', text: 'Did the 25 KSTD come through?' }, { who: 'You', text: "Yep, it's final. Thanks!" }, { who: 'Dana', text: 'Can you send your half of the rig power bill?', req: true }],
+miners: [{ who: 'Marcus', text: 'RandomX difficulty jumped today. Monero merge miners showed up.' }, { who: 'You', text: 'Still getting steady pool payouts.' }],
+dev: [{ who: 'Keystead team', text: 'Testnet 0.4.1 is out. Signed release, signature checked in the app.' }, { who: 'Keystead team', text: 'Reminder: we will never ask for your recovery phrase.' }],
+marcus: [{ who: 'Marcus', text: 'Which pool are you on?' }],
+general: [{ who: 'Jules', text: 'Just set up my first stake. Easier than I thought.' }, { who: 'Priya', text: 'Welcome! The helper nodes are the way to go on mobile.' }]
+};
+const chatName = (CH.find((c) => c[0] === s.chat) || CH[0])[1];
+const official = s.chat === 'dev' || s.chat === 'general';
+const conv = { name: chatName, isDm: s.chat === 'dana' || s.chat === 'marcus', canPost: s.chat !== 'dev', readOnly: s.chat === 'dev', sec: official ? (s.chat === 'dev' ? 'Public channel · posts signed by the team' : 'Public channel · be kind') : 'End-to-end encrypted', secColor: official ? 'var(--muted)' : 'var(--pos)' };
+const msgs = (MSGS[s.chat] || []).concat(s.dmExtra[s.chat] || []).map((m) => { const mine = m.who === 'You'; return { who: mine ? '' : m.who, text: m.text, hasReq: !!m.req, side: mine ? 'flex-end' : 'flex-start', bg: mine ? 'var(--posbg)' : 'var(--surface)', fg: mine ? 'var(--posfg)' : 'var(--text)' }; });
+const payReq = () => this.setState({ screen: 'send', coin: 'KSTD', to: 0, toNew: false, amt: '25', step: 3, payFlag: true, backTo: 'dm', err: '', face: false });
+
+// notifications
+const NOTES = [
+['You received 120 KSTD', 'From Dana. Final in about 8 minutes.', '2 min ago', true],
+['Dana sent a payment request', '25 KSTD for the rig power bill.', '10 min ago', true],
+['Mining paid you 2.4 KSTD', 'Ridgeline Pool payout.', '1 hour ago', false],
+['Staking reward: 3.9 KSTD', 'Retirement savings · 14.2% a year.', 'Today 6:00 AM', false]];
+const notes = NOTES.map((q) => { const un = q[3] && !s.notesRead; return { title: q[0], text: q[1], when: q[2], bg: un ? 'var(--surface)' : 'transparent', dot: un ? accent : 'transparent' }; });
+const unread = s.notesRead ? 0 : NOTES.filter((q) => q[3]).length;
+
+// settings
+const row = (label, hint, value, act, on) => ({ label: label, hint: hint, value: value, act: act || (() => {}), bg: on ? accent : 'var(--surface)', fg: on ? '#FFFFFF' : 'var(--text)', border: '1px solid var(--line)' });
+const toast = (t) => () => this.setState({ toast: t });
+const groups = [
+{ title: 'Security', rows: [row('Face ID', 'Unlock the app and approve sends', s.faceOn ? 'On' : 'Off', () => this.setState({ faceOn: !s.faceOn }), s.faceOn), row('Recovery phrase check-up', 'Last checked 6 months ago', 'Check', toast('Opens the same word check as setup.'), true), row('Family recovery', 'Dana has her piece · Marcus invited', '1 of 3', toast('Add a third person on desktop or here.'), false)] },
+{ title: 'Spending safety', rows: [row('Daily sending limit', 'Across all coins. Loosening takes 24 hours.', ['$500', '$1,000', '$5,000', 'No limit'][s.limit], () => this.setState({ limit: (s.limit + 1) % 4 }), false), row('24-hour wait on large sends', 'For new addresses over $500', s.delay ? 'On' : 'Off', () => this.setState({ delay: !s.delay }), s.delay)] },
+{ title: 'Devices', rows: [row('Home desktop', 'Linked · controls your miners', 'Linked', toast('This phone and your desktop share chat and miner controls. Each keeps its own keys.'), false), row('Link another device', 'Scan the code shown in the desktop app', 'Scan', go('scan'), false)] },
+{ title: 'Display', rows: [row('Dark mode', 'Easier on the eyes at night', dark ? 'On' : 'Off', () => this.setState({ dark: !dark }), dark), row('Notifications', 'Money received, rewards, requests', 'On', null, true)] }];
+groups.forEach((g) => { if (g.rows[0]) g.rows[0].border = 'none'; });
+
+// tabs
+const scr = s.screen;
+const tabDefs = [['home', 'Home', 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'], ['trade', 'Trade', 'M7 7h13l-4-4M17 17H4l4 4'], ['earn', 'Earn', 'M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.4 4.5 3.2-2 3.3-4.5 3.3-4.5-1.3-4.5-3'], ['mine', 'Miners', 'M7 7h10v10H7zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4'], ['chat', 'Chat', 'M4 5h16v11H9l-5 4z']];
+const tabActive = scr === 'dm' ? 'chat' : scr;
+const tabs = tabDefs.map((t) => ({ label: t[1], d: t[2], color: t[0] === tabActive ? accent : 'var(--muted)', weight: t[0] === tabActive ? '700' : '500', go: go(t[0]) }));
+if (dark) tabs.forEach((t, i) => { if (tabDefs[i][0] === tabActive) t.color = '#82DBB0'; });
+
+const isSend = scr === 'send';
+const backTitles = { send: 'Send', scan: 'Scan to pay', receive: 'Receive', notes: 'Notifications', settings: 'Settings', dm: chatName };
+const backHandler = () => {
+if (isSend && s.step === 2) { this.setState({ step: 1, err: '' }); return; }
+if (isSend && s.step === 3) { this.setState({ step: s.payFlag ? 1 : 2, screen: s.payFlag ? 'dm' : 'send', payFlag: false }); return; }
+this.setState({ screen: s.backTo === scr ? 'home' : (s.backTo || 'home'), step: 1, err: '' });
+};
+const showBack = (isSend && s.step < 5) || scr === 'scan' || scr === 'receive' || scr === 'notes' || scr === 'settings' || scr === 'dm';
+
+return {
+accent: accent, themeVars: themeVars,
+isLock: scr === 'lock', unlock: go('home'),
+isHome: scr === 'home', goNotes: () => this.setState({ screen: 'notes', backTo: 'home' }), goSettings: () => this.setState({ screen: 'settings', backTo: 'home' }), goEarn: go('earn'), goMine: go('mine'),
+hasUnread: unread > 0, unread: unread,
+totalAll: this.usd(walletUsd + marketUsd), walletTotal: this.usd(walletUsd), marketTotal: this.usd(marketUsd), pendingTotal: this.usd(PEND.reduce((t, p) => t + p[0] * U[p[1]], 0)),
+quick: quick, holdings: holdings, activity: activity, stakedTotal: this.amt(stakedTotal), minersRunning: minersRunning,
+showBack: showBack, back: backHandler, backTitle: backTitles[scr] || '', stepText: isSend ? (s.payFlag ? 'Pay request' : ['', 'Step 1 of 3', 'Step 2 of 3', 'Step 3 of 3', '', ''][s.step]) : '',
+isSend1: isSend && s.step === 1, isSend2: isSend && s.step === 2, isSend3: isSend && s.step === 3, isSend5: isSend && s.step === 5,
+sendChips: chips('coin'), sendCoin: coin, sendMeta: meta(coin), book: book, noBook: book.length === 0,
+goScan: () => this.setState({ screen: 'scan', backTo: 'send' }), pasteNew: () => this.setState({ toNew: true, step: 2, err: '' }),
+isScan: scr === 'scan', scanDana: () => this.setState({ screen: 'send', coin: 'KSTD', to: 0, toNew: false, step: 2, amt: '', err: '', backTo: 'home' }),
+toName: recip.label, toInitial: recip.label.charAt(0), amtShown: (s.amt || '0') + ' ' + coin, amtFiat: this.usd(usdAmt), have: this.amt(BAL[coin]) + ' ' + coin,
+hasErr: !!s.err, err: s.err, keys: keys, presets: presets, toReview: toReview, limitLeft: limitUsd ? this.usd(left) : 'no limit',
+rv: rv, toggleMsg: () => this.setState({ msgOn: !s.msgOn }), msgOn: s.msgOn, msgMark: s.msgOn ? '✓' : '', msgBox: s.msgOn ? accent : 'transparent', msg: s.msg, onMsg: (e) => this.setState({ msg: e.target.value.slice(0, 80) }),
+askFace: () => this.setState({ face: true }), showFace: s.face, approve: approve, cancelFace: () => this.setState({ face: false }),
+done: done, finishSend: () => this.setState({ screen: s.payFlag ? 'dm' : 'home', step: 1, amt: '', msg: '', msgOn: false, sentInfo: null, payFlag: false }),
+isReceive: scr === 'receive', rcvChips: chips('rcvCoin'), rcvCoin: s.rcvCoin, rcvMeta: meta(s.rcvCoin), rcvAddr: ADDR[s.rcvCoin], qr: qr,
+copyAddr: () => this.setState({ copied: true }), copyLabel: s.copied ? 'Copied ✓' : 'Copy',
+toggleReq: () => this.setState({ reqOn: !s.reqOn }), reqOn: s.reqOn, reqMark: s.reqOn ? '✓' : '', reqBox: s.reqOn ? accent : 'transparent', reqAmt: s.reqAmt, onReqAmt: (e) => this.setState({ reqAmt: e.target.value }),
+isTrade: scr === 'trade', pairName: 'KSTD / USD', pairChg: '+4.8% today', pairPrice: '$0.1200', chartLine: line, chartArea: '0,90 ' + line + ' 300,90',
+fromChips: chips('from', s.toC), toChips: chips('toC', s.from), swapAmt: s.swapAmt, onSwapAmt: (e) => this.setState({ swapAmt: e.target.value, swapped: false }),
+flip: () => this.setState({ from: s.toC, toC: s.from, swapped: false }), sw: sw, swapped: s.swapped, doSwap: () => this.setState({ swapped: true }),
+isEarn: scr === 'earn', earnedTotal: this.amt(s.stakes.reduce((t, k) => t + k.earned, 0)),
+stakes: s.stakes.map((k) => ({ name: k.name, amt: this.amt(k.amt), how: k.how, status: k.status, color: k.status === 'Earning' ? 'var(--pos)' : 'var(--warnicon)' })),
+newStake: s.newStake, notNewStake: !s.newStake, openStake: () => this.setState({ newStake: true }), closeStake: () => this.setState({ newStake: false, nsErr: '' }),
+nsAmt: s.nsAmt, onNsAmt: (e) => this.setState({ nsAmt: e.target.value, nsErr: '' }), freeKstd: this.amt(free), nsYearly: this.amt(ns * 0.142 * 0.99),
+helpers: HELP.map((h, i) => ({ name: h[0], note: h[1], fee: h[2], bg: i === s.nsHelper ? 'var(--selrow)' : 'var(--field)', border: i === s.nsHelper ? sel : unsel, pick: () => this.setState({ nsHelper: i }) })),
+hasNsErr: !!s.nsErr, nsErr: s.nsErr, startStake: startStake,
+isMine: scr === 'mine', miners: miners, minedToday: '4.6 KSTD · 0.015 LTC · 104 DOGE · 0.0004 XMR',
+isChatList: scr === 'chat', chats: chats,
+isDm: scr === 'dm', conv: conv, msgs: msgs, reqFiat: this.usd(25 * U.KSTD), canPay: !s.paid, paid: s.paid, payReq: payReq,
+sendToContact: () => this.setState({ screen: 'send', coin: 'KSTD', to: s.chat === 'marcus' ? 1 : 0, toNew: false, step: 2, amt: '', err: '', backTo: 'dm', payFlag: false }),
+draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }), postMsg: () => { if (!s.draft.trim()) return; const xx = Object.assign({}, s.dmExtra); xx[s.chat] = (xx[s.chat] || []).concat([{ who: 'You', text: s.draft.trim() }]); this.setState({ dmExtra: xx, draft: '' }); },
+isNotes: scr === 'notes', notes: notes, markRead: () => this.setState({ notesRead: true }),
+isSettings: scr === 'settings', setGroups: groups, hasToast: !!s.toast, toast: s.toast, lockNow: () => this.setState({ screen: 'lock', toast: '' }),
+tabs: tabs, showTabs: ['home', 'trade', 'earn', 'mine', 'chat'].indexOf(scr) >= 0
+};
+}
+}
+</script>
+</body>
+</html>

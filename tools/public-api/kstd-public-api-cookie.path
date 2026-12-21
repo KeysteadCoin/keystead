@@ -1,0 +1,17 @@
+# Restarts kstd-public-api whenever the node writes a new RPC cookie (each
+# node start), so the API's copy of the token (LoadCredential=, in
+# kstd-public-api.service) is never stale. Path units are watched by
+# systemd itself, as root, so the node's folder stays 0700.
+# Install to /etc/systemd/system/kstd-public-api-cookie.path.
+#
+# PLACEHOLDER: __NODE_DATADIR__, as in kstd-public-api.service.
+
+[Unit]
+Description=Restart kstd-public-api when the node's RPC cookie changes
+
+[Path]
+PathChanged=__NODE_DATADIR__/.cookie
+Unit=kstd-public-api-cookie.service
+
+[Install]
+WantedBy=multi-user.target

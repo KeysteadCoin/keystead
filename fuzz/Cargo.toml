@@ -1,0 +1,331 @@
+[package]
+name = "keystead-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+# Kept out of the main workspace: it builds only with nightly and
+# `cargo fuzz` (see README.md here).
+[workspace]
+members = ["."]
+
+[dependencies]
+# libFuzzer bindings, the standard engine behind `cargo fuzz`.
+libfuzzer-sys = "0.4"
+keystead-common = { path = "../crates/common" }
+keystead-consensus = { path = "../crates/consensus" }
+keystead-wire = { path = "../crates/wire" }
+keystead-wallet-core = { path = "../crates/wallet-core" }
+keystead-messaging = { path = "../crates/messaging" }
+keystead-relay = { path = "../crates/relay" }
+keystead-chat-sync = { path = "../crates/chat-sync" }
+keystead-transport = { path = "../crates/transport" }
+keystead-light = { path = "../crates/light" }
+# Builds C++ (RandomX with cmake, KawPow with cc): under WSL2 that needs
+# cmake and a C++ compiler installed.
+keystead-pow-algos = { path = "../crates/pow-algos" }
+# The target type the AuxPoW checker takes.
+primitive-types = "0.12"
+# The new wallets' parsers of hostile input (pentest 2026-10, wallets):
+# Bitcoin/Litecoin and Solana addresses.
+keystead-btc = { path = "../crates/btc" }
+keystead-sol = { path = "../crates/sol" }
+keystead-eth = { path = "../crates/eth" }
+keystead-xmr = { path = "../crates/xmr" }
+# The pool's stratum parser: lines from miners (2026-10-31).
+keystead-pool = { path = "../crates/pool" }
+# The Monero parsers themselves (the version keystead-xmr pins).
+monero-wallet = { version = "=0.2.0", default-features = false, features = ["std"] }
+# Reads sol_history's input as the JSON a Solana server sends, and checks
+# the ids it accepts (both already in the lockfile through keystead-sol).
+serde_json = "1"
+bs58 = { version = "0.5", default-features = false, features = ["alloc"] }
+# Signs mailbox proofs for relay_store, as a wallet would.
+ed25519-dalek = "3.0.0"
+# A throwaway directory for the chat store chat_receive drives, and raw
+# Olm sessions for its hostile contact (the same crate the chat core uses).
+tempfile = "3"
+# The public API's request heads and routes (kstd-public-api; listing-site
+# stats and compatibility aliases, 2026-12-17).
+keystead-explorer = { path = "../crates/explorer" }
+# The exchange adapter's RPC parsers and methods (kstd-exchange M5).
+kstd-exchange = { path = "../apps/kstd-exchange" }
+anyhow = "1"
+base64 = "0.22"
+zeroize = "1"
+vodozemac = "0.11"
+
+[[bin]]
+name = "wire_message"
+path = "fuzz_targets/wire_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "consensus_decode"
+path = "fuzz_targets/consensus_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "filter_match"
+path = "fuzz_targets/filter_match.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "votes_proof"
+path = "fuzz_targets/votes_proof.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "payment_link"
+path = "fuzz_targets/payment_link.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "chat_decode"
+path = "fuzz_targets/chat_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "chat_receive"
+path = "fuzz_targets/chat_receive.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "relay_store"
+path = "fuzz_targets/relay_store.rs"
+test = false
+doc = false
+bench = false
+
+# The node's evidence stores (ADR 0109 C2).
+[[bin]]
+name = "evidence_store"
+path = "fuzz_targets/evidence_store.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "chat_sync"
+path = "fuzz_targets/chat_sync.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "transport_frames"
+path = "fuzz_targets/transport_frames.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "chat_group"
+path = "fuzz_targets/chat_group.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stake_diff"
+path = "fuzz_targets/stake_diff.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stake_set"
+path = "fuzz_targets/stake_set.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pow_algos"
+path = "fuzz_targets/pow_algos.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "auxpow"
+path = "fuzz_targets/auxpow.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "monero"
+path = "fuzz_targets/monero.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "btc_address"
+path = "fuzz_targets/btc_address.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "eth_rpc"
+path = "fuzz_targets/eth_rpc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xmr_parse"
+path = "fuzz_targets/xmr_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xmr_address"
+path = "fuzz_targets/xmr_address.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "doge_address"
+path = "fuzz_targets/doge_address.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "eth_address"
+path = "fuzz_targets/eth_address.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sol_address"
+path = "fuzz_targets/sol_address.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "swap_note"
+path = "fuzz_targets/swap_note.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ltc_peer"
+path = "fuzz_targets/ltc_peer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sol_history"
+path = "fuzz_targets/sol_history.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pool_stratum"
+path = "fuzz_targets/pool_stratum.rs"
+test = false
+doc = false
+bench = false
+
+# As the main workspace (third_party/README.md).
+[patch.crates-io]
+monero-daemon-rpc = { path = "../third_party/monero-daemon-rpc" }
+# As the workspace: one SQLite per process (third_party/README.md).
+bdk_chain = { path = "../third_party/bdk_chain" }
+
+
+[[bin]]
+name = "room_message"
+path = "fuzz_targets/room_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "swap_board_message"
+path = "fuzz_targets/swap_board_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pool_asic_stratum"
+path = "fuzz_targets/pool_asic_stratum.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "exchange_rpc"
+path = "fuzz_targets/exchange_rpc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "btc_mempool"
+path = "fuzz_targets/btc_mempool.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "netstats_message"
+path = "fuzz_targets/netstats_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "netstats_counts"
+path = "fuzz_targets/netstats_counts.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "reach_message"
+path = "fuzz_targets/reach_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "public_api_route"
+path = "fuzz_targets/public_api_route.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "payout_request"
+path = "fuzz_targets/payout_request.rs"
+test = false
+doc = false
+bench = false

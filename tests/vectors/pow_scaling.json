@@ -1,0 +1,15 @@
+{
+  "description": "Keystead PoW subsidy scaling by votes carried (docs/spec/consensus.md section 7, ADR 0017), mainnet, height 1, fees 1000 units, no staking rewards paid. issued = floor(pow * min(carried, possible) / possible); the coinbase split is taken on issued + fees; reserved = staking budget + (pow - issued). Computed from the spec by a separate calculation (PowerShell BigInteger), not by the implementation.",
+  "pow": 349600456,
+  "staking": 149828767,
+  "fees": 1000,
+  "cases": [
+    { "carried": 5, "possible": 5, "issued": 349600456, "dev": 1748007, "finder": 346105442, "reserved": 149828767 },
+    { "carried": 4, "possible": 5, "issued": 279680364, "dev": 1398406, "finder": 276884552, "reserved": 219748859 },
+    { "carried": 3, "possible": 5, "issued": 209760273, "dev": 1048806, "finder": 207663661, "reserved": 289668950 },
+    { "carried": 0, "possible": 5, "issued": 0, "dev": 5, "finder": 990, "reserved": 499429223 },
+    { "carried": 3, "possible": 3, "issued": 349600456, "dev": 1748007, "finder": 346105442, "reserved": 149828767 },
+    { "carried": 2, "possible": 3, "issued": 233066970, "dev": 1165339, "finder": 230737292, "reserved": 266362253 },
+    { "carried": 5, "possible": 3, "issued": 349600456, "dev": 1748007, "finder": 346105442, "reserved": 149828767 }
+  ]
+}

@@ -1,0 +1,39 @@
+[package]
+name = "kstd-exchange"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead exchange hot-wallet adapter: deposit addresses, finality-based crediting and signed withdrawals, beside a kstd-node, with the exchange's own seed"
+
+[dependencies]
+keystead-common.workspace = true
+keystead-consensus.workspace = true
+# Keys, the encrypted keystore and signing: the desktop wallet's own code
+# (engineering-rules.md, Component boundaries: keys and signing stay in
+# wallet-core).
+keystead-wallet-core.workspace = true
+anyhow.workspace = true
+# Basic auth on the RPC (bitcoind clients send it); already the node's.
+base64 = "0.22"
+# The RPC cookie's random token.
+getrandom.workspace = true
+clap.workspace = true
+hex.workspace = true
+# The adapter's own state: the address index (and, from M2, deposits).
+rusqlite.workspace = true
+serde.workspace = true
+# The node's RPC over HTTP on 127.0.0.1 (as kstd-cli talks to it); no TLS.
+ureq.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true
+
+# Reads a password with the console's echo off (Windows).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Console"] }
+
+[dev-dependencies]
+# A real node in process, for the RPC client's test (tests only: the adapter
+# itself only talks to a node over its RPC).
+keystead-node.workspace = true
+tempfile.workspace = true

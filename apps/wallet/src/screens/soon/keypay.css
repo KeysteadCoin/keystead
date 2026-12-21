@@ -1,0 +1,363 @@
+/* KeyPay (wallet-prototype.dc.html): one card, three parts in a row. */
+.keypay {
+  max-width: 1040px;
+}
+
+.keypay-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+}
+
+.keypay-text {
+  max-width: 680px;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.keypay-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 800px) {
+  .keypay-parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.keypay-parts li {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.keypay-parts p {
+  margin: 0;
+}
+
+.keypay-part-title {
+  font-weight: 600;
+}
+
+.keypay-part-text {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.keypay-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The till (keypay-pos-prototype.dc.html, trimmed for v1). */
+.keypay-till {
+  max-width: 1180px;
+  border-radius: 18px;
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.till-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.till-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.till-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.till-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.till-pad {
+  display: flex;
+  flex: 999 1 420px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.till-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.till-amount strong {
+  font-size: 2.75rem;
+  letter-spacing: -0.02em;
+}
+
+.till-keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.till-keys button {
+  min-height: 68px;
+  border: none;
+  border-radius: 16px;
+  background: var(--card);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.till-add {
+  min-height: 54px;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.till-order {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.till-order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.till-order-head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.till-empty {
+  padding: 32px 8px;
+  text-align: center;
+}
+
+.till-lines li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.till-lines li span {
+  flex: 1;
+}
+
+.till-lines li button {
+  width: 44px;
+  height: 44px;
+}
+
+.till-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.till-charge {
+  min-height: 60px;
+  font-size: 1.25rem;
+}
+
+.till-pay {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--card);
+}
+
+.till-due {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.till-due p {
+  margin: 0;
+}
+
+.till-due strong {
+  font-size: 3.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.till-due button {
+  align-self: flex-start;
+  margin-top: auto;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.till-pay-body {
+  display: flex;
+  flex: 999 1 480px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 28px 32px;
+}
+
+.till-pay-body h2 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.till-coins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.till-coins button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  font-weight: 700;
+}
+
+.till-coins button[aria-pressed="true"] {
+  border: 3px solid var(--accent);
+}
+
+.till-scan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+
+.till-scan .qr {
+  width: 240px;
+  height: 240px;
+  flex: none;
+}
+
+.till-scan-text {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.till-scan-text p {
+  margin: 0;
+}
+
+.till-crypto {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.till-status {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--soft);
+  font-weight: 600;
+}
+
+.till-short,
+.till-expired,
+.till-seen {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.till-note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.till-paid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background: transparent;
+  text-align: center;
+}
+
+.till-paid h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.till-paid p {
+  margin: 0;
+}
+
+.till-paid .till-charge {
+  width: 100%;
+}
+
+.till-tick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.till-paid-what {
+  font-size: 1.25rem;
+}

@@ -1,0 +1,69 @@
+{
+  "comment": "Dogecoin vectors from tests/vectors/doge_bip44.py; the generator first reproduces BIP-32 vector 1, Bitcoin's BIP-44 first address and Dogecoin's (DBus3bam...) for the test phrase.",
+  "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "accounts": [
+    {
+      "path": "m/44'/3'/0'/0/0",
+      "public_key": "02cc6b0dc33aabcf3a23643e5e2919a80c50fb3dd2129ce409bbc5f0d4643d05e0",
+      "addresses": {
+        "mainnet": "DBus3bamQjgJULBJtYXpEzDWQRwF5iwxgC",
+        "testnet": "naxvmcKgLi92MJkVvNBGVPooeJKY4wHDxY",
+        "regtest": "mnHioPj6vMDGiSUKsXWdX9GEPHoeapF8oi"
+      }
+    },
+    {
+      "path": "m/44'/3'/0'/0/1",
+      "public_key": "025a8ad8881f6facdc949c4a4d03257414153faea67e96acf57344660080610788",
+      "addresses": {
+        "mainnet": "DAcDAtJRztxBHyA6D6h8du1HguyTR43Mas",
+        "testnet": "nZfGtu3LvsQuAwjHEvLatJbavnMkT6nw4j",
+        "regtest": "mkz4vgSmWWV9Y5T7C5fwv441fmqrzjjaMc"
+      }
+    },
+    {
+      "path": "m/44'/3'/0'/0/2",
+      "public_key": "03fe19b65ecafe39cc63894f23991a97c0a7f416080cb85da583ed49c5c4cf14ba",
+      "addresses": {
+        "mainnet": "D8K3KyDQ9FXeC3ADCuWW7cnWC7RvjHjV8H",
+        "testnet": "nXN73yxK5DzN51jQEj9xN2NoRypDpTGg4b",
+        "regtest": "migu5mMjes4cS9TEBtVKPmqEAyJLRF6ssJ"
+      }
+    },
+    {
+      "path": "m/44'/3'/0'/0/3",
+      "public_key": "033b4efaaf2b65dc7654fc3a439b7e15db24471c55a6b278a923368151f9d2c2c9",
+      "addresses": {
+        "mainnet": "D6RRdXkUbb3pazkYGXAXwbJY5iC8Tyqwzh",
+        "testnet": "nVUVMYVPXZWYTyKjJLozBztqKaaRRDpq1X",
+        "regtest": "mgoHPKtp7Canq73ZFW9MDkMG4a4XyNXrwR"
+      }
+    },
+    {
+      "path": "m/44'/3'/0'/0/4",
+      "public_key": "03b4b21789f999f8c268d77ff0f6ed80884ec088ddd1b2d10055981d6bc393308a",
+      "addresses": {
+        "mainnet": "DTdrvUHbk5oMyi62tM7LqrjAcXfqB7eaad",
+        "testnet": "nrgveV2Wg4G5rgfDvAko6GKTrQ48HPmtgw",
+        "regtest": "n41igGRwFhLLDpP3sL6A81mtbPYEpMsP2A"
+      }
+    },
+    {
+      "path": "m/44'/3'/0'/1/0",
+      "public_key": "020745c065a8b7cb03a843a57339cf9164d675a2e5010c6fbd61c09239bbb5f4df",
+      "addresses": {
+        "mainnet": "D7ReBLrRv12mi9pYh5HtfFLTt1PSoeAa7e",
+        "testnet": "nWUhuMbLqyVVb8PjitwLuevm7smjk4GRjQ",
+        "regtest": "mhoVw8zmRcZjxG7Zg4GhwQPBrsFrPDRJdh"
+      }
+    },
+    {
+      "path": "m/44'/3'/0'/1/1",
+      "public_key": "02475f40b385bb486ef27171fe119a89ce9b46fa1ab0f5bc542ee0e1e1fcd78623",
+      "addresses": {
+        "mainnet": "D92vUBQJjMhmczzGf7ReUswoDEZuqaNout",
+        "testnet": "nY5zCC9DfLAVVyZTgw56jHY6T6xCsZN58U",
+        "regtest": "mjQnDyYeEyEjs7HHe6QTm2zXC6SKTsjg6T"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "pools": [
+    {
+      "name": "Keystead official pool",
+      "official": true,
+      "stratum": {
+        "randomx": "stratum+tcp://pool.keysteadcoin.com:3333",
+        "kawpow": "stratum+tcp://pool.keysteadcoin.com:3333"
+      },
+      "stats_url": "http://127.0.0.1:3380/stats"
+    }
+  ]
+}

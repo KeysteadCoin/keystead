@@ -1,0 +1,256 @@
+{
+ "description": "Tail proofs (header-v4 \u00a75) computed by tests/vectors/tail_proof.py, a separate implementation of the spec text. Each case: the leaf count (leaf i is SHA256('leaf' || i as u32 LE)), the tail length, the proof, and the merkle root (spec \u00a74.1).",
+ "cases": [
+  {
+   "count": 3,
+   "tail": 2,
+   "proof": [
+    "6c481a1a4ea9d71a698c4b8bbf012e437293ae4968a10cd3713f5943cc308cf9"
+   ],
+   "root": "b68113048b3962277619cb1c5e17104a7a2da09163af291391a57ca172891e0e"
+  },
+  {
+   "count": 4,
+   "tail": 2,
+   "proof": [
+    "fd368a68ce83a1b875ed707334f2311afb6eb2ea9876f760c04932c63cc73e6d"
+   ],
+   "root": "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+  },
+  {
+   "count": 4,
+   "tail": 3,
+   "proof": [
+    "6c481a1a4ea9d71a698c4b8bbf012e437293ae4968a10cd3713f5943cc308cf9"
+   ],
+   "root": "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+  },
+  {
+   "count": 5,
+   "tail": 2,
+   "proof": [
+    "7542924feffa493d830be638b57d073656e140c550c99ad92a84811515931f7d",
+    "fd368a68ce83a1b875ed707334f2311afb6eb2ea9876f760c04932c63cc73e6d"
+   ],
+   "root": "56d246a2332cfaad50a1def5bc1da9581825da03e77a9d20d6d41a1fa38d531a"
+  },
+  {
+   "count": 5,
+   "tail": 3,
+   "proof": [
+    "fd368a68ce83a1b875ed707334f2311afb6eb2ea9876f760c04932c63cc73e6d"
+   ],
+   "root": "56d246a2332cfaad50a1def5bc1da9581825da03e77a9d20d6d41a1fa38d531a"
+  },
+  {
+   "count": 6,
+   "tail": 2,
+   "proof": [
+    "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+   ],
+   "root": "49d0fa8b4d7bc91d8ec67c1b8a240ca69cf83f9d13ce3cf2c5b0135992970ab5"
+  },
+  {
+   "count": 6,
+   "tail": 3,
+   "proof": [
+    "7542924feffa493d830be638b57d073656e140c550c99ad92a84811515931f7d",
+    "fd368a68ce83a1b875ed707334f2311afb6eb2ea9876f760c04932c63cc73e6d"
+   ],
+   "root": "49d0fa8b4d7bc91d8ec67c1b8a240ca69cf83f9d13ce3cf2c5b0135992970ab5"
+  },
+  {
+   "count": 7,
+   "tail": 2,
+   "proof": [
+    "f7daf77cc914638c4ccad08d63d1b5924e7417ad855c5f2875bdbe61db1dc4c9",
+    "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+   ],
+   "root": "21399bb8ec1e758d2bc06baa7868d5f35637dcb66c120bc99e0ebc3ca9aece9c"
+  },
+  {
+   "count": 7,
+   "tail": 3,
+   "proof": [
+    "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+   ],
+   "root": "21399bb8ec1e758d2bc06baa7868d5f35637dcb66c120bc99e0ebc3ca9aece9c"
+  },
+  {
+   "count": 8,
+   "tail": 2,
+   "proof": [
+    "1d38dd4da7623f3d04cd72707c8b14cc98280727e4b5699cfcd73d01d48a8998",
+    "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+   ],
+   "root": "98cd876f1f06a99c7f69fd12533c784870902f8e94ebf10023000902cff27c8d"
+  },
+  {
+   "count": 8,
+   "tail": 3,
+   "proof": [
+    "f7daf77cc914638c4ccad08d63d1b5924e7417ad855c5f2875bdbe61db1dc4c9",
+    "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+   ],
+   "root": "98cd876f1f06a99c7f69fd12533c784870902f8e94ebf10023000902cff27c8d"
+  },
+  {
+   "count": 9,
+   "tail": 2,
+   "proof": [
+    "f740a1a9f68c46ae4667cca72723003859143856f5bfb9a0ed34239548590706",
+    "1d38dd4da7623f3d04cd72707c8b14cc98280727e4b5699cfcd73d01d48a8998",
+    "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+   ],
+   "root": "eee3b04e72b85d4f6c59c27713c8b390129e480585bcb541775db4b225e36fa8"
+  },
+  {
+   "count": 9,
+   "tail": 3,
+   "proof": [
+    "1d38dd4da7623f3d04cd72707c8b14cc98280727e4b5699cfcd73d01d48a8998",
+    "4dd3f901dc1fc4d4f90cb1c284ec385b3af06117ea20e7bb0edb18e1d11f5b1e"
+   ],
+   "root": "eee3b04e72b85d4f6c59c27713c8b390129e480585bcb541775db4b225e36fa8"
+  },
+  {
+   "count": 16,
+   "tail": 2,
+   "proof": [
+    "f97b6b2efeda0a8ba2ed50952f39755a525a6db1fa1743de26cf61450d03e808",
+    "364c61141d8dd531171a5715a6669cc94f66a43ea4ee30f3166ff1c30af0828b",
+    "98cd876f1f06a99c7f69fd12533c784870902f8e94ebf10023000902cff27c8d"
+   ],
+   "root": "feab92afb3ea1e4fd8e3107c26317c53702f2014377850fd21ffbd04fc3f89fe"
+  },
+  {
+   "count": 16,
+   "tail": 3,
+   "proof": [
+    "a8473338e114a6675593c1d458c061a9015921b1dbcc8ae63fe815affadd9bf1",
+    "364c61141d8dd531171a5715a6669cc94f66a43ea4ee30f3166ff1c30af0828b",
+    "98cd876f1f06a99c7f69fd12533c784870902f8e94ebf10023000902cff27c8d"
+   ],
+   "root": "feab92afb3ea1e4fd8e3107c26317c53702f2014377850fd21ffbd04fc3f89fe"
+  },
+  {
+   "count": 17,
+   "tail": 2,
+   "proof": [
+    "cde46132727c48984f3975ce941ad468cb51e880da8ce906bb969bf6a6199838",
+    "f97b6b2efeda0a8ba2ed50952f39755a525a6db1fa1743de26cf61450d03e808",
+    "364c61141d8dd531171a5715a6669cc94f66a43ea4ee30f3166ff1c30af0828b",
+    "98cd876f1f06a99c7f69fd12533c784870902f8e94ebf10023000902cff27c8d"
+   ],
+   "root": "8ec250c269c3ef6dd20f607d3c6538062199c2c75a6550cb6d0179e645e5aca5"
+  },
+  {
+   "count": 17,
+   "tail": 3,
+   "proof": [
+    "f97b6b2efeda0a8ba2ed50952f39755a525a6db1fa1743de26cf61450d03e808",
+    "364c61141d8dd531171a5715a6669cc94f66a43ea4ee30f3166ff1c30af0828b",
+    "98cd876f1f06a99c7f69fd12533c784870902f8e94ebf10023000902cff27c8d"
+   ],
+   "root": "8ec250c269c3ef6dd20f607d3c6538062199c2c75a6550cb6d0179e645e5aca5"
+  },
+  {
+   "count": 33,
+   "tail": 2,
+   "proof": [
+    "aa5575f03d6a474a2770876912411757fe8f45e2704e75b8143d8f47cb556e8b",
+    "b3d5b4323f6ffef24b2aef501a0f5594e8666d471373879cf7dc07324e9cad2c",
+    "b9ecb4748f834269a3211d9210142efb1de29b6a24c3db802ed4d299279ffe75",
+    "00c928e4bacf61604be39b695c79da8d08d17bbebc42cdde7d44fae050837f70",
+    "feab92afb3ea1e4fd8e3107c26317c53702f2014377850fd21ffbd04fc3f89fe"
+   ],
+   "root": "aeeb341563b0e29f5a534a6d5a136debb5f684e44b7707c3bf5575ebd2d18495"
+  },
+  {
+   "count": 33,
+   "tail": 3,
+   "proof": [
+    "b3d5b4323f6ffef24b2aef501a0f5594e8666d471373879cf7dc07324e9cad2c",
+    "b9ecb4748f834269a3211d9210142efb1de29b6a24c3db802ed4d299279ffe75",
+    "00c928e4bacf61604be39b695c79da8d08d17bbebc42cdde7d44fae050837f70",
+    "feab92afb3ea1e4fd8e3107c26317c53702f2014377850fd21ffbd04fc3f89fe"
+   ],
+   "root": "aeeb341563b0e29f5a534a6d5a136debb5f684e44b7707c3bf5575ebd2d18495"
+  },
+  {
+   "count": 100,
+   "tail": 2,
+   "proof": [
+    "82e35847e812a352f5a1934bb4e54f3eb02585801e0a64f700c33c54f3b1c698",
+    "ecfaeb1691bb5db89893014487d96c2d29de1bbedc1e13ff03ef5805e1e3b77f",
+    "5d25116e1084aafd0c4c95ceb7cf44d4104c2b23983aab92a5c499f9a906e323"
+   ],
+   "root": "53d409d9c76a23f38d36b34e4720f5db76633b8aa2f8205fb2061cc54778257e"
+  },
+  {
+   "count": 100,
+   "tail": 3,
+   "proof": [
+    "e99890abb079f3c046e5b96067271e4ae75030274be436054923839f8e664818",
+    "ecfaeb1691bb5db89893014487d96c2d29de1bbedc1e13ff03ef5805e1e3b77f",
+    "5d25116e1084aafd0c4c95ceb7cf44d4104c2b23983aab92a5c499f9a906e323"
+   ],
+   "root": "53d409d9c76a23f38d36b34e4720f5db76633b8aa2f8205fb2061cc54778257e"
+  },
+  {
+   "count": 255,
+   "tail": 2,
+   "proof": [
+    "df02bf4e92dfc84faaf454d4f4dec7bf867c292ac422a5910523800342d54c74",
+    "56ac12b64b921b9356c7b92e292979c14142c680625bbfa7ba82e2f5d12a21ac",
+    "46d3aa9ebceeb0633cc302699e4e4cbbfbab259c80790123610f6a13649bcade",
+    "9401639be7dab14a00752c56105e2d7ee6b027830327ca9f23dcda64eff01282",
+    "99acdbe585d22015e0f253fc5b982834b9e1a8054fa68f4c0634ad23364ac86c",
+    "86cdff392343a9d389bf6c4f6fc718a87bf1cfafbea930eeaef29f210da985f2",
+    "f85e7f5ee76e43540f949a28438b8f68687afa4a96f7900a3b14b39e82c3a0dc"
+   ],
+   "root": "990a5d5f501ce38d93752b59aa5157556c88c9e36f415e8557b3742713c14611"
+  },
+  {
+   "count": 255,
+   "tail": 3,
+   "proof": [
+    "56ac12b64b921b9356c7b92e292979c14142c680625bbfa7ba82e2f5d12a21ac",
+    "46d3aa9ebceeb0633cc302699e4e4cbbfbab259c80790123610f6a13649bcade",
+    "9401639be7dab14a00752c56105e2d7ee6b027830327ca9f23dcda64eff01282",
+    "99acdbe585d22015e0f253fc5b982834b9e1a8054fa68f4c0634ad23364ac86c",
+    "86cdff392343a9d389bf6c4f6fc718a87bf1cfafbea930eeaef29f210da985f2",
+    "f85e7f5ee76e43540f949a28438b8f68687afa4a96f7900a3b14b39e82c3a0dc"
+   ],
+   "root": "990a5d5f501ce38d93752b59aa5157556c88c9e36f415e8557b3742713c14611"
+  },
+  {
+   "count": 1000,
+   "tail": 2,
+   "proof": [
+    "3b38c13e12d31e9142cf1c3fdb714657de747fbbbfdcac70c14640bb52ca8cbe",
+    "97e00868262f5695a9bf1ad5c5e46d09da41c2166b1f1b882373c1e88e3ea9c5",
+    "2e076f57201dcde922ff3023bce58709e88a9424dc01c1e42177155409ae2f4f",
+    "3476f7a7fbee68fb3a7a722842420984ed6962811ef36420f1d277aaac9b8f67",
+    "8fb4d92365e44d6fd3d31785340d7e8d41adaf775e06b60d088599490bb34b59",
+    "d5c03b30ab805e1cb85a9248194bc6bce2233a4c35ef8d5a7ab41fcfc8ba709f",
+    "dae7d5ece5128e88ee50e587b5e093f0ad894ca0796a5929a61fc68e2ba29639"
+   ],
+   "root": "50bda6e4c27c3543e7d946d9af4e13756ef351c7e86544cf637f72a32d54e248"
+  },
+  {
+   "count": 1000,
+   "tail": 3,
+   "proof": [
+    "d6d2a01835c5873e37feccbe9997e40962fa531c4b3fa75d4a4e6384e0affe23",
+    "97e00868262f5695a9bf1ad5c5e46d09da41c2166b1f1b882373c1e88e3ea9c5",
+    "2e076f57201dcde922ff3023bce58709e88a9424dc01c1e42177155409ae2f4f",
+    "3476f7a7fbee68fb3a7a722842420984ed6962811ef36420f1d277aaac9b8f67",
+    "8fb4d92365e44d6fd3d31785340d7e8d41adaf775e06b60d088599490bb34b59",
+    "d5c03b30ab805e1cb85a9248194bc6bce2233a4c35ef8d5a7ab41fcfc8ba709f",
+    "dae7d5ece5128e88ee50e587b5e093f0ad894ca0796a5929a61fc68e2ba29639"
+   ],
+   "root": "50bda6e4c27c3543e7d946d9af4e13756ef351c7e86544cf637f72a32d54e248"
+  }
+ ]
+}

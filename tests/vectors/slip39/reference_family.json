@@ -1,0 +1,46 @@
+[
+  {
+    "secret": "00112233445566778899aabbccddeeff",
+    "threshold": 2,
+    "count": 3,
+    "pieces": [
+      "inside desert academic acid artwork patrol duckling exchange august paper burning email famous crush voter rival august syndrome picture disease",
+      "inside desert academic agency dryer ladle acne taught manager chew lilac froth single email reject angry ecology depict invasion founder",
+      "inside desert academic always crisis alive energy rapids scholar response evil squeeze program withdraw hesitate gross minister rescue skunk sheriff"
+    ]
+  },
+  {
+    "secret": "ffeeddccbbaa99887766554433221100",
+    "threshold": 3,
+    "count": 5,
+    "pieces": [
+      "surface crush academic acne cover unwrap news fiscal taste twice remind smug party exotic laden silent relate raspy duke believe",
+      "surface crush academic agree biology timely reaction lips member echo morning swimming ocean taste window traffic submit lunch spill wrote",
+      "surface crush academic amazing damage devote empty else costume isolate album mental join avoid argue human owner chubby trash clinic",
+      "surface crush academic arcade beyond easel have mule jacket spelling crowd license easy overall mansion evoke work campus adjust shaped",
+      "surface crush academic axle acid enjoy library pink plunge license medical library change dilemma ladle juice phantom aircraft lair cargo"
+    ]
+  },
+  {
+    "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "threshold": 2,
+    "count": 3,
+    "pieces": [
+      "rhyme evoke academic acid acquire symbolic float bishop smug lilac parking stilt cleanup mobile explain shadow index award both item paces spend depend pumps flip critical carbon emission location hospital prayer home fishing",
+      "rhyme evoke academic agency activity transfer crisis privacy browser orbit phrase dynamic rocky smug inmate spider spew ocean tenant type crisis mailman equip fake seafood harvest lair estate plunge plains enlarge screw paper",
+      "rhyme evoke academic always afraid valid rhyme amount terminal inside process beard purchase spit downtown valuable dress coding teacher dress voice guest season busy inmate hanger syndrome debut lawsuit change garbage dynamic clogs"
+    ]
+  },
+  {
+    "secret": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+    "threshold": 3,
+    "count": 5,
+    "pieces": [
+      "alarm result academic acne advance emerald diminish parking negative wine salon blessing tadpole bucket single general breathe category maiden distance elevator exhaust worthy forget surface society educate advance garlic roster society being airport",
+      "alarm result academic agree avoid username thumb grocery patrol ruin debut mixture spirit pants capacity hesitate ceramic eclipse dragon glad snapshot analysis rebuild much peanut acid juice ruler duke segment pickup antenna hospital",
+      "alarm result academic amazing alive provide standard typical beard intend vegan deliver arena episode crisis often calcium beam leader swing safari ceiling facility frozen sweater educate plastic negative paid diminish junction costume course",
+      "alarm result academic arcade anxiety agency aide crisis crucial evil acne random alcohol upstairs width national clock hush deliver loan failure grumpy budget mild percent method minister forecast sack decent arena decorate elite",
+      "alarm result academic axle amuse listen likely volume arcade fake quick lift elevator graduate junior jury estate smoking flexible juice holy bucket float eraser withdraw debut scatter manual grocery likely security crunch database"
+    ]
+  }
+]

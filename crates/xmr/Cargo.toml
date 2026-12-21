@@ -1,0 +1,104 @@
+[package]
+name = "keystead-xmr"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Monero self-custody (ADR 0059, ADR 0098): keys from the wallet's recovery
+# seed by Cake Wallet's BIP-39 scheme. Never Monero cryptography of our own
+# (ADR 0059 #7): BIP-32 is the audited `bip32` over k256, the scalars come
+# only from curve25519-dalek's `Scalar::from_bytes_mod_order`, and the hash
+# is RustCrypto's Keccak-256; addresses, subaddresses, scanning and signing
+# come from monero-oxide once its changes since the audit are reviewed.
+
+[dependencies]
+bip32.workspace = true
+# monero-oxide (ADR 0098, "XMR: checked before code"): audited by Cypher
+# Stack at serai 48db06f; the changes to 0.2.0 were reviewed separately
+# (2026-10-30). Every monero-* crate is pinned exactly, since they depend on
+# one another by caret ranges. `ViewPair` and the address types only, for
+# now: scanning, sending and the RPC get their own review before they're
+# used. No build-time generators (`default-features = false`).
+monero-wallet = { version = "=0.2.0", default-features = false, features = ["std"] }
+monero-address = { version = "=0.1.0", default-features = false }
+monero-base58 = { version = "=0.1.0", default-features = false }
+monero-borromean = { version = "=0.1.0", default-features = false }
+monero-bulletproofs = { version = "=0.1.0", default-features = false }
+monero-bulletproofs-generators = { version = "=0.1.0", default-features = false }
+monero-clsag = { version = "=0.1.0", default-features = false }
+monero-ed25519 = { version = "=0.1.0", default-features = false }
+monero-interface = { version = "=0.2.0", default-features = false }
+monero-io = { version = "=0.1.0", default-features = false }
+monero-mlsag = { version = "=0.1.0", default-features = false }
+monero-oxide = { version = "=0.1.0", default-features = false }
+monero-primitives = { version = "=0.1.0", default-features = false }
+std-shims = { version = "=0.1.5", default-features = false }
+# Stage 2: fetching blocks from Monero nodes (reviewed 2026-10-30 for
+# view-key scanning, with conditions). Its own HTTP client (simple-request)
+# isn't used: Keystead's ureq transport caps sizes, refuses redirects and
+# sends the right Content-Type. The futures it returns need no runtime;
+# they run on futures-executor (already in the lockfile).
+monero-daemon-rpc = { version = "=0.2.0", default-features = false, optional = true }
+monero-epee = { version = "=0.2.1", default-features = false, optional = true }
+futures-executor = { version = "0.3", default-features = false, features = ["std"] }
+# TLS declared here, not left to app-core (XMR review survey, item 9): mainnet
+# nodes are reached over HTTPS only.
+ureq = { workspace = true, optional = true, features = ["tls"] }
+# Pinned HTTPS to mainnet nodes (mainnet transport still an open decision,
+# #87; reviewed before mainnet): the same
+# rustls, rustls-webpki and Mozilla root store that ureq's `tls` brings
+# (no new crate in Cargo.lock), named here because the pin check wraps
+# rustls's own certificate verifier. `ring` only, as ureq uses: never
+# rustls's default aws-lc-rs.
+rustls = { version = "0.23", optional = true, default-features = false, features = ["ring", "std", "tls12"] }
+webpki = { package = "rustls-webpki", version = "0.103", optional = true, default-features = false, features = ["alloc"] }
+webpki-roots = { version = "1", optional = true }
+# Also checks a pasted Bitcoin-family address's checksum (XMR review #9),
+# so not only with `net`.
+sha2.workspace = true
+# The operating system's randomness for signing and each transaction's
+# fresh outgoing view key (stage 3); the rand_core monero-oxide uses.
+rand_core = { version = "0.6", features = ["getrandom"] }
+curve25519-dalek.workspace = true
+keystead-common.workspace = true
+# Names a pasted Bitcoin, Litecoin, Dogecoin, Ethereum or Solana address
+# rather than calling it invalid (XMR review survey, item 8), as the ETH crate does.
+bech32.workspace = true
+bs58 = { version = "0.5", default-features = false, features = ["alloc"] }
+keystead-consensus.workspace = true
+sha3.workspace = true
+thiserror.workspace = true
+# The scan state, kept by the caller as JSON.
+serde.workspace = true
+# A node's answer about one transaction, read here (node.rs: the
+# library's reader refuses monerod's "not found"); both are workspace
+# dependencies already.
+hex.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true
+# Monero's 25-word seed, for the export (ADR 0059, ADR 0098): vendored
+# from monero-oxide's monero-wallet-util at a pinned commit, since the
+# crates.io release is a placeholder (third_party/README.md).
+monero-seed = { path = "../../third_party/monero-seed" }
+# The export file, sealed under a password the user chooses (ADR 0059): the
+# wallet file's own Argon2id and XChaCha20-Poly1305, as wallet-core uses.
+argon2.workspace = true
+chacha20poly1305.workspace = true
+
+[features]
+# Talking to Monero nodes (the transport and the daemon client). Off for
+# kstd-xmr-recover, which has no network code at all (ADR 0059, "Recovery
+# tool").
+default = ["net"]
+net = [
+    "dep:ureq",
+    "dep:monero-daemon-rpc",
+    "dep:monero-epee",
+    "dep:rustls",
+    "dep:webpki",
+    "dep:webpki-roots",
+]
+
+[dev-dependencies]
+bip39.workspace = true

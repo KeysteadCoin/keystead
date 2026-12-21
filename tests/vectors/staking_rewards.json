@@ -1,0 +1,11 @@
+{
+  "description": "Keystead staking reward vectors (docs/spec/consensus.md section 4.7), mainnet parameters (60 s blocks, so 525,600 blocks a year). budget is the staking budget of a block in the first halving era. Computed from the spec formula by a separate calculation (PowerShell BigInteger), not by the implementation. Amounts are base units; apr_basis_points is the display rate, rounded down.",
+  "budget": 149828767,
+  "cases": [
+    { "name": "budget above the 35% cap", "staked": 100000000000000, "reserve": 0, "pool": 66590563, "gross": 13318112, "fund_fee": 66590, "net": 13184932, "apr_basis_points": 3499 },
+    { "name": "budget inside the clamp", "staked": 500000000000000, "reserve": 0, "pool": 149828767, "gross": 29965753, "fund_fee": 149828, "net": 29666097, "apr_basis_points": 1574 },
+    { "name": "below 1%, reserve too small to reach it", "staked": 10000000000000000, "reserve": 10000000, "pool": 159828767, "gross": 31965753, "fund_fee": 159828, "net": 31646097, "apr_basis_points": 84 },
+    { "name": "below 1%, topped up to the floor", "staked": 10000000000000000, "reserve": 1000000000, "pool": 190258751, "gross": 38051750, "fund_fee": 190258, "net": 37671234, "apr_basis_points": 99 },
+    { "name": "nothing staked", "staked": 0, "reserve": 0, "pool": 0, "gross": 0, "fund_fee": 0, "net": 0, "apr_basis_points": 0 }
+  ]
+}

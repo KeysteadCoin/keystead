@@ -1,0 +1,91 @@
+[package]
+name = "keystead-node"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kstd-node"
+path = "src/main.rs"
+
+[[bin]]
+name = "kstd-cli"
+path = "src/bin/cli.rs"
+
+[features]
+# Test-only: lets a test node commit its blocks to a forged stake root, to
+# build branches an honest node would refuse (the light client's forging-node
+# tests, header-v4 §8). Refused in any build without debug assertions.
+forging = []
+# Pentest 2026-10: builds `tests/pentest.rs`, the P2P attack harness. Off by
+# default and never enabled by a shipped build.
+pentest = []
+
+[dependencies]
+keystead-common = { workspace = true, features = ["rpc-server"] }
+keystead-consensus.workspace = true
+keystead-pow-algos.workspace = true
+# For the WorkSource trait the in-process mining backend implements.
+keystead-miner.workspace = true
+# For the ChainSource trait the embedded-node wallet backend implements.
+keystead-wallet-core.workspace = true
+# The P2P wire format, shared with the light client (ADR 0034).
+keystead-wire.workspace = true
+# The chat relay store, served to wallets over P2P (ADR 0038).
+keystead-relay.workspace = true
+# Encrypted P2P connections (ADR 0040).
+keystead-transport.workspace = true
+# Wipes the node key file's bytes once read.
+zeroize.workspace = true
+# HTTP Basic auth on the RPC, as merged-mining pool software sends it
+# (docs/plans/asic-lanes.md, part 1). Already built into the node through
+# ureq: nothing new compiles.
+base64 = "0.22"
+anyhow.workspace = true
+clap.workspace = true
+# OS CSPRNG for the RPC auth token and the P2P self-connection nonce.
+getrandom.workspace = true
+hex.workspace = true
+primitive-types.workspace = true
+rocksdb.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+# Blocking HTTP client for the command-line tool's RPC calls. The RPC server
+# is a small strict one on std (ADR 0027). `tls` for the launch beacon's
+# drand mirrors (ADR 0126): rustls with ring and the webpki roots, already
+# in the workspace through the wallet and the miner.
+ureq = { workspace = true, features = ["tls"] }
+# A seed server's country lookup for the network page's node counts
+# (docs/design/network-stats.md): an offline DB-IP Lite file, no lookup
+# service. A reader for that file format would be far more than 50 lines.
+maxminddb.workspace = true
+# The IPv6 listener (ADR 0121): std can't set IPV6_V6ONLY before binding,
+# and Linux binds `[::]` dual-stack by default, which would take the IPv4
+# listener's port. Already in the lockfile (the pentest harness used it).
+socket2 = "0.6"
+
+# Owner-only access lists on the RPC cookie and the node key (pentest F-1).
+# Microsoft's raw bindings, already in the dependency graph at this version
+# (through clap's anstyle-wincon and tempfile); only extra features here.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    # The default gateway, for PCP and NAT-PMP (ADR 0113 addendum).
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+# Builds stakes with valid deposit signatures in tests.
+keystead-consensus = { workspace = true, features = ["test-util"] }
+# Signs votes and delegation records by hand in the delegation tests.
+secp256k1.workspace = true
+# Signs mailbox proofs in the chat relay test, as a wallet would.
+ed25519-dalek.workspace = true
+tempfile.workspace = true
+# Property tests of the evidence stores (ADR 0109 C2).
+proptest.workspace = true

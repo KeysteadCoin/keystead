@@ -1,0 +1,106 @@
+[package]
+name = "keystead-wallet-core"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kstd-keytool"
+path = "src/bin/keytool.rs"
+
+[features]
+# Pentest 2026-10 (wallets): builds the Bitcoin wallet and swap attack
+# tests in `src/wallet/pentest_btc.rs`. Off by default and never enabled by
+# a shipped build.
+pentest = []
+# The wallet's local history encrypted at rest (ADR 0122; a mainnet
+# gate). SQLite becomes SQLCipher, with OpenSSL's crypto built from source
+# (a native Perl is needed on Windows). The wallet app turns it on; the
+# node, pool and exchange binaries built on their own (`-p`, as releases
+# and the servers do) have neither. A whole-workspace build turns it on
+# for them too, which changes nothing they write: only the wallet's own
+# files ever use it.
+at-rest = ["rusqlite/bundled-sqlcipher-vendored-openssl"]
+# Helpers for other crates' tests that rebuild a wallet folder as an older
+# build left it (`test_support`). Never enabled by a shipped build.
+test-util = []
+# `PayoutKey::from_secret`, a payout key held in memory, for other crates'
+# tests (the pool's dev-dependencies). Never enabled by a shipped build:
+# real payout keys come only from a key file.
+test-keys = []
+
+[dependencies]
+keystead-common.workspace = true
+keystead-consensus.workspace = true
+# Bitcoin keys and signing (ADR 0090, review M3): spending safety lives
+# here, so Bitcoin payments are signed here too, only after their sign-off.
+keystead-btc.workspace = true
+keystead-sol.workspace = true
+keystead-eth.workspace = true
+keystead-xmr.workspace = true
+# `kstd-keytool team-sign` / `team-hide`: the official channels' message
+# format (WIRING.md, "Chat: official channels").
+keystead-wire.workspace = true
+# The team key, room keys and signed announcements (announcement.rs):
+# Ed25519 from the audited library, already used for SOL keys.
+ed25519-dalek.workspace = true
+anyhow.workspace = true
+# Audited building blocks for the keystore and HD wallet. Nothing here is
+# hand-rolled cryptography.
+argon2.workspace = true
+bip32.workspace = true
+bip39.workspace = true
+# The finality key: EIP-2333 derivation and BLS signing (finality.md §1).
+blst.workspace = true
+chacha20poly1305.workspace = true
+# The swap recovery note (ADR 0090 #4): plain ChaCha20, already in the lock
+# file through chacha20poly1305.
+chacha20.workspace = true
+# Checksummed heir and claim codes (ADR 0051), as addresses use.
+bech32.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+# OS CSPRNG for key generation.
+getrandom.workspace = true
+hex.workspace = true
+# Derives the safety-file key from the seed (RFC 5869), so no key
+# derivation is hand-rolled.
+hkdf.workspace = true
+sha2.workspace = true
+# SLIP-39 recovery pieces (ADR 0024): the standard's PBKDF2 and HMAC from
+# RustCrypto, and a constant-time digest comparison. Only the share format
+# is our code.
+hmac.workspace = true
+pbkdf2.workspace = true
+subtle.workspace = true
+secp256k1 = { workspace = true, features = ["global-context"] }
+thiserror.workspace = true
+# Wipes key material from memory when it is dropped.
+zeroize.workspace = true
+# The helper node's encrypted key file (ADR 0109 #75): its password typed
+# with the terminal's echo off, for `kstd-node --service-node` and
+# `kstd-keytool`. Already in the lock file at this exact version through
+# tools/xmr-recovery; doing it by hand is platform code with `unsafe` on
+# each OS.
+rpassword = "=7.5.4"
+
+# Windows: creating family-recovery pages with a user-only access list
+# (pentest F-20). Already in the lock file through other crates; only the
+# bindings, no code of its own.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",
+] }
+
+
+[dev-dependencies]
+keystead-btc = { workspace = true, features = ["test-util"] }
+proptest.workspace = true
+tempfile.workspace = true

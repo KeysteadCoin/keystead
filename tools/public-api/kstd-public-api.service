@@ -1,0 +1,82 @@
+# kstd-public-api: the read-only public API (docs/design/public-api.md)
+# behind a locally managed Cloudflare Tunnel. README.md in this folder says
+# how to install it. Install to /etc/systemd/system/kstd-public-api.service.
+#
+# PLACEHOLDER: __NODE_DATADIR__ below is the node's data folder, the one
+# kstd-node runs with (/var/lib/keystead/testnet on a seed set up by
+# tools/seed-node/setup.sh). The README's sed command replaces it; the unit
+# won't start until it has been.
+#
+# Runs as its own non-login user, kstd-api, which can't read the node's
+# folder at all. The node's RPC cookie (0600, in a 0700 folder) reaches it
+# through LoadCredential=: at each start systemd, as root, copies that one
+# file into /run/credentials/kstd-public-api.service/, readable by this
+# service alone, and --datadir points there. So the service sees the cookie
+# and nothing else of the node: no node key, chain, chat store or wallet.
+# The node writes a new cookie each start; kstd-public-api-cookie.path
+# restarts this service when it does.
+
+[Unit]
+Description=Keystead testnet public read-only API (api.keysteadcoin.com)
+After=network.target kstd-node.service
+Wants=kstd-node.service
+
+[Service]
+User=kstd-api
+Group=kstd-api
+# The cookie as `.cookie` in the credentials folder: the file name the API
+# looks for in its --datadir.
+LoadCredential=.cookie:__NODE_DATADIR__/.cookie
+# The index (ADR 0110): /var/lib/kstd-public-api, made by systemd for this
+# user, 0700, and the only folder this service may write (SQLite keeps its
+# journal next to the file). The pools list in /etc/keystead is read-only.
+StateDirectory=kstd-public-api
+StateDirectoryMode=0700
+ExecStart=/usr/local/bin/kstd-public-api \
+    --network testnet \
+    --datadir /run/credentials/kstd-public-api.service \
+    --listen 127.0.0.1:3390 \
+    --behind-cloudflare \
+    --mainnet-not-launched \
+    --index /var/lib/kstd-public-api/explorer-index.sqlite \
+    --pools /etc/keystead/pools.json
+# --mainnet-not-launched: /mainnet/... answers "not launched yet" (404)
+# until mainnet's own API runs; remove it from this testnet unit then.
+Restart=on-failure
+RestartSec=10
+
+# This computer only: the node's RPC, the pool's stats, and cloudflared.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+UMask=0077
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+# The index's first catch-up reads the whole chain; 512 MB is plenty.
+MemoryMax=512M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

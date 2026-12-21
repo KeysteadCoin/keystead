@@ -1,0 +1,47 @@
+{
+  "network": "testnet",
+  "version": "0.2.5",
+  "commit": "f03881644ee3a14035fdf9d50d0a2a03c3878b34",
+  "files": [
+    {
+      "path": "Keystead_0.2.5_x64-setup.exe",
+      "sha256": "d5a6e709c88a58c3a18d5de518a95c7b812387804d2c40f8b633238618f7f29a"
+    },
+    {
+      "path": "Keystead_0.2.5_amd64.deb",
+      "sha256": "eaddb24cfc7e4000941f31a97735d283d01eead5ab66639b3c6c62c3a5418518"
+    },
+    {
+      "path": "binaries/kstd-node.exe",
+      "sha256": "12609be02e4e252bba07175967902b814779e5877a3d3419ce47207464698be1"
+    },
+    {
+      "path": "binaries/kstd-cli.exe",
+      "sha256": "e6fd70ab1ab6cbd0477c40bf654271549498c7778554fd8a1cc0ffc7aca4275e"
+    },
+    {
+      "path": "binaries/kstd-miner.exe",
+      "sha256": "e8052a73be071bfa1cddef488cf7d2c484bbbddb0cdd6ac300eb2ee1feae5bd0"
+    },
+    {
+      "path": "binaries/kstd-keytool.exe",
+      "sha256": "b81114d94d75f9e7daac247ebe2a26d280de9bbe9650289001e410148f2fe142"
+    },
+    {
+      "path": "binaries/linux/kstd-node",
+      "sha256": "e453f69286f6de2f2e94b4332a9b6b18454bef8efa4457b2e35fb164db4fef3f"
+    },
+    {
+      "path": "binaries/linux/kstd-cli",
+      "sha256": "5c6e2a1e0eccb518e9b5603d51eb7593d939bcca50f8ba207c8eefd8417cf57a"
+    },
+    {
+      "path": "binaries/linux/kstd-miner",
+      "sha256": "14c7d7dccb2cc884a9fe4576c9d9fec66491acfd0b357bef8bea0b51ec76c316"
+    },
+    {
+      "path": "binaries/linux/kstd-keytool",
+      "sha256": "bfb9ae3ace1a0d41bd17a29c3b4d2b733e7b4b59efca6444dc4c04203e1bb52e"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[package]
+name = "keystead-sol"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Solana self-custody (ADR 0091): keys from the wallet's recovery seed by
+# SLIP-0010 (ed25519), addresses, and the restore scan's candidate paths.
+# No UI code. SLIP-0010 is our own ~30 lines over the audited hmac, sha2 and
+# ed25519-dalek (owner, 2026-10-27): the one maintained crate,
+# ed25519-dalek-bip32 0.3, derives correctly but leaves the derived keys and
+# chain codes unwiped and pins ed25519-dalek 2 beside the workspace's 3.
+
+[dependencies]
+keystead-common.workspace = true
+# Tells a pasted Bitcoin/Litecoin bech32 address from a Solana one by its
+# checksum, not its prefix.
+bech32.workspace = true
+keystead-consensus.workspace = true
+# Solana's own base58 crate; already in the workspace's lockfile.
+bs58 = { version = "0.5", default-features = false, features = ["alloc"] }
+ed25519-dalek.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+# Balances from JSON-RPC providers (S2): blocking HTTPS with a timeout, as
+# the app's price feed does, and JSON read with serde_json.
+serde_json.workspace = true
+ureq = { workspace = true, features = ["tls"] }
+
+[features]
+# Attack tests of the pentest (tests/pentest_sol.rs); off by default.
+pentest = []
+
+[dev-dependencies]
+# The BIP-39 phrase -> seed step for the vectors; production code takes
+# the 64-byte seed from wallet-core and never parses phrases.
+bip39.workspace = true
+# Reads tests/vectors/sol_slip10.json.
+serde_json.workspace = true

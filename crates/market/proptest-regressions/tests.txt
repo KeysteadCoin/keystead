@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 6f1856e8bceda5f0199231dc420089dfb5ab6118c6a26a002f8f7cd9adf54128 # shrinks to ops = [WinOp { kind: 0, who: 2, side: 0, amount: 1, dh: 2016, fresh: true }, WinOp { kind: 0, who: 2, side: 2, amount: 9999, dh: 0, fresh: true }, WinOp { kind: 0, who: 0, side: 0, amount: 1, dh: 11880, fresh: true }, WinOp { kind: 3, who: 0, side: 0, amount: 1, dh: 0, fresh: true }, WinOp { kind: 0, who: 0, side: 2, amount: 8, dh: 0, fresh: true }, WinOp { kind: 9, who: 0, side: 0, amount: 612260, dh: 0, fresh: true }, WinOp { kind: 4, who: 0, side: 0, amount: 1, dh: 0, fresh: true }, WinOp { kind: 5, who: 0, side: 0, amount: 5, dh: 1440, fresh: true }, WinOp { kind: 3, who: 0, side: 1, amount: 1, dh: 0, fresh: true }]

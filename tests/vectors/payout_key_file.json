@@ -1,0 +1,34 @@
+{
+  "note": "Test keys and passwords only, with weak Argon2id settings so the check is fast; real files use the keystore's defaults. A real write draws its salt and nonce fresh from the operating system. 'file' is the whole encrypted payout key file; loading it for 'network' with 'password' gives 'address'.",
+  "spec": "crates/wallet-core/src/key_file.rs (the encrypted file's layout) with payout_key.rs's magic KSTD-PK and label KSTD/payout-key/v1; docs/plans/kstd-payout-service.md §2.6",
+  "vectors": [
+    {
+      "address": "kstd1qzp07q7fg9c5ppytyyrdwp42t8zqj9yc0a5kycgwwfuk529ddewqvpv5qjt",
+      "file": "4b5354442d504b01076d61696e6e65744000000001000000010000007272727272727272727272727272727201737373737373737373737373737373737373737373737373e9f1c89628e7617cff6ea231f8e74df8dcf46ada6f0377134289ad33dab7fb4350083fef5512b41c21ee5d25436491a7",
+      "kdf": {
+        "iterations": 1,
+        "memory_kib": 64,
+        "parallelism": 1
+      },
+      "network": "mainnet",
+      "nonce": "737373737373737373737373737373737373737373737373",
+      "password": "correct horse battery",
+      "salt": "72727272727272727272727272727272",
+      "secret_key": "7171717171717171717171717171717171717171717171717171717171717171"
+    },
+    {
+      "address": "tkstd1qzn5rkk2j7a3tawkxmndjqdd9mejs9rd8r05h5gngg2rvgm8sfhzkx9z5fu",
+      "file": "4b5354442d504b0107746573746e65744000000001000000010000007575757575757575757575757575757501767676767676767676767676767676767676767676767676c7ba0b8441562a1d0df07a84ec80a9efe2926b5efe1bedbe1214618273c95332b0633cd5ad465f49bf5046ee47b083f4",
+      "kdf": {
+        "iterations": 1,
+        "memory_kib": 64,
+        "parallelism": 1
+      },
+      "network": "testnet",
+      "nonce": "767676767676767676767676767676767676767676767676",
+      "password": "correct horse battery",
+      "salt": "75757575757575757575757575757575",
+      "secret_key": "7474747474747474747474747474747474747474747474747474747474747474"
+    }
+  ]
+}

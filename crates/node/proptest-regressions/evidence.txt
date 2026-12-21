@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc f4916bcbe181e39730984181c0bf8d62a3824da14b60fabd3397a2eb4218cf55 # shrinks to ops = [Vote { keys: [1, 11], source: 0, target: 7, hash: 0 }, Admit { n: 0, target: 8, verdict: 2, burn: 0 }, Admit { n: 13, target: 8, verdict: 0, burn: 1 }, Admit { n: 1, target: 8, verdict: 0, burn: 1 }, Vote { keys: [0], source: 0, target: 0, hash: 0 }, Vote { keys: [3, 8], source: 2, target: 9, hash: 0 }, Admit { n: 2, target: 8, verdict: 2, burn: 0 }, Vote { keys: [3], source: 0, target: 9, hash: 0 }, Vote { keys: [1, 11], source: 0, target: 7, hash: 1 }, Admit { n: 16, target: 0, verdict: 0, burn: 2 }, Vote { keys: [8], source: 0, target: 9, hash: 0 }, Tick { tip: 0, dead: 4 }, Tick { tip: 0, dead: 8 }]

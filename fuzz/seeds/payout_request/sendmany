@@ -1,0 +1,1 @@
+{"jsonrpc":"1.0","id":"nomp","method":"sendmany","params":["",{"rkstd1a":1.5,"rkstd1b":"0.25"},1,"round",["rkstd1b"]]}

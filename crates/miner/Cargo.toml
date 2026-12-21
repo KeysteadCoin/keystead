@@ -1,0 +1,50 @@
+[package]
+name = "keystead-miner"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead mining core, shared by the wallet's miner tab and kstd-miner"
+
+[dependencies]
+keystead-common.workspace = true
+keystead-consensus.workspace = true
+# RandomX in fast and light mode for the CPU lane (P5-4f, ADR 0067).
+keystead-pow-algos.workspace = true
+hex.workspace = true
+# The GPU lane's OpenCL backend (ADR 0073), loaded at run time; on Windows
+# from System32 only (`opencl::runtime_ready`, ADR 0086 item 15).
+opencl3.workspace = true
+# GPU temperatures from AMD's ADL and NVIDIA's NVML, loaded at run time from
+# the installed driver (absent elsewhere); the standard crate for it.
+libloading.workspace = true
+primitive-types.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+# Battery state, so mining pauses on battery power. Platform APIs differ
+# widely; this is the maintained cross-platform wrapper.
+starship-battery.workspace = true
+# CPU temperature sensors, so mining pauses when the machine runs hot.
+sysinfo.workspace = true
+thiserror.workspace = true
+# Blocking HTTP client for solo mining against a node's RPC.
+ureq.workspace = true
+# TLS stratum to the official pool, pinned to its key (ADR 0118).
+rustls.workspace = true
+
+# The L3 cache's size on Windows (GetLogicalProcessorInformationEx), for a
+# RandomX thread count to suggest. Already in the dependency graph at this
+# version (the node and wallet-core use it); only an extra feature here.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_SystemInformation"] }
+
+[dev-dependencies]
+# The pool server, in process, for the pool client's test.
+keystead-pool.workspace = true
+# Property test that the config writer always produces valid TOML.
+proptest.workspace = true
+toml.workspace = true
+# Throwaway keys and certificates for the TLS tests, made per run so no
+# private key sits in the repository (rustls's own generator; ring only).
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+tempfile.workspace = true

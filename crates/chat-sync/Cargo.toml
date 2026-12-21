@@ -1,0 +1,48 @@
+[package]
+name = "keystead-chat-sync"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead chat sync engine: carries sealed envelopes between the chat store and relays (ADR 0038)"
+
+[[bin]]
+# Posts a team message signed offline (`kstd-keytool team-sign`) to relays,
+# from an online machine that never holds the team key.
+name = "kstd-channel-publish"
+path = "src/bin/channel_publish.rs"
+
+[dependencies]
+# The chat store whose outbox is posted and whose mailboxes are read.
+keystead-messaging.workspace = true
+# The relay messages, IDs and stamp, and the official rooms' messages.
+keystead-wire.workspace = true
+# Room messages' canonical encoding.
+keystead-common.workspace = true
+# One P2P connection to a node, with request deadlines (ADR 0034).
+keystead-light.workspace = true
+# Random spacing of copies, and handshake nonces.
+getrandom.workspace = true
+thiserror.workspace = true
+# `kstd-channel-publish` only: its arguments, errors and the signed blob.
+anyhow.workspace = true
+clap.workspace = true
+hex.workspace = true
+
+[features]
+# Pentest 2026-10: builds the attack tests at the end of `src/tests.rs`
+# (F-22, F-23). Off by default; never enabled by a shipped build.
+pentest = []
+
+[dev-dependencies]
+# Relays to test against: the store in memory, and real nodes over TCP.
+keystead-relay.workspace = true
+keystead-node.workspace = true
+keystead-consensus.workspace = true
+# A relay double over the encrypted transport (ADR 0040).
+keystead-transport.workspace = true
+tempfile.workspace = true
+# Pentest only: a stranger's throwaway Olm account makes first-contact junk.
+vodozemac.workspace = true
+# Room tests sign their own throwaway keys.
+ed25519-dalek.workspace = true

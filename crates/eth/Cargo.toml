@@ -1,0 +1,35 @@
+[package]
+name = "keystead-eth"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Ethereum and USDC self-custody (ADR 0098): keys from the wallet's recovery
+# seed by BIP-44 (m/44'/60'/0'/0/i, MetaMask's), EIP-55 addresses, and which
+# Ethereum network each Keystead network uses. No UI code. Every piece of
+# cryptography is a RustCrypto crate already in the workspace: bip32 (BIP-32
+# over k256), k256 (secp256k1) and sha3 (Keccak-256).
+
+[dependencies]
+keystead-common.workspace = true
+keystead-consensus.workspace = true
+# Tells a pasted Bitcoin/Litecoin bech32 address from an Ethereum one.
+bech32.workspace = true
+bip32.workspace = true
+# Tells a pasted Bitcoin-family legacy or Solana address apart; already in
+# the lockfile (keystead-sol).
+bs58 = { version = "0.5", default-features = false, features = ["alloc"] }
+k256.workspace = true
+sha3.workspace = true
+thiserror.workspace = true
+# Balances from JSON-RPC providers (stage 2, ADR 0060): blocking HTTPS with a
+# timeout, as keystead-sol does, and JSON read with serde_json.
+serde_json.workspace = true
+ureq = { workspace = true, features = ["tls"] }
+
+[dev-dependencies]
+# The BIP-39 phrase -> seed step for the vectors; production code takes
+# the 64-byte seed from wallet-core and never parses phrases.
+bip39.workspace = true
+hex.workspace = true

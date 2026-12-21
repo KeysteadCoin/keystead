@@ -1,0 +1,7 @@
+[Unit]
+Description=Keystead pool: one automatic payout round (KSTD, then LTC)
+After=kstd-node.service kstd-pool.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kstd-payout-auto

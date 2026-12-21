@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Helper nodes — create & run</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design mock: registering and running your own helper node from the Keystead wallet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#FAFAF7;--card:#FFFFFF;--ink:#17140D;--ink2:#5E5A50;--ink3:#8C877A;--line:#E7E3D9;--line2:#EFEBE1;--gold:#C9962B;--gold-ink:#17140D;--gold-soft:#F4E7C6;--go:#2E7D52;--go-soft:#E3F1E8;--warn:#B4701A;--warn-soft:#FBEEDB;--field:#FBFAF5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121311;--card:#1A1C19;--ink:#ECEAE3;--ink2:#AFABA0;--ink3:#7E7A6E;--line:#2A2D28;--line2:#232621;--gold:#E2B958;--gold-ink:#17140D;--gold-soft:#3A3115;--go:#6FcF9b;--go-soft:#16271d;--warn:#E0A24E;--warn-soft:#2d2211;--field:#15171400}}
+:root[data-theme="dark"]{--bg:#121311;--card:#1A1C19;--ink:#ECEAE3;--ink2:#AFABA0;--ink3:#7E7A6E;--line:#2A2D28;--line2:#232621;--gold:#E2B958;--gold-soft:#3A3115;--go:#6FcF9b;--go-soft:#16271d;--warn:#E0A24E;--warn-soft:#2d2211;--field:#15171400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:26px 16px 64px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.eyebrow{font-size:12.5px;color:var(--ink3);margin:0 0 5px}
+h1{font-size:25px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.lede{font-size:14px;color:var(--ink2);margin:0 0 18px;max-width:52ch}
+h2{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin:34px 0 12px;font-weight:600}
+.req{display:flex;gap:10px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:12px;padding:13px 15px;font-size:13.5px;margin-bottom:20px}
+.req b{color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.field .hint{font-size:12px;color:var(--ink3);margin-top:5px}
+.inp{width:100%;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink);font-family:inherit}
+.inp.mono{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.inrow{display:flex;gap:10px;align-items:center}
+.pct{width:90px}
+.seg{display:inline-flex;background:var(--line2);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink2);padding:8px 13px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.runbox{font-size:12.5px;color:var(--ink2);background:var(--field);border:1px dashed var(--line);border-radius:10px;padding:12px 13px;margin-top:8px}
+.runbox code{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--line2);padding:2px 6px;border-radius:5px}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:600;border-radius:11px;font-size:15px}
+.btn.gold{background:var(--gold);color:var(--gold-ink);width:100%;padding:14px;margin-top:6px}
+.btn.quiet{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:13px;padding:9px 15px}
+.fee{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin:2px 0 14px}
+.fee .v{font-weight:600}
+/* running state */
+.statusbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--go)}
+.statusbar .s{font-size:15px;font-weight:600}
+.statusbar .badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--go-soft);color:var(--go)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{background:var(--field);border:1px solid var(--line2);border-radius:12px;padding:13px 14px}
+.tile .k{font-size:11.5px;color:var(--ink3)}
+.tile .v{font-size:19px;font-weight:600;margin-top:1px}
+.tile .sub{font-size:11px;margin-top:2px}
+.verified{color:var(--go)}.selfrep{color:var(--ink3);font-style:italic}
+.manage{display:flex;gap:10px;margin-top:16px}
+.note{font-size:12px;color:var(--ink3);text-align:center;margin-top:26px}
+.proc{font-size:12.5px;color:var(--ink2);display:flex;gap:8px;align-items:center;margin-top:14px;padding:11px 13px;border:1px solid var(--line);border-radius:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Earn · staking · your helper node</p>
+  <h1>Run a helper node</h1>
+  <p class="lede">Vote on blocks for other stakers who delegate to you, and earn a commission on their rewards — on top of your own stake's rewards.</p>
+
+  <div class="req"><span>⏱</span><div><b>This is always-on infrastructure.</b> A helper only earns while its node is online and voting. You'll need a machine that stays on (this computer kept running, or a server), and a self-stake of at least <b>100 KSTD</b>.</div></div>
+
+  <h2>Register your helper</h2>
+  <div class="card">
+    <div class="field"><label>Name shown to delegators</label><input class="inp" value="bitstead.node"><div class="hint">Public label only — delegators always verify a helper by its performance on-chain, not its name.</div></div>
+
+    <div class="field"><label>Commission</label><div class="inrow"><input class="inp mono pct" value="2"><span style="font-size:15px;font-weight:600">%</span><span class="hint" style="margin:0 0 0 6px">of each delegated vote's reward</span></div></div>
+
+    <div class="field"><label>Pay my commission to</label><input class="inp mono" value="tkstd1q…your-address" style="font-size:13px"></div>
+
+    <div class="field"><label>Self-stake</label><div class="inrow"><input class="inp mono" value="150.00" style="flex:1"><span style="font-size:14px;font-weight:600">KSTD</span></div><div class="hint">Locked as your helper's own stake. Minimum 100 KSTD; more gives delegators confidence and seats.</div></div>
+
+    <div class="field"><label>Where it runs</label>
+      <div class="seg" role="group"><button aria-pressed="true">On this computer</button><button aria-pressed="false">On a server</button></div>
+      <div class="runbox">Keystead will run the helper from this computer <b>as long as you keep the app open and the machine on.</b> For 24/7 uptime, run it on a server instead with <code>kstd-node --service-node</code> and register the same key here.</div>
+    </div>
+
+    <div class="fee"><span style="color:var(--ink3)">No fee — your 100+ KSTD self-stake is the commitment that registers you.</span></div>
+    <button class="btn gold">Register helper</button>
+  </div>
+
+  <h2>Once it's live — your helper node</h2>
+  <div class="card">
+    <div class="statusbar"><span class="dot"></span><span class="s">bitstead.node</span><span class="badge">Active</span></div>
+    <div class="grid">
+      <div class="tile"><div class="k">Delegations received</div><div class="v">6 stakes</div><div class="sub verified">✓ 4,120 KSTD · verified</div></div>
+      <div class="tile"><div class="k">Votes carried · this epoch</div><div class="v">33</div><div class="sub verified">✓ verified on-chain</div></div>
+      <div class="tile"><div class="k">Commission earned</div><div class="v mono">8.4</div><div class="sub verified">✓ KSTD, verified</div></div>
+      <div class="tile"><div class="k">Capacity vs cap</div><div class="v">92%</div><div class="sub" style="color:var(--warn)">Nearly full</div></div>
+      <div class="tile"><div class="k">Uptime</div><div class="v">4d 11h</div><div class="sub selfrep">reported by your node</div></div>
+      <div class="tile"><div class="k">Had a peer</div><div class="v">99.6%</div><div class="sub selfrep">reported by your node</div></div>
+    </div>
+    <div class="proc"><span class="dot"></span><div>Helper process running on <b>this computer</b> · keep the app open to keep voting</div></div>
+    <div class="manage"><button class="btn quiet">Change commission</button><button class="btn quiet">Retire helper</button></div>
+  </div>
+
+  <p class="note">Verified (✓) figures come from the chain; uptime and peer figures are reported by your own node and marked as such. Design mock · Keystead helper-node creation &amp; running state.</p>
+</div>
+</body>
+</html>

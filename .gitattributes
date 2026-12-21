@@ -1,0 +1,16 @@
+# Vendored third-party sources are kept byte for byte as fetched: their
+# SHA-256 manifest is checked at build time (crates/pow-algos/build.rs).
+crates/pow-algos/vendor/** -text
+# Vendored crates (third_party/README.md records their SHA-256s).
+third_party/** -text
+
+# Shell scripts run on Linux servers (tools/seed-node): always LF.
+*.sh text eol=lf
+
+# Files installed on Linux servers as they are (tools/public-api): always LF,
+# since systemd and cloudflared would read a CR as part of each value.
+tools/public-api/** text eol=lf
+
+# Scripts installed on the seed servers and run directly (a CR breaks the
+# shebang): always LF.
+tools/seed-node/*.py text eol=lf

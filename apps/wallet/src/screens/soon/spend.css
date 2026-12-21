@@ -1,0 +1,134 @@
+/* Spend (wallet-prototype.dc.html): a store grid, then one order card. */
+.spend-intro {
+  max-width: 720px;
+  margin: -4px 0 0;
+  line-height: 1.5;
+}
+
+.spend-step {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.spend {
+  max-width: 1040px;
+}
+
+/* Four stores a row, as the prototype; two on a narrow window. */
+.spend-stores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .spend-stores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.spend-store {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+}
+
+.spend-store:hover {
+  border-color: var(--accent);
+}
+
+.spend-initial {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-weight: 700;
+}
+
+.spend-store-name {
+  display: block;
+  font-weight: 600;
+}
+
+.spend-store-kind {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.spend-order {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 620px;
+}
+
+.spend-order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.spend-order-head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.spend-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spend-choice {
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.spend-choice[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--card);
+}
+
+.spend-total {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.spend-total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.spend-total-amount {
+  font-weight: 700;
+}
+
+.spend-total-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.spend-order button.primary.wide {
+  min-height: 56px;
+}

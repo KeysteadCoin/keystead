@@ -1,0 +1,10 @@
+# Run by kstd-public-api-cookie.path: restarts the API if it is running,
+# or starts it if it gave up while the node was down.
+# Install to /etc/systemd/system/kstd-public-api-cookie.service.
+
+[Unit]
+Description=Restart kstd-public-api for the node's new RPC cookie
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl restart kstd-public-api.service

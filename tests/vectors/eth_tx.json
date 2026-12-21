@@ -1,0 +1,75 @@
+{
+  "comment": "EIP-1559 vectors from tests/vectors/eth_tx.py; the generator first reproduces RLP's examples, RFC 6979 (key 1, 'Satoshi Nakamoto') and EIP-155's example signature. Signed by m/44'/60'/0'/0/0 of the BIP-39 test phrase.",
+  "cases": [
+    {
+      "name": "ETH on Sepolia, nonce 0",
+      "chain_id": 11155111,
+      "nonce": 0,
+      "max_priority_fee_per_gas": "1000000000",
+      "max_fee_per_gas": "30000000000",
+      "gas_limit": 21000,
+      "to": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+      "value": "10000000000000000",
+      "data": "",
+      "signing_hash": "c8e1f31a2a139c558e0856e6208cd309bea6c3d685ca9b352b2e5920cc864d97",
+      "signed": "02f87583aa36a780843b9aca008506fc23ac00825208946fac4d18c912343bf86fa7049364dd4e424ab9c0872386f26fc1000080c080a0c090e6e311cb620fa170956472f0ceb2b7e28d771484b928bb5c83b552ef044ea03ec8f76c9c5a80fc6693265eb5ab5178a0268626af43a9aef5c3a62ad318070e",
+      "hash": "0ef452b4069a3063fe859872b62d2636a0ee75af0beec038db1ac1769d2cce23"
+    },
+    {
+      "name": "USDC transfer of 2.5 on Sepolia",
+      "chain_id": 11155111,
+      "nonce": 7,
+      "max_priority_fee_per_gas": "51",
+      "max_fee_per_gas": "85",
+      "gas_limit": 100000,
+      "to": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "value": "0",
+      "data": "a9059cbb0000000000000000000000006fac4d18c912343bf86fa7049364dd4e424ab9c000000000000000000000000000000000000000000000000000000000002625a0",
+      "signing_hash": "701f71010bac4b6980e8df065ef41513a4cebb789076319a7f32e58b95908958",
+      "signed": "02f8ab83aa36a7073355830186a0941c7d4b196cb0c7b01d743fbc6116a902379c723880b844a9059cbb0000000000000000000000006fac4d18c912343bf86fa7049364dd4e424ab9c000000000000000000000000000000000000000000000000000000000002625a0c080a073611787f161c3bdcbe690951f0231fc4eded11cc85ed629cfbc3bf8c6949480a00bed53cc0f8fdb4a254323d71c00b8aa901df45092cc980a1e7c5b3df77d2111",
+      "hash": "39263205736fc3c9389a7c99fa024867e6ddfbef16791a64062ef090e28e0e65"
+    },
+    {
+      "name": "edge values",
+      "chain_id": 1,
+      "nonce": 18446744073709551614,
+      "max_priority_fee_per_gas": "0",
+      "max_fee_per_gas": "340282366920938463463374607431768211455",
+      "gas_limit": 18446744073709551615,
+      "to": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+      "value": "340282366920938463463374607431768211455",
+      "data": "",
+      "signing_hash": "656a273419944da21f44074b3a18f0fac0cae4f27561b059e574eede206dd04d",
+      "signed": "02f8900188fffffffffffffffe8090ffffffffffffffffffffffffffffffff88ffffffffffffffff949858effd232b4033e47d90003d41ec34ecaeda9490ffffffffffffffffffffffffffffffff80c080a0922f64a13018db83f33178303a2c8193b318284ae6b0ee639406c0ba58a7cd78a0168c63bceef654a4b6ed5195425bb3bba3aaf2a63b6aa1a33724b2831eef58bf",
+      "hash": "b3f0d800f53b6fe2f33fcc834a8c0145e094401cd177b2380278e9f8a925d926"
+    },
+    {
+      "name": "one-byte values below 0x80",
+      "chain_id": 5,
+      "nonce": 127,
+      "max_priority_fee_per_gas": "1",
+      "max_fee_per_gas": "128",
+      "gas_limit": 21000,
+      "to": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+      "value": "1",
+      "data": "",
+      "signing_hash": "7a064fa53ccbc6a00fbbd9b64a44b0538a4fd6793574ef9654f4803e34fe8a9f",
+      "signed": "02f863057f018180825208946fac4d18c912343bf86fa7049364dd4e424ab9c00180c001a0da6089cae594323ffdd6c28d454f86f53590e48e921ea9680c434de027ce5f6ca0274e2ed1c1cbd8d50fb1a4c314edf65a5482d1f69b09f1a07971453999514bcc",
+      "hash": "73a3a95b8618232a04790bedbcf3b8884563db298ccefb3701846b701219ba93"
+    },
+    {
+      "name": "a signature with a short r or s",
+      "chain_id": 11155111,
+      "nonce": 95,
+      "max_priority_fee_per_gas": "2",
+      "max_fee_per_gas": "40",
+      "gas_limit": 21000,
+      "to": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+      "value": "12345",
+      "data": "",
+      "signing_hash": "9510a111fb2e4d754bf58d48a934ed4ef93110a20b5d9427b7d1cf9ff21d4192",
+      "signed": "02f86683aa36a75f0228825208946fac4d18c912343bf86fa7049364dd4e424ab9c082303980c0809f02539df7936d804daf5a6897ffc076517a6be8afb8ddb63e3e4828c7f74131a00e7be8b1d7d286f0df60e4838b577287a8adea351b3f8e8242add8168f475371",
+      "hash": "7faefc51e88ffc2bcb8b79c5eba2ca80065dbbdeb8c13e78dd6c61dacacd3db7"
+    }
+  ]
+}

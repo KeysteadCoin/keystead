@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects for updates.keysteadcoin.com (copy into the
+# site folder with _headers). Names people have tried for kstd-keytool,
+# sent to the real file.
+/testnet/binaries/keytool.exe      /testnet/binaries/kstd-keytool.exe  301
+/testnet/kstd-keytool.exe          /testnet/binaries/kstd-keytool.exe  301
+/testnet/binaries/kstd-keygen.exe  /testnet/binaries/kstd-keytool.exe  301

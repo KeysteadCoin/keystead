@@ -1,0 +1,22 @@
+{
+  "description": "Keystead reward vectors. All amounts are base units (1 KSTD = 100000000). Computed by hand from docs/spec/consensus.md, not by the implementation.",
+  "coinbase_split": [
+    { "total": 0, "dev_fund": 0, "liquidity_pool": 0, "finder": 0 },
+    { "total": 1, "dev_fund": 0, "liquidity_pool": 0, "finder": 1 },
+    { "total": 199, "dev_fund": 0, "liquidity_pool": 0, "finder": 199 },
+    { "total": 200, "dev_fund": 1, "liquidity_pool": 1, "finder": 198 },
+    { "total": 349600456, "dev_fund": 1748002, "liquidity_pool": 1748002, "finder": 346104452 },
+    { "total": 349612801, "dev_fund": 1748064, "liquidity_pool": 1748064, "finder": 346116673 },
+    { "total": 2100000000000000, "dev_fund": 10500000000000, "liquidity_pool": 10500000000000, "finder": 2079000000000000 },
+    { "total": 18446744073709551615, "dev_fund": 92233720368547758, "liquidity_pool": 92233720368547758, "finder": 18262276632972456099 }
+  ],
+  "mainnet_subsidy": [
+    { "height": 0, "total": 0, "pow": 0, "staking": 0 },
+    { "height": 1, "total": 499429223, "pow": 349600456, "staking": 149828767 },
+    { "height": 2102399, "total": 499429223, "pow": 349600456, "staking": 149828767 },
+    { "height": 2102400, "total": 249714611, "pow": 174800227, "staking": 74914384 },
+    { "height": 4204800, "total": 124857305, "pow": 87400113, "staking": 37457192 },
+    { "height": 58867200, "total": 1, "pow": 0, "staking": 1 },
+    { "height": 60969600, "total": 0, "pow": 0, "staking": 0 }
+  ]
+}

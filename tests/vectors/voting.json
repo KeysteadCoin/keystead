@@ -1,0 +1,41 @@
+{
+  "description": "Keystead voting vectors. Stakes n = 1..6 have outpoint (SHA256([n]), vout n) and amount n*10 KSTD. Produced by the implementation and pinned: a change here is a consensus change. The two vote digests (vote format v2, ADR 0053) are reproduced by tests/vectors/voting_fixes.py.",
+  "block": "8d678e5046f5729e7cbc809a25d6cf8e22338c570adcc8475c43099066f2dbec",
+  "voting_order_by_vout": [6, 5, 1, 3, 4, 2],
+  "mainnet_vote_digest_stake1_approve": "b720fd1d53c368889b7981877b60f9a0a510101f441ca7b4be0dc682d3f7aef2",
+  "mainnet_vote_digest_stake1_reject": "15cff88b8924a9e5efaed8362bcc408f99e5203c97450d38a49d2bb337988883",
+  "first_voting_height": { "mainnet": 20160, "testnet": 2016, "regtest": 20 },
+  "activation_boundary_mainnet": [
+    { "height": 20159, "voting_possible": false, "voter_period_start": 20016, "epoch": 13 },
+    { "height": 20160, "voting_possible": true, "voter_period_start": 20160, "epoch": 14 },
+    { "height": 20161, "voting_possible": true, "voter_period_start": 20160, "epoch": 14 }
+  ],
+  "snapshot_fixed_at": [
+    { "network": "mainnet", "height": 20015, "fixed_at": null },
+    { "network": "mainnet", "height": 20159, "fixed_at": null },
+    { "network": "mainnet", "height": 20160, "fixed_at": 20016 },
+    { "network": "mainnet", "height": 20303, "fixed_at": 20016 },
+    { "network": "mainnet", "height": 20304, "fixed_at": 20160 },
+    { "network": "testnet", "height": 2015, "fixed_at": null },
+    { "network": "testnet", "height": 2016, "fixed_at": 1872 },
+    { "network": "testnet", "height": 2160, "fixed_at": 2016 },
+    { "network": "regtest", "height": 19, "fixed_at": null },
+    { "network": "regtest", "height": 20, "fixed_at": 10 },
+    { "network": "regtest", "height": 29, "fixed_at": 10 },
+    { "network": "regtest", "height": 30, "fixed_at": 20 },
+    { "network": "regtest", "height": 150, "fixed_at": 140 }
+  ],
+  "late_block_counts_mainnet": [
+    { "parent_height": 1439, "gap": 599, "votes": 0, "counts": true },
+    { "parent_height": 1439, "gap": 600, "votes": 0, "counts": false },
+    { "parent_height": 1439, "gap": 3600, "votes": 0, "counts": false },
+    { "parent_height": 20159, "gap": 3600, "votes": 0, "counts": false },
+    { "parent_height": 20160, "gap": 599, "votes": 0, "counts": true },
+    { "parent_height": 20160, "gap": 600, "votes": 0, "counts": false },
+    { "parent_height": 20160, "gap": 3599, "votes": 0, "counts": false },
+    { "parent_height": 20160, "gap": 3600, "votes": 0, "counts": false },
+    { "parent_height": 20160, "gap": 3600, "votes": 2, "counts": false },
+    { "parent_height": 20160, "gap": 3600, "votes": 3, "counts": false },
+    { "parent_height": 20160, "gap": 36000, "votes": 5, "counts": false }
+  ]
+}

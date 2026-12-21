@@ -1,0 +1,858 @@
+{
+  "description": "Merged RandomX seed rule (multi-algo.md \u00a78.2, ADR 0061) and Monero's rx_seedheight, computed by tests/vectors/merged_seeds.py from the spec text. K 6,144, U 360, S 3, G 128 (<=), 1,000-block lookback, eviction of the least recently used live seed.",
+  "params": {
+    "K": 6144,
+    "U": 360,
+    "S": 3,
+    "G": 128,
+    "lookback": 1000
+  },
+  "rx_seedheight": [
+    {
+      "monero_height": 0,
+      "seed_height": 0,
+      "next_seed_height": 0
+    },
+    {
+      "monero_height": 1,
+      "seed_height": 0,
+      "next_seed_height": 0
+    },
+    {
+      "monero_height": 2047,
+      "seed_height": 0,
+      "next_seed_height": 0
+    },
+    {
+      "monero_height": 2048,
+      "seed_height": 0,
+      "next_seed_height": 0
+    },
+    {
+      "monero_height": 2111,
+      "seed_height": 0,
+      "next_seed_height": 2048
+    },
+    {
+      "monero_height": 2112,
+      "seed_height": 0,
+      "next_seed_height": 2048
+    },
+    {
+      "monero_height": 2113,
+      "seed_height": 2048,
+      "next_seed_height": 2048
+    },
+    {
+      "monero_height": 2114,
+      "seed_height": 2048,
+      "next_seed_height": 2048
+    },
+    {
+      "monero_height": 4095,
+      "seed_height": 2048,
+      "next_seed_height": 2048
+    },
+    {
+      "monero_height": 4096,
+      "seed_height": 2048,
+      "next_seed_height": 2048
+    },
+    {
+      "monero_height": 4159,
+      "seed_height": 2048,
+      "next_seed_height": 4096
+    },
+    {
+      "monero_height": 4160,
+      "seed_height": 2048,
+      "next_seed_height": 4096
+    },
+    {
+      "monero_height": 4161,
+      "seed_height": 4096,
+      "next_seed_height": 4096
+    },
+    {
+      "monero_height": 4162,
+      "seed_height": 4096,
+      "next_seed_height": 4096
+    },
+    {
+      "monero_height": 2998336,
+      "seed_height": 2996224,
+      "next_seed_height": 2998272
+    },
+    {
+      "monero_height": 2998337,
+      "seed_height": 2998272,
+      "next_seed_height": 2998272
+    },
+    {
+      "monero_height": 3000000,
+      "seed_height": 2998272,
+      "next_seed_height": 2998272
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "U boundary: a seed lapses after 360 blocks unused, then comes back as new",
+      "steps": [
+        {
+          "height": 10000,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10359,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10719,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 11079,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "K boundary: a seed used every 300 blocks expires 6,144 after its latest introduction",
+      "steps": [
+        {
+          "height": 10000,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10300,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10600,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10900,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 11200,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 11500,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 11800,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 12100,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 12400,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 12700,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 13000,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 13300,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 13600,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 13900,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 14200,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 14500,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 14800,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 15100,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 15400,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 15700,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 16000,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 16143,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 16144,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 16400,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "G boundary (<=): another seed is refused at 128 blocks, accepted at 129",
+      "steps": [
+        {
+          "height": 10000,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10127,
+          "seed": "B",
+          "accept": false,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "another seed introduced within G",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10128,
+          "seed": "B",
+          "accept": false,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "another seed introduced within G",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10129,
+          "seed": "B",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A",
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A seed's own earlier introduction doesn't trigger G",
+      "steps": [
+        {
+          "height": 10000,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10360,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A fourth seed evicts the least recently used one, and the evicted seed can come back",
+      "steps": [
+        {
+          "height": 10000,
+          "seed": "A",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A"
+          ]
+        },
+        {
+          "height": 10130,
+          "seed": "B",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "height": 10200,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "height": 10260,
+          "seed": "C",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "height": 10300,
+          "seed": "B",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "height": 10350,
+          "seed": "A",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "height": 10380,
+          "seed": "C",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "height": 10400,
+          "seed": "D",
+          "accept": true,
+          "kind": "intro",
+          "evicted": "B",
+          "reason": "introduced",
+          "live_after": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "height": 10420,
+          "seed": "B",
+          "accept": false,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "another seed introduced within G",
+          "live_after": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "height": 10530,
+          "seed": "B",
+          "accept": true,
+          "kind": "intro",
+          "evicted": "A",
+          "reason": "introduced",
+          "live_after": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "height": 10540,
+          "seed": "A",
+          "accept": false,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "another seed introduced within G",
+          "live_after": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A seed in steady use is never evicted by squatting",
+      "steps": [
+        {
+          "height": 10000,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "REAL"
+          ]
+        },
+        {
+          "height": 10140,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "REAL"
+          ]
+        },
+        {
+          "height": 10141,
+          "seed": "FAKE1",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "FAKE1",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10280,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "FAKE1",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10281,
+          "seed": "FAKE2",
+          "accept": true,
+          "kind": "intro",
+          "evicted": null,
+          "reason": "introduced",
+          "live_after": [
+            "FAKE1",
+            "FAKE2",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10420,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "FAKE1",
+            "FAKE2",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10421,
+          "seed": "FAKE3",
+          "accept": true,
+          "kind": "intro",
+          "evicted": "FAKE1",
+          "reason": "introduced",
+          "live_after": [
+            "FAKE2",
+            "FAKE3",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10560,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "FAKE2",
+            "FAKE3",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10561,
+          "seed": "FAKE4",
+          "accept": true,
+          "kind": "intro",
+          "evicted": "FAKE2",
+          "reason": "introduced",
+          "live_after": [
+            "FAKE3",
+            "FAKE4",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10700,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "FAKE3",
+            "FAKE4",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10701,
+          "seed": "FAKE5",
+          "accept": true,
+          "kind": "intro",
+          "evicted": "FAKE3",
+          "reason": "introduced",
+          "live_after": [
+            "FAKE4",
+            "FAKE5",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10840,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "FAKE4",
+            "FAKE5",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10841,
+          "seed": "FAKE6",
+          "accept": true,
+          "kind": "intro",
+          "evicted": "FAKE4",
+          "reason": "introduced",
+          "live_after": [
+            "FAKE5",
+            "FAKE6",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10980,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "FAKE5",
+            "FAKE6",
+            "REAL"
+          ]
+        },
+        {
+          "height": 10981,
+          "seed": "FAKE7",
+          "accept": true,
+          "kind": "intro",
+          "evicted": "FAKE5",
+          "reason": "introduced",
+          "live_after": [
+            "FAKE6",
+            "FAKE7",
+            "REAL"
+          ]
+        },
+        {
+          "height": 11120,
+          "seed": "REAL",
+          "accept": true,
+          "kind": "use",
+          "evicted": null,
+          "reason": "live",
+          "live_after": [
+            "FAKE6",
+            "FAKE7",
+            "REAL"
+          ]
+        },
+        {
+          "height": 11121,
+          "seed": "FAKE8",
+          "accept": true,
+          "kind": "intro",
+          "evicted": "FAKE6",
+          "reason": "introduced",
+          "live_after": [
+            "FAKE7",
+            "FAKE8",
+            "REAL"
+          ]
+        }
+      ]
+    }
+  ]
+}

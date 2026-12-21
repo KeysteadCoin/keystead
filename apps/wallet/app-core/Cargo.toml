@@ -1,0 +1,96 @@
+[package]
+name = "keystead-wallet-app-core"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead desktop wallet logic, free of any UI framework"
+
+[dependencies]
+keystead-common.workspace = true
+# The network strip's per-lane rates sum block work, a 256-bit figure.
+primitive-types.workspace = true
+# Light mode (ADR 0034): the light client, and the chain-stats message it
+# shares with the node.
+keystead-light.workspace = true
+keystead-wire.workspace = true
+keystead-consensus.workspace = true
+keystead-miner.workspace = true
+keystead-node.workspace = true
+# Its local history is encrypted at rest (ADR 0122): never without.
+keystead-wallet-core = { workspace = true, features = ["at-rest"] }
+# Rollback pins in the OS keychain (ADR 0086 #17, keychain.rs).
+keyring.workspace = true
+# The market engine, for the test market behind Trade (trade.rs).
+keystead-market.workspace = true
+# Chat (ADR 0037, 0038): the store, and the engine that syncs it through
+# relays.
+keystead-messaging.workspace = true
+# Key fingerprints, as the node prints them (ADR 0040).
+keystead-transport.workspace = true
+keystead-chat-sync.workspace = true
+# The official channels' room key signs posts and votes (channels.rs):
+# Ed25519 from the audited library, as the chat core uses; signed
+# announcements (updates.rs) are checked with it too.
+ed25519-dalek.workspace = true
+# OS CSPRNG, for choosing which recovery words to quiz the user on.
+getrandom.workspace = true
+# The raw transaction view's hex (ADR 0033); already a workspace dependency.
+hex.workspace = true
+# QR codes for receive addresses, generated locally. Far more than 50 lines
+# to write correctly (Reed-Solomon, masking), and widely used.
+qrcode.workspace = true
+# Reads scanned QR codes (camera frames or images), in Rust (ADR 0028).
+rxing.workspace = true
+serde.workspace = true
+# Updates (updates.rs): only a strictly newer version installs. Already in
+# the lock file through Tauri.
+semver.workspace = true
+# Wipes the copy of the chat store key hashed for its folder name.
+zeroize.workspace = true
+# Display preferences file; already used across the workspace.
+serde_json.workspace = true
+# The BTC dollar price for spending safety (ADR 0090 #11): exchanges'
+# public tickers over HTTPS. Already a workspace dependency (kstd-cli);
+# `tls` adds rustls with ring and the webpki root store, audited and widely
+# used, rather than a TLS stack of our own or the OS's (OpenSSL on Linux).
+ureq = { workspace = true, features = ["tls"] }
+# Bitcoin in the wallet and KSTD<->BTC swaps (ADR 0090): the BTC wallet and
+# its light client, and the swap state machine.
+keystead-btc.workspace = true
+keystead-sol.workspace = true
+keystead-eth.workspace = true
+keystead-xmr.workspace = true
+keystead-swap.workspace = true
+# The runtime the Bitcoin light client (bdk_kyoto) runs on. Already in the
+# lock file through it; one small multi-thread runtime owned by the BTC side.
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "time"] }
+
+[features]
+# Attack tests of the pentest (src/pentest_wallets.rs); off by default.
+pentest = []
+
+[dev-dependencies]
+# Decodes the mainnet release key in its test (the ceremony's key ID);
+# already in the build through keystead-pool.
+base64 = "0.22"
+# The real-node pinning test (swap_flow_tests.rs) derives the maker's key
+# from her words to pin her claim with a child; already a workspace crate.
+bip39.workspace = true
+# Stakes built by hand (a helper node's self-stake) in the delegation test.
+keystead-consensus = { workspace = true, features = ["test-util"] }
+keystead-btc = { workspace = true, features = ["test-util"] }
+# Wallet folders rebuilt as 0.1.8 left them (the at-rest migration test).
+keystead-wallet-core = { workspace = true, features = ["at-rest", "test-util"] }
+# The ETH test node names each payment by its Keccak-256 hash, as Ethereum
+# does; already a dependency of keystead-eth.
+sha3.workspace = true
+# Random hostile inputs for the exchange-price parsers (pentest 2026-10,
+# wallets): the fuzz crate can't build app-core (node, miner).
+proptest.workspace = true
+tempfile.workspace = true
+# A relay for the chat tests to talk through.
+keystead-relay.workspace = true
+# A real pool server for the pool-mining test (the miner's stratum client
+# against it, in process).
+keystead-pool.workspace = true

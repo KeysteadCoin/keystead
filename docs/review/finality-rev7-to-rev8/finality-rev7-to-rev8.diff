@@ -1,0 +1,244 @@
+diff --git a/docs/spec/finality.md b/docs/spec/finality.md
+index 58c69e6..21ec756 100644
+--- a/docs/spec/finality.md
++++ b/docs/spec/finality.md
+@@ -1,6 +1,6 @@
+ # Keystead finality (KSTD-FFG) — DRAFT for review
+ 
+-Status: **revision 7, approved by the owner ("yes", 2026-10-23), being built for the public testnet** (owner, 2026-10-23: "testnet should have finality so we can make sure the system works before mainnet goes live"; "build now, review before mainnet"). Three independent internal reviews; owner decisions B1, D1–D3, N4(b), E1, E2 and F1–F3 applied; the third review's agreed fixes written in (§12b), and the reviews of revisions 5 and 6 answered (§12c, §12d). **The outside proof-of-stake expert review comes before mainnet;** if it changes the format, the testnet resets once. Not yet adopted into `consensus.md`. Decision record: ADR 0018 (and its 2026-10-23 addendum). It replaces the one-round draft in `consensus.md` §4.8, which reviews found unsafe.
++Status: **revision 8 (owner, 2026-10-23: revision 7 approved and built, with the precisions found while building it written in, §12e; ADRs 0077 and 0078), being built for the public testnet** (owner, 2026-10-23: "testnet should have finality so we can make sure the system works before mainnet goes live"; "build now, review before mainnet"). Three independent internal reviews; owner decisions B1, D1–D3, N4(b), E1, E2 and F1–F3 applied; the third review's agreed fixes written in (§12b), and the reviews of revisions 5 and 6 answered (§12c, §12d). **The outside proof-of-stake expert review comes before mainnet;** if it changes the format, the testnet resets once. Not yet adopted into `consensus.md`. Decision record: ADR 0018 (and its 2026-10-23 addendum). It replaces the one-round draft in `consensus.md` §4.8, which reviews found unsafe.
+ 
+ **Purpose.** On top of proof of work and per-block stake votes (`consensus.md` §4.6), make blocks **final**: no chain that honest nodes accept reverts them unless validators holding at least a third of the finality weight provably break §8. Those validators then lose their stake (owner decision D1).
+ 
+@@ -64,23 +64,24 @@ A validator's **index** is its position in the list. It is assigned when it is f
+ - **The registry frontier (revision 7, reviews N1, Q1).** Each branch keeps `frontier`, a high-water mark of the fixed-history boundary its registry has been processed to: at each epoch boundary, `frontier = max(frontier, b)`, where `b` is the highest height in fixed history there (`h − bootstrap_depth` in bootstrap mode, the latest final checkpoint's height − 1 in finality mode, whichever the exits or activations used). It never moves down, even when finality switches back on and fixed history falls back. Each epoch's start records it (`epoch_frontier`), and **every justified checkpoint carries the `epoch_frontier` of its epoch**, set when §5 step 2 justifies it, so fork choice can read it however old the checkpoint is.
+ 
+ **Activation:**
+-- A stake is queued for activation once its creating transaction is in fixed history and the stake is eligible (`stake_age`, measured at the first block of the epoch being processed).
++- A stake is queued for activation once its creating transaction is in fixed history and the stake is eligible (`stake_age`, measured at the first block of the epoch being processed: at the transition at the first block of `E`, at height `(E − 1)·L`; rev 8).
+ - The queue is ordered by the height of the creating block, then by outpoint.
+-- **Before finality has first switched on**, every queued stake is activated at the next epoch boundary, with no churn limit, as Ethereum activates its genesis set (revision 6, review H1). From then on the activation budget below applies.
+-- The stake's weight counts from `activation_epoch = current epoch + activation_delay`.
++- **Before finality has first switched on**, every queued stake is activated at the next epoch boundary, with no churn limit, as Ethereum activates its genesis set (revision 6, review H1), and the activation credit doesn't accrue meanwhile (rev 8). From then on the activation budget below applies.
++- The stake's weight counts from `activation_epoch = E + activation_delay`, where `E` is the epoch whose first block runs the transition that dequeues it.
+ 
+ **Exit:**
+-- The spend of a stake into Unbonding (§3.4) is queued for exit once it is in fixed history. The queue is ordered the same way.
++- The spend of a stake into Unbonding (§3.4) is queued for exit once it is in fixed history. The queue is ordered by the height of the spending block, then by outpoint (rev 8).
+ - **A transaction that spends Stake outputs may spend only stakes registered to one finality key** (a new rule for `consensus.md` §3.4). This makes every Unbonding output attributable to one validator.
+ - The weight stops counting at `exit_epoch`.
+-- The stake's Unbonding outputs become **withdrawable** at `withdrawable_epoch = exit_epoch + withdrawal_delay`, in every mode. A stake that never activated becomes withdrawable once its spend is in fixed history. A transaction spending several stakes of one key gives all its Unbonding outputs the **largest** of their stakes' withdrawable epochs (review M4).
++- The stake's Unbonding outputs become **withdrawable** at `withdrawable_epoch = exit_epoch + withdrawal_delay`, in every mode. A stake whose `activation_epoch` was never set (it never left the activation queue) becomes withdrawable once its spend is in the exits' fixed history (the exit boundary, bootstrap history during a stall): at the transition of `E` that first finds it there, `exit_epoch = withdrawable_epoch = E`, with no churn (rev 8). A stake dequeued but spent before its `activation_epoch` goes through the exit queue like any other. A spend takes a stake out of the activation queue (it is never queued for activation again). A transaction spending several stakes of one key gives all its Unbonding outputs the **largest** of their stakes' withdrawable epochs (review M4).
+ 
+ **Churn: two budgets, with carry-over (revision 6, review H2).** `churn(e) = max(churn_min, total active amount × churn_bp / 10,000)`, for each of two queues kept apart, as in Ethereum: **activations** and **exits**.
+-- Each queue has a `credit`. At each epoch boundary: `credit += churn(e)`; then, while the queue's head has `amount <= credit`, that stake is processed and `credit -= amount`. Credit is kept across epochs, so a stake larger than one epoch's budget waits until enough has built up (Electra's carry-over); when the queue is empty afterwards, `credit = min(credit, churn(e))`, so an idle queue can't bank a burst.
++- Each queue has a `credit`. At each epoch boundary: `credit += churn(e)` (less any share the guard below gives the queue's moves); then, while the queue's head has `amount <= credit`, that stake is processed and `credit -= amount`. Credit is kept across epochs while the queue isn't empty, so a stake larger than one epoch's budget waits until enough has built up (Electra's carry-over). Once the queue is empty, what's left of its credit passes to the moves' credit below and the queue's credit is 0, so an idle queue can't bank a burst.
++- **The moves' credits (ADR 0078, replacing ADR 0076's rule).** Returns from dormancy have a `return_credit`, and validators going dormant a `dormancy_credit`, which only those moves spend. They are fed by what the queue leaves once it is empty, and by the guard: once a validator not burned has waited `move_wait_epochs` (4) epochs to go dormant (or to return), the move's credit gets, before the queue's, the smaller of half the epoch's churn (rounded down) and what the validators due for it (not burned) still need beyond the credit they have, until none has waited that long. A move's credit is capped at `churn(e)` only when no move waits on it, so a validator larger than that still builds up enough. So a queue's carry-over and a move's never mix: a burst of exits or activations is never paid for by credit saved for a waiting move, and a steady queue can't hold a move back for good.
+ - So neither queue can starve the other: a flood of new stake never blocks exits.
+ - `churn_min` is kept small relative to `min_ffg_weight`, so a small set cannot turn over within a few epochs (review N3).
+ - Churn counts amounts, not effective weights.
+-- A stake's `exit_epoch` is the epoch after the one in which its exit leaves the queue.
++- A stake's `exit_epoch` is the epoch after the one in which its exit leaves the queue: `E + 1`, for an exit leaving at the transition of `E`.
+ 
+ **Change to `consensus.md` §3.4 rule 4 (owner decision D2).** An Unbonding coin is spendable only when both:
+ - the old height rule holds; and
+@@ -107,14 +108,15 @@ If the validator is burned first, the coin is destroyed instead (§8).
+ - Before finality has first switched on, returns are unlimited, as activations are (§2).
+ - Both moves wait for churn (§2 step order below). A dormant validator is out of the committee totals: its weight counts neither in the total nor in the attesting weight (§5). It keeps its committee slot, so it can vote and return.
+ - The on/off bars count dormant validators by amount, as active ones: so censoring attestations to make validators dormant cannot switch finality off.
+-- With E1, stake delegated for its block votes is often offline for finality by design; without dormancy finality would stall, recover through the leak, and stall again. Dormancy is drained only from the exit budget's leftover credit, so removing a large offline share takes time; the testnet measures it.
++- With E1, stake delegated for its block votes is often offline for finality by design; without dormancy finality would stall, recover through the leak, and stall again. Dormancy spends only `dormancy_credit`, and returns only `return_credit` (ADR 0078; a burned validator never goes dormant or returns: it is leaving). So dormancy and returns never take churn from exits or activations, except the guard's half once one has waited `move_wait_epochs`, and a steady flow of exits or new stake can't hold them back for good. Removing a large offline share still takes time; the testnet measures it.
+ 
+ **Order at an epoch boundary (§5 step 4; revision 7).** On the state after §5 steps 1–3:
+ 1. inactivity scores (§6);
+-2. activations from the activation credit, then returns from dormancy from what's left of it;
+-3. exits from the exit credit, then validators going dormant from what's left of it;
+-4. each walk is in queue order (activations and exits, §2) or validator index order (dormancy), and **stops** at the first that doesn't fit (it waits, ahead of later ones);
+-5. last, each credit is capped if its queue is empty (§2).
++2. the activation side: the epoch's churn into the activation credit, less the guard's half to `return_credit` if a return has waited `move_wait_epochs`; activations; if the activation queue is now empty, the activation credit passes to `return_credit`; returns from `return_credit`; `return_credit` capped at the churn if no return is still waiting;
++3. the exit side, the same with exits, `dormancy_credit` and validators going dormant;
++4. each walk is in queue order (activations and exits, §2), or for returns and dormancy longest waiting first (`wait` descending, then index; ADR 0078), and **stops** at the first that doesn't fit (it waits, ahead of later ones);
++5. last, each validator still due to go dormant or return (and not burned) has `wait` raised by one (saturating at 255); every other validator's `wait` is 0.
++Before finality has first switched on, activations and returns are unlimited and no activation or return credit accrues (§2).
+ A large exit at the head of the queue delays later ones; that is accepted, as in Ethereum.
+ 
+ **Exits during a stall (rev 5, §12b.5).** While finality is on but has not advanced for more than `min_epochs_to_inactivity_penalty` epochs (the leak has started), exits are taken from bootstrap-mode fixed history (`bootstrap_depth` below the block), not from final history. So a stall can delay an Unbonding coin by at most about `bootstrap_depth` blocks plus the churn queue and `withdrawal_delay`, instead of locking it until finality resumes. Activations still wait for final history.
+@@ -122,13 +124,14 @@ A large exit at the head of the queue delays later ones; that is accepted, as in
+ ## 3. Epochs, checkpoints and committees
+ 
+ **Epochs.** An epoch is `L = checkpoint_interval` blocks (20 on mainnet). The checkpoint of epoch `e` on a chain is `(e, hash of the block at height e·L)`.
+-- Genesis is justified and final.
++- Genesis is justified and final. Its checkpoint's hash is **zero**, as phase0's genesis checkpoints are: the genesis header commits to the stake root, which commits to the finality state, so that state can't contain the genesis hash (rev 8).
+ - Epochs follow height, not time. During vote timeouts, an epoch can last up to about 20 hours.
+ 
+ **Committees (Ethereum style, owner decision D3).** Each active validator votes **once per epoch**, at an assigned slot:
+ 1. The active validators of epoch `e` are shuffled with Ethereum's swap-or-not shuffle (phase0 `compute_shuffled_index`, 90 rounds). The seed is `Tagged("KSTD/ffg/seed", hash of the checkpoint block of e - 1 | e:u64)`, so it is fixed an epoch ahead.
+ 2. The shuffled list of `n` validators is split into `c = L - vote_delay` committees with Ethereum's formula: committee `j` is positions `n·j / c` to `n·(j + 1) / c - 1` (rounded down). With fewer validators than committees, some committees are empty and their slots have no votes.
+ 3. Committee `j` votes at height `e·L + vote_delay + j`, so the target is always buried by at least `vote_delay` blocks, and honest votes are spread across the epoch rather than coming all at one moment.
++4. **Committees never change once seeded** (rev 8). The active set of epoch `e` is fixed by the state after §4 steps 1 and 2 of the checkpoint block of `e − 1`, the block its seed names (a cancellation in that block, then its transition). A burned validator keeps its seat until its `exit_epoch` (at most `E + 2`, §8), as a slashed validator stays seated in phase0, so a burn never moves anyone else's slot; it drops out of §5's weights at once.
+ 
+ **Attestations (a vote and its aggregate):**
+ 
+@@ -176,7 +179,7 @@ Bits for members whose matching vote is already counted are allowed. They are co
+ - `finalized`;
+ - per validator, whether a matching target vote was counted for the previous epoch and for the current epoch.
+ 
+-**At the first block of each epoch `E`** (processing epoch `E - 1`), when `E >= 2` (as phase0 skips through epoch 1):
++**At the first block of each epoch `E`** (processing epoch `E - 1`), when `E >= 2`: the whole transition is skipped while `E < 2`, as phase0's is, which is safe because `bootstrap_depth >= 2L` means nothing can register before it runs (rev 8). Step 1 always runs. Steps 2 and 3 run only when `E >= 3` (phase0 skips them while the ending epoch, `E − 1`, is at most 1, so the genesis checkpoint is never re-justified under a real hash) and finality was on for `E − 1`, the epoch whose votes they count (rev 8); otherwise the bits shift in zeros.
+ 
+ 1. Set `previous_justified = current_justified`, and shift `justification_bits` left by one.
+ 2. If the weight of validators with a matching target vote for `E - 2` is at least `2/3` of the total weight for `E - 2`, then `current_justified = checkpoint of E - 2` and bit 1 is set. Likewise for `E - 1`, which sets bit 0. Comparisons are done as `3 × attesting >= 2 × total`, in `u128`.
+@@ -187,16 +190,16 @@ Bits for members whose matching vote is already counted are allowed. They are co
+    - bits 0, 1 set and `old_cur` is epoch `E - 2`: `finalized = old_cur`.
+ 4. Apply the epoch boundary's order in §2 (inactivity, activations and returns, exits and dormancy, credits), with `finalized` as step 3 left it.
+ 
+-**Weights.** All weights are **effective weights** (§6) of the validators active and not dormant, as of the transition (the current scores and dormancy, as phase0 uses current balances): `attesting` is the weight of those with a counted vote for the epoch concerned, and `total` the weight of all of them active in that epoch (revision 7, review N3).
++**Weights.** All weights are **effective weights** (§6) of the validators active, not dormant and not burned (rev 8: a burned validator leaves both the attesting weight and the total at once, though it still counts by amount for churn and the on/off bars until its `exit_epoch`, §8; where phase0 keeps a slashed validator in the total until it exits; accountable safety still holds, since conflicting finalisations still need a third of a shared registry to equivocate), as of the transition (the current scores and dormancy, as phase0 uses current balances): `attesting` is the weight of those with a counted vote for the epoch concerned, and `total` the weight of all of them active in that epoch (revision 7, review N3).
+ 
+ ## 6. Inactivity (Ethereum Altair inactivity scores, applied to weight) **[KSTD]**
+ 
+ Coins are only burned for equivocation (§8). Inactivity changes **finality weight**, never coins.
+ 
+-**Scores.** Each validator has an `inactivity_score`. At each epoch boundary:
+-- if it had a timely matching target vote: `score -= min(1, score)`;
++**Scores.** Each validator active in `E − 2` has an `inactivity_score`. At the boundary of `E`, reading epoch `E − 2`, the last whose votes are complete (Altair's "previous epoch"; rev 8; the same epoch drives dormancy counting, §2):
++- if it had a timely matching target vote for `E − 2`: `score -= min(1, score)`;
+ - if not: `score += inactivity_score_bias` (4);
+-- when finality is not delayed (`current epoch - finalized epoch <= min_epochs_to_inactivity_penalty`, which is 4): `score -= min(inactivity_score_recovery_rate, score)`, with a recovery rate of 16.
++- when finality is not delayed (`(E − 2) − finalized epoch <= min_epochs_to_inactivity_penalty`, which is 4): `score -= min(inactivity_score_recovery_rate, score)`, with a recovery rate of 16. The leak (and §2's exits during a stall) starts when it is greater.
+ 
+ **Effective weight.** `amount × leak_base / (leak_base + score)`, computed in `u128` and rounded down.
+ - It falls steadily the longer a validator misses votes during a stall.
+@@ -234,7 +237,7 @@ IndexedVote = keys: list<48 bytes> | data: VoteData | sig:96    (1 to max_eviden
+ Evidence    = IndexedVote | IndexedVote | pops: list<(key:48 | pop:96)>
+ ```
+ 
+-**Proof of possession (revision 6, review C1).** An aggregate over keys is sound only if every key has proven possession of its secret; otherwise a "rogue key" built from a victim's key forges a vote the victim never cast. So every key in an `IndexedVote` must be **possession-proven** on the including chain: in its `proven_keys` set (every key that has appeared in a valid Stake output, whose `deposit_sig` proves possession; permanent, undone only with a reorganisation), or carried with an inline proof:
++**Proof of possession (revision 6, review C1).** An aggregate over keys is sound only if every key has proven possession of its secret; otherwise a "rogue key" built from a victim's key forges a vote the victim never cast. So every key in an `IndexedVote` must be **possession-proven** on the including chain: in its `proven_keys` set (every key with `uses > 0`, §14: a Stake output with it, whose `deposit_sig` proves possession, has taken effect; it leaves when the last such body is cancelled or disconnected; rev 8), or carried with an inline proof:
+ 
+ Each `pop` is the IETF `PopProve` signature of its key (its own domain separation tag). `pops` keys are ascending with no duplicates, each appears in one of the votes' keys and is not already in `proven_keys`, at most `2 × max_evidence_signers` of them; every key passes KeyValidate before any signature is checked. A key neither proven nor in `pops` makes the evidence invalid. Inline proofs keep evidence usable on a branch where the key never staked.
+ 
+@@ -246,7 +249,7 @@ Each `pop` is the IETF `PopProve` signature of its key (its own domain separatio
+ - Evidence carried in a block whose body is later cancelled still stands, like attestations. If the block carrying the evidence is reorganised away, the burn is undone along with it.
+ - **Cancellation and burns (revisions 6 and 7, reviews H4, N2).** When block `N+1` cancels `N`'s body (`consensus.md` §4.6), in this order:
+   1. `N`'s body is undone: its outputs disappear and the coins it spent return. Burns by `N`'s evidence of outputs `N` itself created are undone with them: their amounts come off `burned` and their burn entries go (the outputs never existed). `N`'s evidence still stands: its keys stay banned, and its burns of earlier outputs stand.
+-  2. Any restored output carrying a banned key (a Stake output with it, or an Unbonding output mapped to it) is burned at once, in `N+1`, and counted in `burned`.
++  2. Any restored Stake output carrying a banned key is burned at once, in `N+1`, at this step (before the snapshot point), and counted in `burned`. `N+1` carries no evidence for it: wallets and light clients treat a banned key as having no stakes left (§12, §14). (Restored Unbonding outputs are never burned: a body could spend only withdrawable ones (D2), and burns never cover withdrawable coins; rev 8.)
+   Vectors cover a spend and its Unbonding burned in one block then cancelled, and a stake created and burned in one block then cancelled.
+ - **A burned stake still in a block-vote snapshot** stays in the draw (so the ranking doesn't move), but its votes are invalid from the block after the burn.
+ - **Filters stay a function of the block (rev 5, §12b.7).** Burned outpoints are not filter items, so `filter_root` stays a context-free check (`consensus.md` §4.2 unchanged). Wallets learn of a burn from the block's evidence leaf, which names the keys: a wallet knows its own.
+@@ -256,7 +259,9 @@ Each `pop` is the IETF `PopProve` signature of its key (its own domain separatio
+ 
+ Evidence is valid in a block when:
+ - both votes verify and form an equivocation;
+-- some common key has something left to burn on the including chain.
++- some common key has something left to burn on the including chain, after the block's earlier evidence (rev 8: so a second piece naming only keys already burned, in the same block or before, is invalid).
++
++Checking order (rev 8): every named key passes KeyValidate; every named key is in `proven_keys` (read after the block's transactions, §4) or has an inline proof, and no inline proof is for a key already in `proven_keys`; the inline proofs verify; then both aggregate signatures.
+ 
+ **Effect.** Every common key that is not yet burned is **burned**. What it covers (rev 5, §12b.6):
+ - every unspent Stake output carrying the key, whether registered, queued, or not yet in fixed history;
+@@ -266,7 +271,8 @@ Evidence is valid in a block when:
+ - The total is added to a `burned` figure in consensus state. Burned coins are never reissued.
+   - The `consensus.md` §6 invariant (`minted + reserve <= MAX_SUPPLY`) is unchanged.
+   - Circulating supply is `minted - burned` (rev 5, §12b.9); `consensus.md` §6 and §7 say so when this is adopted.
+-- The validator is exited at once, and its key is banned.
++- The validator is exited at once, and its key is banned. "At once" (rev 8), exactly: every stake entry of the key, in whatever state, gets `state = 5` and `exit_epoch = min(exit_epoch, E + 2)`; `activation_epoch`, `withdrawable_epoch`, `spent_at` and `spend_txid` are unchanged. So it leaves both queues without using churn, and its entries leave as any exit's do (§14). The committees of `E` and `E + 1`, already seeded, never change (§3). Its weight leaves §5's attesting weight and total at once; until its `exit_epoch` it still counts by amount in churn's total and the on/off bars (§2), and its inactivity score, `dormant_count` and flags keep updating as any validator's, but it never goes dormant or returns.
++- Unlike phase0, which sends a slashed validator through the exit churn, a burned validator's weight leaves outside churn. §9's weak-subjectivity formula doesn't count it (§13 item 8).
+ 
+ No reward goes to whoever submits the evidence, so nobody can profit from triggering a burn.
+ 
+@@ -333,6 +339,7 @@ Wallets and services treat a block at height `b` as final once a checkpoint at `
+ | `min_ffg_validators` | 16 | 4 | 3 |
+ | `min_ffg_weight` | 100,000 KSTD | 1,000 KSTD | 30 KSTD |
+ | `ffg_dormant_epochs` | 8 | 8 | 2 |
++| `move_wait_epochs` (ADR 0078) | 4 | 4 | 4 |
+ | `inactivity_score_bias`, `inactivity_score_recovery_rate` | 4, 16 | 4, 16 | 4, 16 |
+ | `min_epochs_to_inactivity_penalty` | 4 | 4 | 4 |
+ | `leak_base` | 4,096 | 4,096 | 16 |
+@@ -361,7 +368,7 @@ Real epochs are longer during vote timeouts. The reviewers should tune `leak_bas
+ - **New consensus state:** the validator registry, justification state, inactivity scores and `burned`, all rebuilt on reorganisation.
+ - **Wallet:** one finality key per account; votes signed at the assigned slot; a durable signing-protection record (Ethereum's slashing protection) that refuses double or surround votes and survives restores.
+   - **One signer per key (revision 6, review H7).** The same recovery phrase on two computers would sign two different votes for one target when their chains differ, and the whole account would be burned. So at every start, and after a restore, the wallet first watches blocks and relayed attestations for `doppelganger_epochs` (2) epochs: if its key signs anywhere it didn't, it never signs and says plainly that finality signing runs on one computer at a time; while signing, it also stops at once if it sees its key in an attestation it didn't make. Two computers started at the same moment can still both sign once; the wallet says so. The settings let the user choose which computer signs.
+-  - **Burns:** the wallet reads each block's evidence leaf; a burn of its own key removes its stakes and Unbonding coins from what it shows, with the reason (review M8).
++  - **Burns:** the wallet reads each block's evidence leaf; a burn of its own key removes its stakes and Unbonding coins from what it shows, with the reason (review M8). Burns spend nothing, so no filter shows them: a wallet asks its node for the evidence of every block it doesn't fetch whole. A light client stops at a block carrying evidence until it checks evidence itself (f7, a pre-testnet gate item; rev 8).
+ - **New dependency:** `blst`.
+ 
+ ## 12a. Precision (answers to review N9)
+@@ -399,6 +406,27 @@ Critical C1 (rogue-key evidence: proof of possession, §8). High: H1 (testnet st
+ 
+ High: N1 (the frontier as a high-water mark, the comparison applied against the active tip, "share" meaning membership; the stale launch-window text, §2, §9); N2 (cancellation undoes the cancelled block's burns of its own outputs before burning restored banned-key outputs, §8). Medium: N3 (the commitment by key, with `spent_at`, the Unbonding link, a banned list, dormancy pending flags, frontiers; weights as of the transition; `ffg` placed after `registry_count`; `proven` follows the body, §14, §5); N4 (dormancy's order, its stop rule, the counting in both modes, a dormant vote excluded from both sides, and the bars counting dormant amount so censorship can't switch finality off, §2); N5 (the reward rule reads epoch `E − 2`, §7); N6 (one `Evidence` form with the `pops` rules, the leaf order consistent, §8, §12a, §14); N7 (testnet `churn_min` 500 KSTD). Then (review of revision 7, "ready to build"): Q1 the frontier defined, and carried by each justified checkpoint; Q2 stakes carry `spend_txid`, and when their entries leave; Q3 the reward rule's bound is `E − 2` throughout, dormancy included; and its lows (§12a's weights, `proven` counts uses, returns before the first switch-on, a vote clears "due to go dormant", §5 step 4 points to §2). Low: head-of-line blocking accepted (§2); a transaction with more new Stake outputs than half of `max_bls_per_block` is never relayed or mined (node policy), and public-key aggregation (cheap additions, bounded by committee size) isn't counted in the budget; doppelganger stops while signing too (§12); when one block opens both a staking epoch and a finality epoch, `delegation.md`'s boundary steps run first, then the epoch transition, both before the snapshot point (they don't read each other's state); the weak-subjectivity period with the two budgets is about 754 epochs (about 10.5 days) on mainnet's figures, and F3's warning uses the published figure.
+ 
++## 12e. Precisions found while building revision 7 (written in, revision 8)
++
++Owner, 2026-10-23 (ADR 0077); none changes a rule approved in revision 7, except item 15, which adds a field to the commitment. Items 1–6 and 8–10 follow Ethereum and were checked by the f3 build review; items 7 and 11–17 by a separate review of revision 8. Also written in: ADR 0078 (owner, 2026-10-23, after the separate review of revision 8): dormancy and returns spend credits of their own, fed by what an empty queue leaves and, after `move_wait_epochs`, by half the churn; it replaces ADR 0076's rule, whose saved credit could be spent in one burst of exits (review H1) and whose wait had no bound (review M4). The committed state gains `return_credit`, `dormancy_credit` and each validator's `wait`.
++1. Validator flag 128, "dormant during the previous epoch" (§14).
++2. A stake entry leaves two epochs after its exit epoch, once its spend's Unbonding outputs have their withdrawable epoch (§14).
++3. Justification runs only if finality was on for `E − 1` (§5).
++4. Inactivity, dormancy counting and the leak's delay read `E − 2` (§6).
++5. Stake age at `(E − 1)·L`; `activation_epoch = E + activation_delay`; `exit_epoch = E + 1` (§2).
++6. The exit queue is ordered by the spending block's height, then outpoint (§2).
++7. A stake spent before it activated is withdrawable at `E` once its spend is fixed, with no churn (§2).
++8. Before finality first switches on, the activation credit doesn't accrue (§2).
++9. The transition is skipped for `E < 2`; justification waits until `E >= 3`, as phase0's (§5; revision 7 said `E >= 2`).
++10. Genesis checkpoints carry a zero hash (§3).
++11. A burned key keeps its committee seat until its stakes leave, and drops out of the weight totals at once, both the attesting weight and the total (phase0 keeps a slashed validator in the total until it exits); it never goes dormant or returns meanwhile (§3, §5, §8).
++12. `proven.uses` counts transactions (§14).
++13. A burned key's stake entries exit at most at `E + 2` instead of leaving at once, so seeded committees never change (§3, §8).
++14. Cancellation burns restored Stake outputs only; restored Unbonding outputs were withdrawable (§8).
++15. Unbonding entries carry their `amount` in the commitment (§14). Format change, approved by the owner.
++16. Evidence must burn something, after the block's earlier evidence; the checking order (§8).
++17. Wallets ask their node for every block's evidence; light clients stop at evidence until f7 (§12).
++
+ ## 14. Delegation and light clients (revision 5)
+ 
+ **Delegation (owner decision E1).** Finality is signed by each stake's own finality key, whatever its block votes do (`delegation.md`). A node can never get a delegator's coins burned. See §7 for rewards.
+@@ -413,29 +441,34 @@ ffg_state    = Tagged("KSTD/ffg-state/v1",
+                  on:u8 | hysteresis:u8 | ever_on:u8
+                | previous_justified:checkpoint | current_justified:checkpoint
+                | justification_bits:u8 | finalized:checkpoint | burned:u64
+-               | activation_credit:u64 | exit_credit:u64
++               | activation_credit:u64 | exit_credit:u64 | return_credit:u64 | dormancy_credit:u64
+                | frontier:u32 | previous_epoch_frontier:u32 | current_epoch_frontier:u32
+                | validators:32 | stakes:32 | unbonding:32 | proven:32 | banned:32)
+-validators   = Tagged("KSTD/ffg-validators/v1", count:u32 | (key:48 | score:u64 | flags:u8 | dormant_count:u8) …)
++validators   = Tagged("KSTD/ffg-validators/v1", count:u32 | (key:48 | score:u64 | flags:u8 | dormant_count:u8
++               | wait:u8) …)          # wait: epochs waiting to go dormant or return (ADR 0078)
+                # index order; flags: 1 vote counted for the previous epoch, 2 for the current one,
+                # 4 for the one before the previous, 8 dormant, 16 due to go dormant, 32 due to return,
+-               # 64 dormant during the one before the previous
++               # 64 dormant during the one before the previous, 128 dormant during the previous
++               # (rev 8: 64 can't be known at E without it; it is 128 one transition later)
+ stakes       = Tagged("KSTD/ffg-stakes/v1", count:u32 | (outpoint:36 | key:48 | amount:u64 | state:u8
+                | created:u32 | spent_at:u32 | spend_txid:32 | activation_epoch:u64 | exit_epoch:u64
+                | withdrawable_epoch:u64) …)
+                # outpoint order; every stake carrying a key, spent or not until its exit is done;
+                # state: 0 waiting for fixed history, 1 queued, 2 active, 3 spent (waiting for fixed
+                # history), 4 exit queued, 5 exiting; spent_at u32::MAX and spend_txid zero while
+-               # unspent; an entry leaves at the boundary its exit_epoch is reached (its Unbonding
+-               # outputs then have their withdrawable epoch) or when its key is burned
++               # unspent; an entry leaves at the first boundary E with exit_epoch + 2 <= E (justification
++               # and committees still read E − 2 and E − 1) once no Unbonding output of its spend
++               # waits for its withdrawable epoch (rev 8); a burned key's entries exit at most at E + 2 (§8)
+ unbonding    = Tagged("KSTD/ffg-unbonding/v1", count:u32 | (outpoint:36 | key:48 | spend_txid:32
+-               | withdrawable_epoch:u64) …)
+-               # outpoint order; withdrawable_epoch u64::MAX until its spend's stakes have exited
++               | amount:u64 | withdrawable_epoch:u64) …)
++               # outpoint order; withdrawable_epoch u64::MAX until its spend's stakes have exited;
++               # amount (rev 8, owner 2026-10-23): what a burn adds to burned, since the state is
++               # rebuilt without the coin set; an entry leaves at the boundary its epoch is reached
+ proven       = Tagged("KSTD/ffg-proven/v1", count:u32 | (key:48 | uses:u32) …)   # ascending
+ banned       = Tagged("KSTD/ffg-banned/v1", count:u32 | key:48 …)          # ascending, every burned key
+ ```
+ 
+-  Epochs not yet set are `u64::MAX`. Stakes and Unbonding outputs name their validator by key, since a key that never activated has no index (review N3). A key is in `proven` while at least one transaction creating a Stake output with it has taken effect: `uses` counts them, up when such a body takes effect, down when it is cancelled or disconnected (inline proofs cover evidence meanwhile). A separate implementation produces vectors for it, as for the stake and registry roots.
++  Epochs not yet set are `u64::MAX`. Stakes and Unbonding outputs name their validator by key, since a key that never activated has no index (review N3). A key is in `proven` while at least one transaction creating a Stake output with it has taken effect: `uses` counts transactions (two Stake outputs with one key in one transaction count once; rev 8), up when such a body takes effect, down when it is cancelled or disconnected (inline proofs cover evidence meanwhile). A separate implementation produces vectors for it, as for the stake and registry roots.
+ - **Tail proofs** carry the attestations and evidence leaves (between the extension leaf and the votes leaf, §3), so a light client fetches a block's attestations and evidence proven against its header.
+ 
+ **Light clients (owner decision E2).** A light client keeps the finality state the way it keeps stakes: it derives it, period by period, from the blocks' stake changes, attestations and evidence, checks every attestation's aggregate signature against its own registry and committees, and runs §5's justification and finalisation itself. It shows "Final" only for what its own state finalised. From an assumed checkpoint it starts from the finality state the `StakeSet` pages carry (revision 6: the pages gain the five lists above), rebuilt to the root.
+@@ -452,3 +485,5 @@ banned       = Tagged("KSTD/ffg-banned/v1", count:u32 | key:48 …)          # a
+ 5. Committees and shuffle seed: the miner of an epoch's checkpoint block influences the next epoch's committee order. That only reorders slots, but confirm.
+ 6. Interaction with `consensus.md` §4.6: zero-work timed-out blocks, cancellation, voter periods and absence (the latter govern block votes only).
+ 7. DoS: verification cost per block (aggregating public keys over committees of `|W| / 18`), cached aggregate keys, and branch evaluation.
++8. Burned weight leaves outside churn (§8, rev 8), and burned validators leave §5's total at once where phase0 keeps them until exit: confirm accountable safety and the weak-subjectivity period still hold.
++9. Dormancy and returns have credits of their own, with a guard after `move_wait_epochs` (ADR 0078, replacing ADR 0076's rule after the revision 8 review): check the bound on weight changes per epoch it gives (a queue's churn, plus at most a move's own built-up credit, which a long waiter's return to voting can release to the validators behind it in one epoch) against §8 and §9; and the cost, exits or activations at as little as half speed while a large offline share drains (with E1, offline delegated stake is expected), against §9's and §12's withdrawal times.

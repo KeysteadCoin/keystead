@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Self-custody swap — progress</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design mock: the active self-custody (atomic KSTD↔BTC) swap progress screen for Keystead 0.1.8.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#FAFAF7; --card:#FFFFFF; --ink:#17140D; --ink2:#5E5A50; --ink3:#8C877A;
+  --line:#E7E3D9; --line2:#EFEBE1; --gold:#C9962B; --gold-soft:#F4E7C6;
+  --go:#2E7D52; --go-soft:#E3F1E8; --warn:#B4701A; --warn-soft:#FBEEDB; --bad:#B23B3B; --bad-soft:#F7E3E3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121311; --card:#1A1C19; --ink:#ECEAE3; --ink2:#AFABA0; --ink3:#7E7A6E;
+    --line:#2A2D28; --line2:#232621; --gold:#E2B958; --gold-soft:#3A3115;
+    --go:#6FcF9b; --go-soft:#16271d; --warn:#E0A24E; --warn-soft:#2d2211; --bad:#E58a8a; --bad-soft:#2c1717;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121311; --card:#1A1C19; --ink:#ECEAE3; --ink2:#AFABA0; --ink3:#7E7A6E;
+  --line:#2A2D28; --line2:#232621; --gold:#E2B958; --gold-soft:#3A3115;
+  --go:#6FcF9b; --go-soft:#16271d; --warn:#E0A24E; --warn-soft:#2d2211; --bad:#E58a8a; --bad-soft:#2c1717;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 64px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.eyebrow{font-size:13px;color:var(--ink3);letter-spacing:.02em;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--go-soft);color:var(--go);border:1px solid color-mix(in srgb,var(--go) 30%,transparent)}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:2px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px}
+.swap-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.leg{flex:1}
+.leg .lab{font-size:12px;color:var(--ink3);margin:0 0 3px}
+.leg .amt{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.leg .amt small{font-size:13px;color:var(--ink2);font-weight:500;margin-left:3px}
+.arrow{color:var(--gold);font-size:20px;flex:0 0 auto}
+.leg.right{text-align:right}
+
+/* progress tracker */
+.track{margin:22px 0 4px;padding:0;list-style:none}
+.step{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:18px}
+.step:last-child{padding-bottom:0}
+.dotcol{display:flex;flex-direction:column;align-items:center}
+.dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink3)}
+.step.done .dot{background:var(--go);border-color:var(--go);color:#fff}
+.step.active .dot{background:var(--gold);border-color:var(--gold);color:#17140D;box-shadow:0 0 0 4px var(--gold-soft)}
+.bar{width:2px;flex:1;background:var(--line);margin:4px 0}
+.step.done .bar{background:var(--go)}
+.step .body .t{font-size:15px;font-weight:600;margin:3px 0 1px}
+.step.todo .body .t{color:var(--ink3);font-weight:500}
+.step .body .d{font-size:13px;color:var(--ink2)}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid var(--gold);border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-1px;margin-left:5px}
+@keyframes s{to{transform:rotate(360deg)}}
+
+/* status + banners */
+.status{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 34%,transparent)}
+.status .s{font-size:14.5px;font-weight:600;color:var(--ink)}
+.banner{display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding:13px 15px;border-radius:12px;font-size:13.5px}
+.banner .i{flex:0 0 auto;font-size:16px;line-height:1.3}
+.banner.keep{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);color:var(--ink)}
+.banner.keep b{color:var(--warn)}
+.banner.safe{background:var(--go-soft);border:1px solid color-mix(in srgb,var(--go) 26%,transparent);color:var(--ink2)}
+.links{display:flex;gap:16px;margin-top:16px;font-size:13px;flex-wrap:wrap}
+.links a{color:var(--gold);text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline}
+.meta{display:flex;justify-content:space-between;color:var(--ink3);font-size:12px;margin-top:16px;border-top:1px solid var(--line2);padding-top:12px}
+
+/* outcome mini-cards */
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:40px 0 12px;font-weight:600}
+.mini{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:10px}
+.pill{flex:0 0 auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:1px}
+.pill.ok{background:var(--go-soft);color:var(--go)}
+.pill.ref{background:var(--gold-soft);color:var(--gold)}
+.pill.lost{background:var(--bad-soft);color:var(--bad)}
+.mini .mt{font-size:14.5px;font-weight:600;margin:0 0 2px}
+.mini .md{font-size:13px;color:var(--ink2);margin:0}
+.note{font-size:12px;color:var(--ink3);margin:22px 0 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Swap · self-custody <span class="badge">🔒 Self-custody</span></p>
+  <h1>Swapping your KSTD for BTC</h1>
+
+  <div class="card">
+    <div class="swap-row">
+      <div class="leg"><p class="lab">You give</p><p class="amt mono">100.00 <small>KSTD</small></p></div>
+      <div class="arrow">→</div>
+      <div class="leg right"><p class="lab">You get</p><p class="amt mono">0.00214 <small>BTC</small></p></div>
+    </div>
+
+    <ol class="track">
+      <li class="step done">
+        <div class="dotcol"><div class="dot">✓</div><div class="bar"></div></div>
+        <div class="body"><p class="t">Terms agreed</p><p class="d">With the other person's key and the rate you both set.</p></div>
+      </li>
+      <li class="step done">
+        <div class="dotcol"><div class="dot">✓</div><div class="bar"></div></div>
+        <div class="body"><p class="t">You locked your 100 KSTD</p><p class="d">Locked so only the agreed swap can spend it — or it returns to you.</p></div>
+      </li>
+      <li class="step done">
+        <div class="dotcol"><div class="dot">✓</div><div class="bar"></div></div>
+        <div class="body"><p class="t">They locked their 0.00214 BTC</p><p class="d">Confirmed on Bitcoin. Both sides are now committed.</p></div>
+      </li>
+      <li class="step active">
+        <div class="dotcol"><div class="dot">4</div></div>
+        <div class="body"><p class="t">Claiming your BTC<span class="spin"></span></p><p class="d">Keystead is collecting the BTC to your wallet. This also lets them collect your KSTD — that's what makes it all-or-nothing.</p></div>
+      </li>
+    </ol>
+
+    <div class="status"><p class="s">Both coins are locked. Keystead is finishing the swap — claiming your BTC now. Nothing more for you to do.</p></div>
+
+    <div class="banner keep">
+      <span class="i">⏱</span>
+      <div><b>Keep Keystead open</b> until about 9:40 pm tomorrow (in 26 hours). The app has to be running to finish the swap and, if anything goes wrong, to get your coins back. Closing it for a long time is the only way a swap can go wrong.</div>
+    </div>
+    <div class="banner safe">
+      <span class="i">🔒</span>
+      <div>Keystead never holds your coins — they move straight between the two wallets. If this can't complete, your 100 KSTD is refunded to you automatically.</div>
+    </div>
+
+    <div class="links">
+      <a href="#">View your KSTD lock ↗</a>
+      <a href="#">View their BTC lock ↗</a>
+    </div>
+    <div class="meta"><span>You're the maker</span><span>Started today, 7:41 pm</span></div>
+  </div>
+
+  <h2>How the endings read</h2>
+  <div class="mini">
+    <span class="pill ok">Swapped</span>
+    <div><p class="mt">You received 0.00214 BTC</p><p class="md">Done — the BTC is in your wallet and your KSTD went to them. You can close Keystead.</p></div>
+  </div>
+  <div class="mini">
+    <span class="pill ref">Refunded</span>
+    <div><p class="mt">Your 100 KSTD came back</p><p class="md">The swap didn't complete, so your coins returned to you. Nothing was lost — this is a safe ending.</p></div>
+  </div>
+  <div class="mini">
+    <span class="pill lost">Needs attention</span>
+    <div><p class="mt">This swap couldn't be completed safely</p><p class="md">Because Keystead was closed past the deadline, your KSTD went to the other side and the BTC wasn't collected. This is the one outcome the open-app reminder exists to prevent. Here's exactly what happened and your options. →</p></div>
+  </div>
+
+  <p class="note">Design mock · Keystead 0.1.8 self-custody swap · wired to the real SwapItem fields (state / status / deadline)</p>
+</div>
+</body>
+</html>

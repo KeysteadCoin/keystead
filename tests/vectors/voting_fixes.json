@@ -1,0 +1,819 @@
+{
+  "description": "ADR 0054 voting fixes, computed by tests/vectors/voting_fixes.py from the spec: the capped absence walk and the admissible-rank cap. Stake n has outpoint (SHA256([n]), vout 0); amounts in KSTD; vote_step_secs 30, vote_timeout_secs 3,600 (every network). Vote digests: stake (SHA256([1]), vout 1) on voting.json's block.",
+  "absence": [
+    {
+      "name": "a stake too heavy to leave out stays, and the walk goes on",
+      "min_voting_stakes": 3,
+      "stakes": [
+        {
+          "n": 1,
+          "kstd": 400
+        },
+        {
+          "n": 2,
+          "kstd": 10
+        },
+        {
+          "n": 3,
+          "kstd": 10
+        },
+        {
+          "n": 4,
+          "kstd": 10
+        },
+        {
+          "n": 5,
+          "kstd": 10
+        },
+        {
+          "n": 6,
+          "kstd": 10
+        },
+        {
+          "n": 7,
+          "kstd": 10
+        },
+        {
+          "n": 8,
+          "kstd": 10
+        },
+        {
+          "n": 9,
+          "kstd": 10
+        },
+        {
+          "n": 10,
+          "kstd": 10
+        },
+        {
+          "n": 11,
+          "kstd": 10
+        },
+        {
+          "n": 12,
+          "kstd": 10
+        },
+        {
+          "n": 13,
+          "kstd": 10
+        },
+        {
+          "n": 14,
+          "kstd": 10
+        },
+        {
+          "n": 15,
+          "kstd": 10
+        },
+        {
+          "n": 16,
+          "kstd": 10
+        },
+        {
+          "n": 17,
+          "kstd": 10
+        },
+        {
+          "n": 18,
+          "kstd": 10
+        },
+        {
+          "n": 19,
+          "kstd": 10
+        },
+        {
+          "n": 20,
+          "kstd": 10
+        }
+      ],
+      "absent": [
+        {
+          "n": 1,
+          "timed_out_seats": 5,
+          "seats": 5
+        },
+        {
+          "n": 2,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 3,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 4,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 5,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 6,
+          "timed_out_seats": 1,
+          "seats": 1
+        }
+      ],
+      "left_out": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "at most a third of the weight, by outpoint among equals",
+      "min_voting_stakes": 3,
+      "stakes": [
+        {
+          "n": 1,
+          "kstd": 10
+        },
+        {
+          "n": 2,
+          "kstd": 10
+        },
+        {
+          "n": 3,
+          "kstd": 10
+        },
+        {
+          "n": 4,
+          "kstd": 10
+        },
+        {
+          "n": 5,
+          "kstd": 10
+        },
+        {
+          "n": 6,
+          "kstd": 10
+        },
+        {
+          "n": 7,
+          "kstd": 10
+        },
+        {
+          "n": 8,
+          "kstd": 10
+        },
+        {
+          "n": 9,
+          "kstd": 10
+        },
+        {
+          "n": 10,
+          "kstd": 10
+        }
+      ],
+      "absent": [
+        {
+          "n": 1,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 2,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 3,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 4,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 5,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 6,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 7,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 8,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 9,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 10,
+          "timed_out_seats": 1,
+          "seats": 1
+        }
+      ],
+      "left_out": [
+        3,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "more timed-out seats go first",
+      "min_voting_stakes": 3,
+      "stakes": [
+        {
+          "n": 1,
+          "kstd": 10
+        },
+        {
+          "n": 2,
+          "kstd": 10
+        },
+        {
+          "n": 3,
+          "kstd": 10
+        },
+        {
+          "n": 4,
+          "kstd": 10
+        },
+        {
+          "n": 5,
+          "kstd": 10
+        },
+        {
+          "n": 6,
+          "kstd": 10
+        },
+        {
+          "n": 7,
+          "kstd": 10
+        },
+        {
+          "n": 8,
+          "kstd": 10
+        },
+        {
+          "n": 9,
+          "kstd": 10
+        },
+        {
+          "n": 10,
+          "kstd": 10
+        }
+      ],
+      "absent": [
+        {
+          "n": 1,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 2,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 3,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 4,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 5,
+          "timed_out_seats": 2,
+          "seats": 2
+        },
+        {
+          "n": 6,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 7,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 8,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 9,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 10,
+          "timed_out_seats": 1,
+          "seats": 1
+        }
+      ],
+      "left_out": [
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "name": "enough stakes always stay (regtest's 3)",
+      "min_voting_stakes": 3,
+      "stakes": [
+        {
+          "n": 1,
+          "kstd": 1000
+        },
+        {
+          "n": 2,
+          "kstd": 10
+        },
+        {
+          "n": 3,
+          "kstd": 10
+        },
+        {
+          "n": 4,
+          "kstd": 10
+        }
+      ],
+      "absent": [
+        {
+          "n": 2,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 3,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 4,
+          "timed_out_seats": 1,
+          "seats": 1
+        }
+      ],
+      "left_out": [
+        3
+      ]
+    },
+    {
+      "name": "enough stakes always stay (mainnet's 16)",
+      "min_voting_stakes": 16,
+      "stakes": [
+        {
+          "n": 1,
+          "kstd": 10
+        },
+        {
+          "n": 2,
+          "kstd": 10
+        },
+        {
+          "n": 3,
+          "kstd": 10
+        },
+        {
+          "n": 4,
+          "kstd": 10
+        },
+        {
+          "n": 5,
+          "kstd": 10
+        },
+        {
+          "n": 6,
+          "kstd": 10
+        },
+        {
+          "n": 7,
+          "kstd": 10
+        },
+        {
+          "n": 8,
+          "kstd": 10
+        },
+        {
+          "n": 9,
+          "kstd": 10
+        },
+        {
+          "n": 10,
+          "kstd": 10
+        },
+        {
+          "n": 11,
+          "kstd": 10
+        },
+        {
+          "n": 12,
+          "kstd": 10
+        },
+        {
+          "n": 13,
+          "kstd": 10
+        },
+        {
+          "n": 14,
+          "kstd": 10
+        },
+        {
+          "n": 15,
+          "kstd": 10
+        },
+        {
+          "n": 16,
+          "kstd": 10
+        },
+        {
+          "n": 17,
+          "kstd": 10
+        },
+        {
+          "n": 18,
+          "kstd": 10
+        },
+        {
+          "n": 19,
+          "kstd": 10
+        },
+        {
+          "n": 20,
+          "kstd": 10
+        }
+      ],
+      "absent": [
+        {
+          "n": 1,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 2,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 3,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 4,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 5,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 6,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 7,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 8,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 9,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 10,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 11,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 12,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 13,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 14,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 15,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 16,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 17,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 18,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 19,
+          "timed_out_seats": 1,
+          "seats": 1
+        },
+        {
+          "n": 20,
+          "timed_out_seats": 1,
+          "seats": 1
+        }
+      ],
+      "left_out": [
+        3,
+        9,
+        10,
+        17
+      ]
+    },
+    {
+      "name": "leaving out exactly a third is allowed",
+      "min_voting_stakes": 3,
+      "stakes": [
+        {
+          "n": 1,
+          "kstd": 20
+        },
+        {
+          "n": 2,
+          "kstd": 10
+        },
+        {
+          "n": 3,
+          "kstd": 10
+        },
+        {
+          "n": 4,
+          "kstd": 10
+        },
+        {
+          "n": 5,
+          "kstd": 10
+        }
+      ],
+      "absent": [
+        {
+          "n": 1,
+          "timed_out_seats": 1,
+          "seats": 1
+        }
+      ],
+      "left_out": [
+        1
+      ]
+    },
+    {
+      "name": "timed-out seats outrank seats",
+      "min_voting_stakes": 3,
+      "stakes": [
+        {
+          "n": 1,
+          "kstd": 20
+        },
+        {
+          "n": 2,
+          "kstd": 20
+        },
+        {
+          "n": 3,
+          "kstd": 5
+        },
+        {
+          "n": 4,
+          "kstd": 5
+        },
+        {
+          "n": 5,
+          "kstd": 5
+        },
+        {
+          "n": 6,
+          "kstd": 5
+        }
+      ],
+      "absent": [
+        {
+          "n": 1,
+          "timed_out_seats": 0,
+          "seats": 6
+        },
+        {
+          "n": 2,
+          "timed_out_seats": 1,
+          "seats": 1
+        }
+      ],
+      "left_out": [
+        2
+      ]
+    },
+    {
+      "name": "more seats break a tie in timed-out seats",
+      "min_voting_stakes": 3,
+      "stakes": [
+        {
+          "n": 1,
+          "kstd": 10
+        },
+        {
+          "n": 2,
+          "kstd": 10
+        },
+        {
+          "n": 3,
+          "kstd": 10
+        },
+        {
+          "n": 4,
+          "kstd": 10
+        },
+        {
+          "n": 5,
+          "kstd": 10
+        },
+        {
+          "n": 6,
+          "kstd": 10
+        },
+        {
+          "n": 7,
+          "kstd": 10
+        },
+        {
+          "n": 8,
+          "kstd": 10
+        },
+        {
+          "n": 9,
+          "kstd": 10
+        },
+        {
+          "n": 10,
+          "kstd": 10
+        }
+      ],
+      "absent": [
+        {
+          "n": 1,
+          "timed_out_seats": 0,
+          "seats": 4
+        },
+        {
+          "n": 2,
+          "timed_out_seats": 0,
+          "seats": 4
+        },
+        {
+          "n": 3,
+          "timed_out_seats": 0,
+          "seats": 4
+        },
+        {
+          "n": 4,
+          "timed_out_seats": 0,
+          "seats": 4
+        },
+        {
+          "n": 5,
+          "timed_out_seats": 0,
+          "seats": 6
+        },
+        {
+          "n": 6,
+          "timed_out_seats": 0,
+          "seats": 4
+        },
+        {
+          "n": 7,
+          "timed_out_seats": 0,
+          "seats": 4
+        },
+        {
+          "n": 8,
+          "timed_out_seats": 0,
+          "seats": 4
+        },
+        {
+          "n": 9,
+          "timed_out_seats": 0,
+          "seats": 4
+        },
+        {
+          "n": 10,
+          "timed_out_seats": 0,
+          "seats": 4
+        }
+      ],
+      "left_out": [
+        3,
+        5,
+        10
+      ]
+    }
+  ],
+  "admissible_ranks": [
+    {
+      "gap": 0,
+      "snapshot_len": 10000,
+      "admissible": 5
+    },
+    {
+      "gap": 59,
+      "snapshot_len": 10000,
+      "admissible": 6
+    },
+    {
+      "gap": 3599,
+      "snapshot_len": 10000,
+      "admissible": 124
+    },
+    {
+      "gap": 3600,
+      "snapshot_len": 10000,
+      "admissible": 125
+    },
+    {
+      "gap": 36000,
+      "snapshot_len": 10000,
+      "admissible": 125
+    },
+    {
+      "gap": 9223372036854775808,
+      "snapshot_len": 10000,
+      "admissible": 125
+    },
+    {
+      "gap": 36000,
+      "snapshot_len": 40,
+      "admissible": 40
+    }
+  ],
+  "vote_digests": [
+    {
+      "magic": "KSTM",
+      "approve": true,
+      "signals": 0,
+      "digest": "b720fd1d53c368889b7981877b60f9a0a510101f441ca7b4be0dc682d3f7aef2"
+    },
+    {
+      "magic": "KSTM",
+      "approve": false,
+      "signals": 0,
+      "digest": "15cff88b8924a9e5efaed8362bcc408f99e5203c97450d38a49d2bb337988883"
+    },
+    {
+      "magic": "KSTM",
+      "approve": true,
+      "signals": 8,
+      "digest": "f654d6eee2eb5f97c4ed7fcda1a62cc0c535dc0f5505812aad09d799dde6651d"
+    },
+    {
+      "magic": "KSTT",
+      "approve": true,
+      "signals": 0,
+      "digest": "75814d0354e0ad73e665ccf0bb0a4948c322c3dbc55708acae30e868b04e2856"
+    }
+  ]
+}

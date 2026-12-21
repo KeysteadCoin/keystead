@@ -1,0 +1,24 @@
+[package]
+name = "kstd-miner"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead standalone miner: a thin command-line front end on the shared mining core"
+
+[dependencies]
+keystead-common.workspace = true
+keystead-consensus.workspace = true
+keystead-miner.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Config file format rig operators expect; parsing it by hand is not worth it.
+toml.workspace = true
+# Stops cleanly on Ctrl-C on every OS.
+ctrlc.workspace = true
+
+[dev-dependencies]
+keystead-node.workspace = true
+tempfile.workspace = true

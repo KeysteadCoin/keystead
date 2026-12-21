@@ -1,0 +1,22 @@
+[package]
+name = "keystead-transport"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead P2P transport: Noise XX encrypted connections (ADR 0040)"
+
+[dependencies]
+# The Noise framework (Noise_XX_25519_ChaChaPoly_BLAKE2s), as WireGuard and
+# Lightning use it; never our own handshake.
+snow.workspace = true
+# A node key's public half from its private one (the same curve snow uses).
+x25519-dalek.workspace = true
+getrandom.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+keystead-common.workspace = true
+keystead-wire.workspace = true
+proptest.workspace = true

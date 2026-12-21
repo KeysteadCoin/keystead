@@ -1,0 +1,108 @@
+# cargo-deny policy (pentest 2026-10, section 8). Run: `cargo deny check`
+# for the workspace, and `cargo deny --manifest-path fuzz/Cargo.toml check`.
+#
+# - Advisories: known vulnerabilities fail; yanked crates fail.
+# - Licences: permissive only. GPL, AGPL and LGPL fail (the wallet and node
+#   ship as binaries; copyleft would bind the whole program).
+# - Sources: crates.io only. No other registry, no git dependencies.
+
+[graph]
+all-features = false
+
+[advisories]
+version = 2
+yanked = "deny"
+# Unmaintained crates fail only when we depend on them directly; the
+# transitive ones (Linux desktop plumbing under Tauri) are listed by
+# `cargo audit` for review.
+unmaintained = "workspace"
+# Each ignore is a known advisory with no fix reachable today, accepted by
+# the owner (ADR 0087) and re-checked whenever the lockfile changes.
+ignore = [
+    # crypto-bigint 0.5.5 under k256 0.13 / bip32 0.5: timing variability.
+    # The fix is in 0.7.6, which only elliptic-curve 0.14 uses; upgrade when
+    # bip32 moves to it (ADR 0087: track, don't fork). Also
+    # under monero-ed25519 0.1.0 (ADR 0098): there it is hash-to-point, whose
+    # exponent is a public constant and whose input is a hash of public data,
+    # so its timing reveals nothing secret.
+    { id = "RUSTSEC-2026-0387", reason = "no in-range fix; under k256/bip32 tracked until elliptic-curve 0.14, under monero-ed25519 only public inputs" },
+    # quick-xml 0.38 under plist 1.8 (Tauri's bundler and macOS battery
+    # reading): plist parses local system and build files, never network
+    # input, so neither denial of service is reachable by an attacker.
+    { id = "RUSTSEC-2026-0194", reason = "plist parses only local files; no newer plist uses a fixed quick-xml" },
+    { id = "RUSTSEC-2026-0195", reason = "plist parses only local files; no newer plist uses a fixed quick-xml" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Unlicense",
+    "BSL-1.0",
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",
+]
+# Anything not listed above, including every GPL/AGPL/LGPL variant, fails.
+
+# libFuzzer (LLVM) is NCSA, a permissive licence; fuzz builds only, never shipped.
+[[licenses.exceptions]]
+name = "libfuzzer-sys"
+allow = ["NCSA"]
+
+# hex_lit (hex literals in rust-bitcoin, required by every bitcoin 0.32
+# build, so by BDK and keystead-btc) is MITNFA: the MIT licence plus a
+# clause against falsely attributing modified versions to the author.
+# Permissive, no copyleft; allowed for this one crate only (keystead-btc).
+[[licenses.exceptions]]
+name = "hex_lit"
+allow = ["MITNFA"]
+
+# imbl (persistent collections for the finality state, consensus; ADR 0109
+# #72 (2)) is MPL-2.0 or later. MPL is file-level copyleft: it applies to
+# imbl's own files only, which we use unmodified from crates.io, and puts no
+# obligation on Keystead's code. Named here on its own so its reason stays
+# on record, though the allow list above also has MPL-2.0 (Tauri's
+# cssparser and selectors, and option-ext, need it).
+[[licenses.exceptions]]
+name = "imbl"
+allow = ["MPL-2.0"]
+
+# sqlcipher-src (SQLCipher 4.20 on SQLite 3.54.1, the wallet's encrypted
+# stores, RUSTSEC-2026-0459) declares "MIT AND BSD-3-Clause
+# AND blessing AND WTFPL". `blessing` is SQLite's public-domain dedication
+# (the same terms as the SQLite libsqlite3-sys already bundles); WTFPL is the
+# bundled libtomcrypt's, which libsqlite3-sys never compiles (OpenSSL is the
+# crypto). Both permissive; allowed for this one crate only (owner, 2026-11-28).
+[[licenses.exceptions]]
+name = "sqlcipher-src"
+allow = ["blessing", "WTFPL"]
+
+# Our own unpublished crates (the fuzz harness) need no licence field.
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+# Our own crates depend on each other by path, with no version; each of our
+# manifests says `publish = false`, so `allow-wildcard-paths` lets those
+# through while any registry dependency without a version fails.
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

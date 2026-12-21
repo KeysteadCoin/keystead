@@ -1,0 +1,179 @@
+{
+  "address_prefix": "rkstd",
+  "invalid": [
+    {
+      "error": "not_a_link",
+      "link": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "why": "no scheme"
+    },
+    {
+      "error": "not_a_link",
+      "link": "bitcoin:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "why": "another scheme"
+    },
+    {
+      "error": "bad_address",
+      "link": "keystead:rkstd1qqqq",
+      "why": "bad address"
+    },
+    {
+      "error": "bad_address",
+      "link": "keystead:rkstd1qqrsWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWVJG72P",
+      "why": "mixed-case address"
+    },
+    {
+      "error": "wrong_network",
+      "link": "keystead:tkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswd7av6z",
+      "why": "another network"
+    },
+    {
+      "error": "bad_amount",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=0",
+      "why": "zero amount"
+    },
+    {
+      "error": "bad_amount",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=1e3",
+      "why": "exponent"
+    },
+    {
+      "error": "bad_amount",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=.5",
+      "why": "no whole part"
+    },
+    {
+      "error": "bad_amount",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=1.",
+      "why": "no decimals after the point"
+    },
+    {
+      "error": "bad_amount",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=1.123456789",
+      "why": "more than 8 decimals"
+    },
+    {
+      "error": "bad_amount",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=21000000.00000001",
+      "why": "above the supply cap"
+    },
+    {
+      "error": "duplicate",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=1&amount=2",
+      "why": "duplicate parameter"
+    },
+    {
+      "error": "duplicate",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=1&%61mount=2",
+      "why": "duplicate once decoded"
+    },
+    {
+      "error": "duplicate",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?Amount=1&amount=2",
+      "why": "duplicate ignoring case"
+    },
+    {
+      "error": "required",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?req-expiry=1",
+      "why": "unknown required parameter"
+    },
+    {
+      "error": "bad_encoding",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=%zz",
+      "why": "bad percent encoding"
+    },
+    {
+      "error": "bad_encoding",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=%+A",
+      "why": "a sign is not a hex digit"
+    },
+    {
+      "error": "bad_encoding",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=%ff",
+      "why": "not UTF-8"
+    },
+    {
+      "error": "bad_encoding",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=hi#&amount=5",
+      "why": "a fragment"
+    },
+    {
+      "error": "note_too_long",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "why": "note over 80 characters"
+    },
+    {
+      "error": "note_too_long",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9",
+      "why": "note over 80 characters, multibyte"
+    },
+    {
+      "error": "too_long",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?x=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "why": "over 2,000 characters"
+    }
+  ],
+  "network": "regtest",
+  "spec": "docs/spec/payment-links.md",
+  "valid": [
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": null,
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "message": null
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": "1.5",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=1.5&message=Rent%20for%20October",
+      "message": "Rent for October"
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": "0.00000001",
+      "link": "KEYSTEAD:RKSTD1QQRSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWVJG72P?AMOUNT=0.00000001",
+      "message": null
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": "21000000",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?label=Shop&message=a+b%2Bc&amount=21000000",
+      "message": "a+b+c"
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": null,
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=%E2%80%AEcall%0Asupport",
+      "message": "callsupport"
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": null,
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=Caf%C3%A9%20%E2%9C%93",
+      "message": "Café ✓"
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": "2",
+      "link": "  keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?amount=2\n",
+      "message": null
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": "3",
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?=x&&amount=3",
+      "message": null
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": null,
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=pa%E2%80%8By%20a%CC%81%CC%82%CC%83%CC%84",
+      "message": "pay á̂"
+    },
+    {
+      "address": "rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p",
+      "amount": null,
+      "link": "keystead:rkstd1qqrswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswvjg72p?message=%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9",
+      "message": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+    }
+  ]
+}

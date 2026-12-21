@@ -1,0 +1,9 @@
+[Desktop Entry]
+Categories=
+Comment=Keystead desktop wallet on the test network
+Exec=keystead-wallet --testnet
+StartupWMClass=keystead-wallet
+Icon=keystead-wallet
+Name=Keystead (testnet)
+Terminal=false
+Type=Application

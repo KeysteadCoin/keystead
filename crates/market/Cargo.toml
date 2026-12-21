@@ -1,0 +1,16 @@
+[package]
+name = "keystead-market"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+keystead-common.workspace = true
+# 256- and 512-bit intermediates for the fee accumulators and the price
+# comparisons: products of two u128 reserves don't fit in a u128.
+primitive-types.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

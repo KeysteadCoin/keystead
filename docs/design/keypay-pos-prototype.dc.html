@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KeyPay register</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: 'DM Sans', sans-serif; font-size: 16px; color: #1B1F1C; background: #F4F3F0">
+
+<sc-if value="{{showBar}}" hint-placeholder-val="{{true}}">
+<div style="flex: none; display: flex; align-items: center; gap: 14px; padding: 14px 24px; background: #FFFFFF; border-bottom: 1px solid #E6E3DC">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: {{brand}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; letter-spacing: 0.02em">{{logoText}}</div>
+<div style="flex: 1; min-width: 0"><div style="font-size: 19px; font-weight: 700">{{bizName}}</div><div style="font-size: 13px; color: #555B57">Register 1 · Sam on shift</div></div>
+<div style="display: flex; gap: 6px; background: #F4F3F0; border-radius: 12px; padding: 4px">
+<sc-for list="{{nav}}" as="nv" hint-placeholder-count="3"><button onClick="{{nv.go}}" style="font-family: inherit; cursor: pointer; background: {{nv.bg}}; color: {{nv.fg}}; border: none; border-radius: 9px; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 20px">{{nv.label}}</button></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #555B57; padding-left: 8px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #2E7D4F"></span>Online</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCharge}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1; min-height: 0; display: flex; gap: 20px; padding: 20px 24px 24px; box-sizing: border-box">
+<div style="flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{modes}}" as="md" hint-placeholder-count="2"><button onClick="{{md.go}}" style="font-family: inherit; cursor: pointer; background: {{md.bg}}; color: {{md.fg}}; border: 1px solid #D6D2C9; border-radius: 999px; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 20px">{{md.label}}</button></sc-for>
+</div>
+<sc-if value="{{isKeys}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; color: #555B57">Custom amount</span><span style="font-size: 52px; font-weight: 700; letter-spacing: -0.02em">{{keyAmt}}</span></div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button onClick="{{k.press}}" aria-label="{{k.aria}}" style="font-family: inherit; cursor: pointer; background: #FFFFFF; color: #1B1F1C; border: none; border-radius: 16px; font-size: 30px; font-weight: 600; min-height: 76px">{{k.label}}</button></sc-for>
+</div>
+<button onClick="{{addCustom}}" style="font-family: inherit; cursor: pointer; background: #FFFFFF; color: #1B1F1C; border: 2px solid {{brand}}; border-radius: 14px; font-size: 17px; font-weight: 700; min-height: 54px">Add {{keyAmt}} to the order</button>
+</div>
+</sc-if>
+<sc-if value="{{isItems}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="9"><button onClick="{{it.add}}" style="font-family: inherit; cursor: pointer; text-align: left; background: #FFFFFF; color: #1B1F1C; border: none; border-radius: 16px; padding: 18px; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 17px; font-weight: 700">{{it.name}}</span><span style="display: flex; justify-content: space-between; align-items: center; width: 100%"><span style="font-size: 16px; color: #3A403C">{{it.price}}</span><sc-if value="{{it.inCart}}" hint-placeholder-val="{{false}}"><span style="background: {{brand}}; color: #FFFFFF; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 10px">× {{it.qty}}</span></sc-if></span></button></sc-for>
+</div>
+<div style="font-size: 13px; color: #555B57">Edit your items and prices in Setup.</div>
+</sc-if>
+</div>
+<div style="flex: 0 0 380px; background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 18px; font-weight: 700">Order</span><sc-if value="{{hasCart}}" hint-placeholder-val="{{true}}"><button onClick="{{clearCart}}" style="font-family: inherit; cursor: pointer; background: transparent; border: none; color: #8A2E1F; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 6px">Clear</button></sc-if></div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+<sc-for list="{{cart}}" as="ln" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid #EEEBE5"><span style="flex: 1; font-weight: 600">{{ln.name}}</span><span style="color: #555B57; font-size: 14px">× {{ln.qty}}</span><span style="width: 76px; text-align: right; font-weight: 600">{{ln.total}}</span><button onClick="{{ln.remove}}" aria-label="Remove one" style="font-family: inherit; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D6D2C9; background: #FFFFFF; color: #1B1F1C; font-size: 18px">−</button></div>
+</sc-for>
+<sc-if value="{{noCart}}" hint-placeholder-val="{{false}}"><div style="padding: 40px 10px; text-align: center; color: #555B57; font-size: 15px; line-height: 1.5">Tap items or type an amount to start a sale.</div></sc-if>
+</div>
+<div style="border-top: 1px solid #EEEBE5; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<div style="display: flex; justify-content: space-between"><span style="color: #555B57">Subtotal</span><span>{{subtotal}}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #555B57">Tax ({{taxRate}})</span><span>{{tax}}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; padding-top: 4px"><span>Total</span><span>{{total}}</span></div>
+</div>
+<button onClick="{{charge}}" style="font-family: inherit; cursor: pointer; background: {{brand}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 20px; font-weight: 700; min-height: 64px">Charge {{total}}</button>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><div style="color: #8A2E1F; font-size: 14px; font-weight: 600; text-align: center">{{err}}</div></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPay}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; min-height: 0; display: flex; background: #FFFFFF">
+<div style="flex: 0 0 440px; background: {{brand}}; color: #FFFFFF; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px"><div style="width: 52px; height: 52px; border-radius: 14px; background: #FFFFFF; color: {{brand}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px">{{logoText}}</div><div style="font-size: 22px; font-weight: 700; color: #FFFFFF">{{bizName}}</div></div>
+<div style="margin-top: 24px; font-size: 16px; color: #FFFFFF; opacity: 0.85">Amount due</div>
+<div style="font-size: 64px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: #FFFFFF">{{dueTotal}}</div>
+<div style="font-size: 15px; color: #FFFFFF; opacity: 0.85">{{dueBreakdown}}</div>
+<sc-if value="{{tipsOn}}" hint-placeholder-val="{{true}}">
+<div style="margin-top: 18px; font-size: 16px; font-weight: 600; color: #FFFFFF">Add a tip?</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{tips}}" as="tp" hint-placeholder-count="4"><button onClick="{{tp.pick}}" style="font-family: inherit; cursor: pointer; background: {{tp.bg}}; color: {{tp.fg}}; border: 2px solid #FFFFFF; border-radius: 12px; font-size: 16px; font-weight: 700; min-height: 56px">{{tp.label}}</button></sc-for>
+</div>
+</sc-if>
+<div style="flex: 1"></div>
+<button onClick="{{cancelPay}}" style="font-family: inherit; cursor: pointer; align-self: flex-start; background: transparent; border: 1px solid #FFFFFF; color: #FFFFFF; border-radius: 10px; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px">Cancel sale</button>
+</div>
+<div style="flex: 1; min-width: 0; padding: 36px 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 24px; font-weight: 700">Pay with</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{payCoins}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 8px; background: {{c.bg}}; color: #1B1F1C; border: {{c.border}}; border-radius: 12px; font-size: 16px; font-weight: 700; min-height: 52px; padding: 0 16px"><span style="width: 28px; height: 28px; border-radius: 50%; background: {{c.dot}}; color: {{c.dotFg}}; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700">{{c.sym}}</span>{{c.name}}</button></sc-for>
+</div>
+<div style="display: flex; gap: 28px; align-items: center; margin-top: 6px">
+<div style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 20px; padding: 18px"><svg width="260" height="260" viewBox="0 0 25 25" role="img" aria-label="Payment code to scan with any wallet" shape-rendering="crispEdges"><path d="{{qr}}" fill="#141714"></path></svg></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; color: #555B57">Scan with any {{payName}} wallet and send exactly</div>
+<div style="font-size: 30px; font-weight: 700; font-family: 'DM Mono', monospace; word-break: break-all">{{cryptoAmt}}</div>
+<div style="font-size: 14px; color: #555B57">Rate locked for <span style="font-weight: 700; color: #1B1F1C">9:41</span> · 1 {{payCoin}} = {{rate}}</div>
+<div style="display: flex; align-items: center; gap: 10px; background: {{statusBg}}; color: {{statusFg}}; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-weight: 600; margin-top: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{statusFg}}"></span>{{statusText}}</div>
+<div style="font-size: 13px; color: #555B57; line-height: 1.45">{{payNote}}</div>
+<button onClick="{{simulate}}" style="font-family: inherit; cursor: pointer; align-self: flex-start; background: #F4F3F0; color: #1B1F1C; border: 1px dashed #A9A59B; border-radius: 10px; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 16px">{{simLabel}}</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPaid}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF">
+<div style="width: 560px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div style="width: 96px; height: 96px; border-radius: 50%; background: {{brand}}; display: flex; align-items: center; justify-content: center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<div style="font-size: 40px; font-weight: 700">Thank you!</div>
+<div style="font-size: 20px; color: #3A403C">Paid {{paidUsd}} in {{paidCoinName}}</div>
+<div style="font-size: 15px; color: #555B57">{{paidStatus}}</div>
+<div style="font-size: 16px; font-weight: 600; margin-top: 12px">How would you like your receipt?</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%">
+<sc-for list="{{receipts}}" as="rc" hint-placeholder-count="4"><button onClick="{{rc.pick}}" style="font-family: inherit; cursor: pointer; background: {{rc.bg}}; color: #1B1F1C; border: {{rc.border}}; border-radius: 14px; font-size: 15px; font-weight: 600; min-height: 60px">{{rc.label}}</button></sc-for>
+</div>
+<sc-if value="{{hasReceipt}}" hint-placeholder-val="{{false}}"><div style="background: #EEF3EF; color: #1D4B33; border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.45; width: 100%; box-sizing: border-box">{{receiptMsg}}</div></sc-if>
+<button onClick="{{newSale}}" style="font-family: inherit; cursor: pointer; width: 100%; background: {{brand}}; color: #FFFFFF; border: none; border-radius: 14px; font-size: 19px; font-weight: 700; min-height: 62px; margin-top: 8px">New sale</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSales}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{kpis}}" as="kp" hint-placeholder-count="4"><div style="background: #FFFFFF; border-radius: 16px; padding: 18px"><div style="font-size: 14px; color: #555B57">{{kp.label}}</div><div style="font-size: 28px; font-weight: 700; margin-top: 4px">{{kp.value}}</div><div style="font-size: 13px; color: #555B57; margin-top: 2px">{{kp.sub}}</div></div></sc-for>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 640px; min-width: 0; background: #FFFFFF; border-radius: 16px; padding: 8px 20px 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0"><span style="font-size: 18px; font-weight: 700">Today</span><button onClick="{{exportCsv}}" style="font-family: inherit; cursor: pointer; background: #FFFFFF; color: #1B1F1C; border: 1px solid #D6D2C9; border-radius: 10px; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 14px">{{exportLabel}}</button></div>
+<div style="display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.8fr); gap: 8px; font-size: 13px; color: #555B57; padding: 6px 0"><span>Time</span><span>Order</span><span style="text-align: right">Amount</span><span>Paid in</span><span>Status</span><span></span></div>
+<sc-for list="{{sales}}" as="sl" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.8fr); gap: 8px; align-items: center; font-size: 15px; padding: 10px 0; border-top: 1px solid #EEEBE5"><span style="color: #555B57">{{sl.time}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sl.what}}</span><span style="text-align: right; font-weight: 600">{{sl.usd}}</span><span>{{sl.coin}}</span><span style="color: {{sl.statusColor}}; font-weight: 600; font-size: 14px">{{sl.status}}</span><span style="text-align: right"><sc-if value="{{sl.canRefund}}" hint-placeholder-val="{{true}}"><button onClick="{{sl.refund}}" style="font-family: inherit; cursor: pointer; background: transparent; border: 1px solid #D6D2C9; color: #1B1F1C; border-radius: 8px; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 10px">Refund</button></sc-if></span></div>
+</sc-for>
+</div>
+<div style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 18px">
+<div style="font-size: 16px; font-weight: 700; margin-bottom: 6px">By coin</div>
+<sc-for list="{{byCoin}}" as="bc" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #EEEBE5; font-size: 15px"><span>{{bc.coin}}</span><span><span style="font-weight: 600">{{bc.usd}}</span> <span style="color: #555B57; font-size: 13px">· {{bc.amt}}</span></span></div></sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; font-size: 14px; line-height: 1.5; color: #3A403C"><div style="font-size: 16px; font-weight: 700; color: #1B1F1C; margin-bottom: 4px">Where the money goes</div>Every payment goes straight to your own Keystead wallet. This register only watches for payments, so a stolen tablet can't spend anything.</div>
+<sc-if value="{{hasRefundNote}}" hint-placeholder-val="{{false}}"><div style="background: #FBF1E2; color: #5C3407; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.45">{{refundNote}}</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSetup}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 24px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 18px; font-weight: 700">Your brand</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #3A403C">Business name<input type="text" value="{{bizName}}" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #D6D2C9; border-radius: 10px; background: #FAFAF8; color: #1B1F1C"></label>
+<div style="display: flex; gap: 14px; align-items: center">
+<div style="width: 84px; height: 84px; border-radius: 18px; background: {{brand}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 28px">{{logoText}}</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><button style="font-family: inherit; cursor: pointer; align-self: flex-start; background: #FFFFFF; color: #1B1F1C; border: 1px dashed #A9A59B; border-radius: 10px; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px">Upload your logo</button><span style="font-size: 13px; color: #555B57">PNG or SVG, square works best. Shown on the register, the customer screen and receipts.</span></div>
+</div>
+<div style="font-size: 14px; color: #3A403C">Brand color</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{swatches}}" as="sw" hint-placeholder-count="5"><button onClick="{{sw.pick}}" aria-label="{{sw.aria}}" style="font-family: inherit; cursor: pointer; width: 44px; height: 44px; border-radius: 12px; background: {{sw.color}}; border: {{sw.border}}"></button></sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #3A403C">Receipt footer<input type="text" value="Thanks for stopping by! Refunds within 30 days." style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #D6D2C9; border-radius: 10px; background: #FAFAF8; color: #1B1F1C"></label>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 18px; font-weight: 700">Coins you accept</div>
+<sc-for list="{{acceptRows}}" as="ar" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 12px; padding: 4px 0"><span style="width: 32px; height: 32px; border-radius: 50%; background: {{ar.dot}}; color: {{ar.dotFg}}; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700">{{ar.sym}}</span><span style="flex: 1"><span style="display: block; font-weight: 600">{{ar.name}}</span><span style="display: block; font-size: 13px; color: #555B57">{{ar.note}}</span></span><button onClick="{{ar.toggle}}" style="font-family: inherit; cursor: pointer; background: {{ar.bg}}; color: {{ar.fg}}; border: 1px solid #D6D2C9; border-radius: 999px; font-size: 14px; font-weight: 700; min-height: 40px; min-width: 70px">{{ar.value}}</button></div></sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 18px; font-weight: 700; margin-bottom: 6px">Checkout</div>
+<sc-for list="{{checkoutRows}}" as="r" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: {{r.border}}"><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{r.label}}</span><span style="display: block; font-size: 13px; color: #555B57; line-height: 1.4">{{r.hint}}</span></span><button onClick="{{r.act}}" style="font-family: inherit; cursor: pointer; flex: none; background: {{r.bg}}; color: {{r.fg}}; border: 1px solid #D6D2C9; border-radius: 999px; font-size: 14px; font-weight: 700; min-height: 40px; min-width: 70px; padding: 0 14px">{{r.value}}</button></div></sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 18px; font-weight: 700; margin-bottom: 6px">Payouts and staff</div>
+<sc-for list="{{payoutRows}}" as="r" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: {{r.border}}"><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{r.label}}</span><span style="display: block; font-size: 13px; color: #555B57; line-height: 1.4">{{r.hint}}</span></span><button onClick="{{r.act}}" style="font-family: inherit; cursor: pointer; flex: none; background: {{r.bg}}; color: {{r.fg}}; border: 1px solid #D6D2C9; border-radius: 999px; font-size: 14px; font-weight: 700; min-height: 40px; min-width: 70px; padding: 0 14px">{{r.value}}</button></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bizName":{"editor":"text","default":"Riverbend Coffee","section":"Brand"},"logoText":{"editor":"text","default":"RC","section":"Brand"},"brand":{"editor":"color","default":"#1F4E5F","options":["#1F4E5F","#7A3E1D","#2F3E8C","#1F5F4A"],"section":"Brand"},"start":{"editor":"enum","options":["charge","pay","paid","sales","setup"],"default":"charge"},"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = this.startState(props.start || 'charge');
+}
+startState(start) {
+const st = {
+screen: 'charge', mode: 'items', keyCents: '', cart: { latte: 2, croissant: 1 }, custom: [], tip: 0, coin: 'KSTD', pay: 'wait', receipt: '', err: '',
+accept: { KSTD: true, BTC: true, LTC: true, DOGE: true, USDC: true, ETH: true, XMR: false },
+tipsOn: true, fastUnder: 1, taxOn: true, brandPick: null, extraSales: [], refunded: {}, exported: false, convert: false
+};
+if (start === 'pay') { st.screen = 'pay'; }
+else if (start === 'paid') { st.screen = 'paid'; st.pay = 'seen'; st.tip = 2; }
+else st.screen = start;
+return st;
+}
+componentDidUpdate(prev) {
+if (prev.start !== this.props.start) this.setState(this.startState(this.props.start || 'charge'));
+}
+money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+crypto(n, c) {
+const d = { KSTD: 2, BTC: 8, ETH: 6, LTC: 6, DOGE: 2, USDC: 2, XMR: 6 }[c];
+return n.toFixed(d) + ' ' + c;
+}
+renderVals() {
+const s = this.state;
+const brand = s.brandPick || (this.props.brand ?? '#1F4E5F');
+const bizName = this.props.bizName ?? 'Riverbend Coffee';
+const logoText = this.props.logoText ?? 'RC';
+const U = { KSTD: 0.12, BTC: 63317, ETH: 3351, XMR: 162, LTC: 68, DOGE: 0.11, USDC: 1 };
+const NAMES = { KSTD: 'Keystead', BTC: 'Bitcoin', ETH: 'Ethereum', XMR: 'Monero', LTC: 'Litecoin', DOGE: 'Dogecoin', USDC: 'USD Coin' };
+const COL = { KSTD: ['#DCEBE4', '#163F32'], BTC: ['#FBEBD3', '#6B3A06'], ETH: ['#E6E3F6', '#3A2F7A'], XMR: ['#FBE3D6', '#7A3412'], LTC: ['#E2E9F2', '#2D4560'], DOGE: ['#F6EDCC', '#5E4A06'], USDC: ['#DCE8F7', '#1F4479'] };
+const SPEED = { KSTD: 'Seen in seconds · final in 10–20 min', BTC: 'Seen in seconds · confirms in ~10–60 min', ETH: 'Confirms in about 15 seconds', LTC: 'Seen in seconds · confirms in ~2.5 min', DOGE: 'Seen in seconds · confirms in ~1 min', USDC: 'On Ethereum · confirms in about 15 seconds', XMR: 'Confirms in ~2 min · unlocks after 20 min' };
+const coins = ['KSTD', 'BTC', 'ETH', 'LTC', 'DOGE', 'USDC', 'XMR'];
+const go = (scr) => () => this.setState({ screen: scr, err: '' });
+const sel = '3px solid ' + brand;
+const unsel = '1px solid #D6D2C9';
+
+// menu + cart
+const MENU = [['latte', 'Latte', 4.75], ['drip', 'Drip coffee', 2.95], ['cold', 'Cold brew', 4.25], ['tea', 'Chai tea', 4.50], ['croissant', 'Croissant', 3.75], ['muffin', 'Blueberry muffin', 3.25], ['bagel', 'Bagel and cream cheese', 3.95], ['beans', 'Bag of beans (12 oz)', 16.00], ['card', 'Gift card', 25.00]];
+const items = MENU.map((m) => ({ name: m[1], price: this.money(m[2]), qty: s.cart[m[0]] || 0, inCart: !!s.cart[m[0]], add: () => { const c = Object.assign({}, s.cart); c[m[0]] = (c[m[0]] || 0) + 1; this.setState({ cart: c, err: '' }); } }));
+const cart = [];
+MENU.forEach((m) => { const q = s.cart[m[0]]; if (q) cart.push({ name: m[1], qty: q, total: this.money(q * m[2]), remove: () => { const c = Object.assign({}, s.cart); c[m[0]] = q - 1; if (!c[m[0]]) delete c[m[0]]; this.setState({ cart: c }); } }); });
+s.custom.forEach((v, i) => cart.push({ name: 'Custom amount', qty: 1, total: this.money(v), remove: () => { const cu = s.custom.slice(); cu.splice(i, 1); this.setState({ custom: cu }); } }));
+const sub = MENU.reduce((t, m) => t + (s.cart[m[0]] || 0) * m[2], 0) + s.custom.reduce((t, v) => t + v, 0);
+const taxR = s.taxOn ? 0.0725 : 0;
+const tax = Math.round(sub * taxR * 100) / 100;
+const total = sub + tax;
+const keyVal = (parseInt(s.keyCents || '0', 10) || 0) / 100;
+const press = (d) => () => { let k = s.keyCents; if (d === 'del') k = k.slice(0, -1); else if (d === '00') k = k ? k + '00' : ''; else if (k.length < 7) k = (k + d).replace(/^0+/, ''); this.setState({ keyCents: k }); };
+const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', 'del'].map((d) => ({ label: d === 'del' ? '⌫' : d, aria: d === 'del' ? 'Delete' : d, press: press(d) }));
+
+// customer pay
+const TIPS = [0, 0.15, 0.18, 0.20];
+const tipAmt = s.tipsOn ? Math.round(sub * TIPS[s.tip] * 100) / 100 : 0;
+const due = total + tipAmt;
+const accepted = coins.filter((c) => s.accept[c]);
+const coin = accepted.indexOf(s.coin) >= 0 ? s.coin : accepted[0];
+const cryptoN = due / U[coin];
+const fastLimit = [0, 50, 200][s.fastUnder];
+const fastOk = fastLimit && due <= fastLimit && coin !== 'XMR';
+let qr = '';
+const finder = (x, y) => { qr += 'M' + x + ' ' + y + 'h7v7h-7zM' + (x + 1) + ' ' + (y + 1) + 'v5h5v-5zM' + (x + 2) + ' ' + (y + 2) + 'h3v3h-3z'; };
+finder(0, 0); finder(18, 0); finder(0, 18);
+let seed = 11 + coins.indexOf(coin) * 173 + Math.round(due * 100);
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) { const f = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16); if (!f && rnd() > 0.52) qr += 'M' + x + ' ' + y + 'h1v1h-1z'; }
+const ST = {
+wait: ['Waiting for payment…', '#F4F3F0', '#3A403C', 'Simulate customer paying'],
+seen: [fastOk ? 'Payment received' : 'Payment seen · waiting for 1 confirmation', fastOk ? '#E3EFE7' : '#FBF1E2', fastOk ? '#1D5A36' : '#7A4508', fastOk ? 'Continue' : 'Simulate confirmation'],
+conf: ['Payment confirmed', '#E3EFE7', '#1D5A36', 'Continue']
+};
+const stv = ST[s.pay];
+const simulate = () => {
+if (s.pay === 'wait') { this.setState({ pay: 'seen' }); return; }
+if (s.pay === 'seen' && !fastOk) { this.setState({ pay: 'conf' }); return; }
+const now = new Date();
+const sale = { time: 'Just now', what: cart.map((l) => l.qty > 1 ? l.name + ' ×' + l.qty : l.name).join(', ') || 'Sale', usd: due, coin: coin, amt: cryptoN, status: s.pay === 'conf' ? 'Confirmed' : 'Confirming' };
+this.setState({ screen: 'paid', extraSales: [sale].concat(s.extraSales), receipt: '' });
+};
+
+// sales
+const SALES0 = [
+{ time: '11:42', what: 'Latte ×2, Croissant', usd: 14.61, coin: 'KSTD', amt: 121.75, status: 'Confirming' },
+{ time: '11:20', what: 'Cold brew', usd: 4.56, coin: 'LTC', amt: 0.067, status: 'Confirmed' },
+{ time: '10:58', what: 'Bag of beans (12 oz)', usd: 17.16, coin: 'BTC', amt: 0.000271, status: 'Confirmed' },
+{ time: '10:31', what: 'Drip coffee, Muffin', usd: 6.65, coin: 'DOGE', amt: 60.45, status: 'Confirmed' },
+{ time: '9:47', what: 'Gift card', usd: 25.00, coin: 'USDC', amt: 25.00, status: 'Confirmed' },
+{ time: '9:12', what: 'Chai tea, Bagel', usd: 9.07, coin: 'KSTD', amt: 75.58, status: 'Confirmed' },
+{ time: '8:40', what: 'Latte', usd: 5.09, coin: 'ETH', amt: 0.00152, status: 'Confirmed' }];
+const all = s.extraSales.concat(SALES0);
+const live = all.filter((x, i) => !s.refunded[i]);
+const sumUsd = live.reduce((t, x) => t + x.usd, 0);
+const by = {};
+live.forEach((x) => { if (!by[x.coin]) by[x.coin] = [0, 0]; by[x.coin][0] += x.usd; by[x.coin][1] += x.amt; });
+const byCoin = Object.keys(by).sort((a, b) => by[b][0] - by[a][0]).map((c) => ({ coin: NAMES[c], usd: this.money(by[c][0]), amt: this.crypto(by[c][1], c) }));
+const sales = all.map((x, i) => ({ time: x.time, what: x.what, usd: this.money(x.usd), coin: x.coin, status: s.refunded[i] ? 'Refund requested' : x.status, statusColor: s.refunded[i] ? '#7A4508' : (x.status === 'Confirmed' ? '#1D5A36' : '#555B57'), canRefund: !s.refunded[i], refund: () => { const r = Object.assign({}, s.refunded); r[i] = true; this.setState({ refunded: r }); } }));
+const refundCount = Object.keys(s.refunded).length;
+
+// setup rows
+const row = (label, hint, value, act, on, first) => ({ label: label, hint: hint, value: value, act: act || (() => {}), bg: on ? brand : '#FFFFFF', fg: on ? '#FFFFFF' : '#1B1F1C', border: first ? 'none' : '1px solid #EEEBE5' });
+const SWATCH = ['#1F4E5F', '#7A3E1D', '#2F3E8C', '#1F5F4A', '#3D3D3A'];
+
+return {
+brand: brand, bizName: bizName, logoText: logoText,
+showBar: s.screen !== 'pay' && s.screen !== 'paid',
+nav: [['charge', 'Charge'], ['sales', 'Sales'], ['setup', 'Setup']].map((n) => ({ label: n[1], bg: s.screen === n[0] ? '#FFFFFF' : 'transparent', fg: '#1B1F1C', go: go(n[0]) })),
+isCharge: s.screen === 'charge', isPay: s.screen === 'pay', isPaid: s.screen === 'paid', isSales: s.screen === 'sales', isSetup: s.screen === 'setup',
+modes: [['items', 'Items'], ['keys', 'Keypad']].map((m) => ({ label: m[1], bg: s.mode === m[0] ? brand : '#FFFFFF', fg: s.mode === m[0] ? '#FFFFFF' : '#1B1F1C', go: () => this.setState({ mode: m[0] }) })),
+isKeys: s.mode === 'keys', isItems: s.mode === 'items', items: items, keys: keys, keyAmt: this.money(keyVal),
+addCustom: () => { if (!keyVal) return; this.setState({ custom: s.custom.concat([keyVal]), keyCents: '' }); },
+cart: cart, hasCart: cart.length > 0, noCart: cart.length === 0, clearCart: () => this.setState({ cart: {}, custom: [] }),
+subtotal: this.money(sub), taxRate: (taxR * 100).toFixed(2) + '%', tax: this.money(tax), total: this.money(total),
+charge: () => { if (!sub) { this.setState({ err: 'Add something to the order first.' }); return; } this.setState({ screen: 'pay', pay: 'wait', tip: 0, err: '' }); },
+hasErr: !!s.err, err: s.err,
+dueTotal: this.money(due), dueBreakdown: 'Order ' + this.money(total) + (tipAmt ? ' · tip ' + this.money(tipAmt) : ''),
+tipsOn: s.tipsOn, tips: TIPS.map((t, i) => ({ label: t ? Math.round(t * 100) + '%' : 'No tip', bg: i === s.tip ? '#FFFFFF' : 'transparent', fg: i === s.tip ? brand : '#FFFFFF', pick: () => this.setState({ tip: i, pay: 'wait' }) })),
+cancelPay: go('charge'),
+payCoins: accepted.map((c) => ({ sym: c, name: NAMES[c], dot: COL[c][0], dotFg: COL[c][1], bg: c === coin ? '#F4F3F0' : '#FFFFFF', border: c === coin ? sel : unsel, pick: () => this.setState({ coin: c, pay: 'wait' }) })),
+qr: qr, payName: NAMES[coin], payCoin: coin, cryptoAmt: this.crypto(cryptoN, coin), rate: this.money(U[coin]),
+statusText: stv[0], statusBg: stv[1], statusFg: stv[2], simLabel: 'Prototype: ' + stv[3].toLowerCase(), simulate: simulate,
+payNote: SPEED[coin] + '. ' + (fastOk ? 'Orders under ' + this.money(fastLimit) + ' count as paid as soon as the payment is seen.' : 'This order waits for 1 confirmation before it counts as paid.'),
+paidUsd: this.money(due), paidCoinName: NAMES[coin], paidStatus: s.pay === 'conf' ? 'Confirmed on the ' + NAMES[coin] + ' network' : 'Received · it will finish confirming in the background',
+receipts: [['qr', 'Show QR'], ['text', 'Text me'], ['email', 'Email'], ['none', 'No receipt']].map((r) => ({ label: r[1], bg: s.receipt === r[0] ? '#F4F3F0' : '#FFFFFF', border: s.receipt === r[0] ? sel : unsel, pick: () => this.setState({ receipt: r[0] }) })),
+hasReceipt: !!s.receipt && s.receipt !== 'none',
+receiptMsg: { qr: 'The customer scans a code to save a receipt signed by ' + bizName + ', so anyone can check it is genuine.', text: 'A receipt link goes to the customer’s phone number. The number is not stored after sending.', email: 'A receipt goes to the customer’s email. The address is not stored after sending.' }[s.receipt] || '',
+newSale: () => this.setState({ screen: 'charge', cart: {}, custom: [], tip: 0, pay: 'wait', receipt: '' }),
+kpis: [{ label: 'Sales today', value: this.money(sumUsd), sub: live.length + ' payments' }, { label: 'Average sale', value: this.money(live.length ? sumUsd / live.length : 0), sub: 'Before tips' }, { label: 'Most used coin', value: byCoin[0] ? byCoin[0].coin : '—', sub: byCoin[0] ? byCoin[0].usd : '' }, { label: 'Processor fees', value: '$0.00', sub: 'Customers pay the network fee' }],
+sales: sales, byCoin: byCoin, exportCsv: () => this.setState({ exported: true }), exportLabel: s.exported ? 'Saved sales-today.csv ✓' : 'Export CSV',
+hasRefundNote: refundCount > 0, refundNote: refundCount + (refundCount === 1 ? ' refund is' : ' refunds are') + ' waiting for the owner to approve on their phone. Refunds are paid from the owner’s wallet, never from this register.',
+swatches: SWATCH.map((c) => ({ color: c, aria: 'Brand color ' + c, border: c === brand ? '3px solid #1B1F1C' : '2px solid #FFFFFF', pick: () => this.setState({ brandPick: c }) })),
+acceptRows: coins.map((c) => ({ sym: c, name: NAMES[c], note: c === 'XMR' ? 'Private, but slow to unlock. Off by default.' : SPEED[c], dot: COL[c][0], dotFg: COL[c][1], value: s.accept[c] ? 'On' : 'Off', bg: s.accept[c] ? brand : '#FFFFFF', fg: s.accept[c] ? '#FFFFFF' : '#1B1F1C', toggle: () => { const a = Object.assign({}, s.accept); a[c] = !a[c]; if (!coins.some((k) => a[k])) return; this.setState({ accept: a }); } })),
+checkoutRows: [
+row('Tips on the customer screen', 'No tip, 15%, 18% or 20%', s.tipsOn ? 'On' : 'Off', () => this.setState({ tipsOn: !s.tipsOn }), s.tipsOn, true),
+row('Sales tax', 'Added to every order', s.taxOn ? '7.25%' : 'Off', () => this.setState({ taxOn: !s.taxOn }), s.taxOn),
+row('Count as paid when seen', 'Fast checkout for small orders. A tiny risk the payment is reversed; bigger orders wait for 1 confirmation.', ['Never', 'Under $50', 'Under $200'][s.fastUnder], () => this.setState({ fastUnder: (s.fastUnder + 1) % 3 }), s.fastUnder > 0),
+row('Items and prices', MENU.length + ' items', 'Edit', null, false)],
+payoutRows: [
+row('Payments go to', 'Owner’s Keystead wallet · this register can only watch, never spend', 'Linked', null, false, true),
+row('Turn payments into USD Coin', 'Swap what you receive into a stable dollar balance automatically', 'Coming soon', null, false),
+row('Staff', 'Sam (cashier) · refunds need the owner', '2 people', null, false),
+row('Register lock', 'Ask for a staff PIN after 5 minutes idle', 'On', null, true)]
+};
+}
+}
+</script>
+</body>
+</html>

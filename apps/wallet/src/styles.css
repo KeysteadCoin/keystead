@@ -1,0 +1,4657 @@
+/* Big text, high contrast, visible keyboard focus. Colors meet WCAG AA.
+   Palette and layout: docs/design/wallet-prototype.dc.html. */
+:root {
+  --bg: #f3f2ee;
+  --side: #e9e7e0;
+  --card: #ffffff;
+  --soft: #f3f2ee;
+  --text: #1b1f1c;
+  --muted: #4a514d;
+  --line: #d3d0c6;
+  --hair: #eceae3;
+  --accent: #1f5f4a;
+  --accent-text: #ffffff;
+  --ok: #1f5f4a;
+  --warn-bg: #fbf1e2;
+  --warn-text: #5c3407;
+  --error: #8a2e1f;
+  --kstd-bg: #dcebe4;
+  --kstd-fg: #163f32;
+  --btc-bg: #f6e3c8;
+  --btc-fg: #6b3a08;
+  --ltc-bg: #e4e6ea;
+  --ltc-fg: #2b3440;
+  --sol-bg: #e7e1f3;
+  --sol-fg: #3d2b73;
+  --eth-bg: #e3e1f3;
+  --eth-fg: #322b73;
+  --usdc-bg: #dde8f5;
+  --usdc-fg: #163b66;
+  --xmr-bg: #f9e0d2;
+  --xmr-fg: #7a2e0b;
+  --field: #fafaf7;
+  --warn-icon: #8a4b0c;
+  /* Primary buttons: deep green with white text in light and dark alike
+     (ux-guide §2); high contrast darkens it with the accent. */
+  --btn: var(--accent);
+  --btn-text: var(--accent-text);
+  font-family: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    /* DM Sans has no Chinese: the computer's own Chinese font, never fetched. */
+    "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Dark: as the computer is set, unless Settings chose a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111412;
+    --side: #181c19;
+    --card: #1e2320;
+    --soft: #272d29;
+    --text: #f4f3ef;
+    --muted: #c3c8c3;
+    --line: #3b423d;
+    --hair: #2f3531;
+    --accent: #82dbb0;
+    --accent-text: #0b1a13;
+    --ok: #82dbb0;
+    --warn-bg: #3a2b15;
+    --warn-text: #f7e0bd;
+    --error: #ffa08b;
+    --kstd-bg: #1e3a2f;
+    --kstd-fg: #c2e8d5;
+    --btc-bg: #45331a;
+    --btc-fg: #f2d3a5;
+    --ltc-bg: #30353c;
+    --ltc-fg: #dce1e8;
+    --sol-bg: #2d2a4c;
+    --sol-fg: #d4d0f6;
+    --eth-bg: #2d2a4c;
+    --eth-fg: #d4d0f6;
+    --usdc-bg: #1d2e45;
+    --usdc-fg: #c6daf3;
+  --xmr-bg: #47291b;
+  --xmr-fg: #f5c9b1;
+    --xmr-bg: #47291b;
+    --xmr-fg: #f5c9b1;
+    --field: #272d29;
+    --warn-icon: #f2be72;
+    --btn: #1f5f4a;
+    --btn-text: #ffffff;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #111412;
+  --side: #181c19;
+  --card: #1e2320;
+  --soft: #272d29;
+  --text: #f4f3ef;
+  --muted: #c3c8c3;
+  --line: #3b423d;
+  --hair: #2f3531;
+  --accent: #82dbb0;
+  --accent-text: #0b1a13;
+  --ok: #82dbb0;
+  --warn-bg: #3a2b15;
+  --warn-text: #f7e0bd;
+  --error: #ffa08b;
+  --kstd-bg: #1e3a2f;
+  --kstd-fg: #c2e8d5;
+  --btc-bg: #45331a;
+  --btc-fg: #f2d3a5;
+  --ltc-bg: #30353c;
+  --ltc-fg: #dce1e8;
+  --sol-bg: #2d2a4c;
+  --sol-fg: #d4d0f6;
+  --eth-bg: #2d2a4c;
+  --eth-fg: #d4d0f6;
+  --usdc-bg: #1d2e45;
+  --usdc-fg: #c6daf3;
+  --field: #272d29;
+  --warn-icon: #f2be72;
+  --btn: #1f5f4a;
+  --btn-text: #ffffff;
+  color-scheme: dark;
+}
+
+/* High contrast: secondary text as dark as body text, strong borders. */
+:root[data-contrast="high"] {
+  --muted: #2e3531;
+  --line: #6b685f;
+  --hair: #8a877e;
+  --accent: #163f32;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="high"]:not([data-theme="light"]) {
+    --muted: #e4e2dc;
+    --line: #9aa19c;
+    --hair: #59625b;
+    --accent: #a8ecc8;
+  }
+}
+
+:root[data-theme="dark"][data-contrast="high"] {
+  --muted: #e4e2dc;
+  --line: #9aa19c;
+  --hair: #59625b;
+  --accent: #a8ecc8;
+}
+
+/* Offline or stuck: the network status stands out. */
+.status-bad {
+  color: var(--error);
+  font-weight: 600;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.key-mark {
+  color: var(--accent);
+  flex: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+h1 {
+  font-size: 1.875rem;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 28px 0 8px;
+}
+
+.lead {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+:root[data-contrast="high"] .card,
+:root[data-contrast="high"] .panel {
+  border-color: var(--line);
+}
+
+.narrow {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+button {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+button.primary,
+button.primary:hover:not(:disabled) {
+  border-color: var(--btn);
+  background: var(--btn);
+  color: var(--btn-text);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--text);
+}
+
+select {
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.field {
+  display: block;
+  margin: 16px 0;
+}
+
+.field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.field-hint,
+.muted {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.row,
+.stack {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.row {
+  flex-wrap: wrap;
+}
+
+.stack {
+  flex-direction: column;
+}
+
+.note {
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.note-error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* A new wallet's first sync on Receive: a normal wait, not an error. */
+.ready-note p {
+  margin: 6px 0;
+}
+
+.ready-progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+
+.note-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.note-warn {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* One status warning at a time (ux-guide §3); alerts are never hidden. */
+.banners:not(.banners-all) .banner ~ .banner {
+  display: none;
+}
+
+.banners > .banner-more {
+  margin: -4px 0 12px;
+  color: var(--warn-text);
+}
+
+/* A warning in one line until "More" (ADR 0094, step 2). */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-short {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+}
+
+.banner-action {
+  flex: none;
+  min-height: 0;
+  padding: 2px 12px;
+  border-color: var(--warn-text);
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.banner-more {
+  flex: none;
+  padding: 0 4px;
+  border: none;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.badge-wait {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-color: transparent;
+}
+
+.money {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.money-kstd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.money-fiat {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.money-large .money-kstd {
+  font-size: 2.875rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.balance {
+  margin: 8px 0 16px;
+}
+
+.home .balance .money-kstd {
+  font-size: 3.25rem;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 12px;
+}
+
+.strip dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.strip dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The open wallet: a sidebar and the page beside it. */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 12px;
+  background: var(--side);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.side-top {
+  flex: 1 1 auto;
+  min-height: 140px;
+  overflow-y: auto;
+}
+
+.side-bottom {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar .brand {
+  padding: 2px 10px 8px;
+}
+
+.sidebar > .badge {
+  margin: 0 10px 8px;
+  white-space: normal;
+  font-size: 0.8125rem;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.side-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.side-item:hover {
+  background: var(--soft);
+}
+
+/* Swap and Trade: the label with one line under it on what each is for. */
+.side-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.side-purpose {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.side-current,
+.side-current:hover {
+  background: var(--card);
+  font-weight: 600;
+}
+
+.soon {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.count {
+  min-width: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mode-switch {
+  margin: 4px 0;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.mode-switch .check {
+  margin: 0;
+}
+
+.mode-switch .muted {
+  font-size: 0.8125rem;
+}
+
+.sidebar .strip {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+}
+
+.sidebar .strip dt {
+  font-size: 0.8125rem;
+}
+
+.sidebar .strip .muted {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.price-note {
+  margin: 2px 4px 4px;
+  font-size: 0.8125rem;
+}
+
+/* No gap above the first thing in a card. */
+.card > :first-child,
+.panel > :first-child,
+.inset > :first-child {
+  margin-top: 0;
+}
+
+.sidebar .strip .money-kstd {
+  font-size: 1rem;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: calc(1040px + 72px);
+  padding: 32px 36px 48px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Section screens sit in the page column, not centred on their own. */
+.page .narrow {
+  max-width: 660px;
+  margin: 0;
+}
+
+.page > .row,
+.page .card > .row:first-child {
+  margin-top: 0;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-row .soon {
+  font-size: 0.8125rem;
+}
+
+/* A review before an irreversible action (ux-guide §4). */
+.review .review-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.review .balance {
+  margin: 4px 0 8px;
+}
+
+.review-sentence {
+  font-size: 1.125rem;
+}
+
+.review-rows {
+  margin: 8px 0 12px;
+}
+
+.review-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.review-rows dt {
+  flex: none;
+  color: var(--muted);
+}
+
+.review-rows dd {
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 1.875rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.panel-title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Home's five things to do. */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.action {
+  min-height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.action.primary {
+  border-color: var(--btn);
+  background: var(--btn);
+  color: var(--btn-text);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  color: var(--text);
+  text-align: left;
+}
+
+.earn-figures {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 0;
+}
+
+.earn-figures dd {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.summary-figure {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.starts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--text);
+  text-align: left;
+}
+
+.money-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.money-lines strong {
+  color: var(--text);
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+.swatch-wallet {
+  background: var(--accent);
+}
+
+.swatch-market {
+  background: var(--warn-text);
+}
+
+.coins > .muted {
+  margin: 0 0 6px;
+}
+
+.coin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.coin-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.coin-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-size: 0.7778rem;
+  font-weight: 700;
+}
+
+.coin-kstd {
+  background: var(--kstd-bg);
+  color: var(--kstd-fg);
+}
+
+.activity h2 {
+  margin-top: 0;
+}
+
+/* Tabs, one showing at a time (ux-guide §4, §8). */
+.tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.tabs [role="tab"] {
+  min-height: 44px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 9px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  background: var(--card);
+}
+
+
+/* Coin chips: the selected one dark (ux-guide §2, Controls). */
+.coin-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Names and labels (ADR 0095). */
+.contacts {
+  margin-top: 12px;
+}
+
+.contact-row,
+.my-address {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.my-addresses > li {
+  padding: 10px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.my-addresses .row,
+.label-edit {
+  margin-top: 8px;
+}
+
+.label-edit input {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* An area inside a card: an opened extra, like a payment link. */
+.inset {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.inset h3 {
+  margin-top: 0;
+}
+
+/* A yes/no choice as one clickable row: a box and its words. */
+.check-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 4px 0;
+  border: none;
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+}
+
+.check-box {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+
+.check-button[aria-pressed="true"] .check-box {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+button.small {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.receive-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.receive-code .qr {
+  flex: none;
+  margin: 0;
+  width: 168px;
+  height: 168px;
+}
+
+.receive-address {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 220px;
+}
+
+.receive-address .address {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+@media (max-width: 760px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    flex-basis: auto;
+  }
+
+  .side-top {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .content {
+    padding: 20px 16px 40px;
+  }
+
+  .actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.plain li {
+  margin: 6px 0;
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.history li > div,
+.history .row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+
+/* A whole history row opens its Details view (ADR 0029). */
+.history .row-open {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 8px;
+  margin: 0 -8px;
+  border: none;
+  border-radius: 8px;
+  color: inherit;
+  text-align: left;
+}
+
+.history .row-open:hover {
+  background: var(--line);
+}
+
+.details > div {
+  margin: 12px 0;
+}
+
+.details dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 2px 0 0;
+}
+
+.words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px 24px;
+  padding: 16px 16px 16px 40px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  /* Keep the words out of accidental selections and screenshots' focus. */
+  user-select: none;
+}
+
+/* Restore: one box per recovery word, numbered by the list. */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px 24px;
+  padding: 0 0 0 32px;
+}
+
+.word-grid input {
+  width: 100%;
+}
+
+.word-grid input[aria-invalid="true"] {
+  border-color: var(--error);
+  outline: 2px solid var(--error);
+}
+
+.choice {
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin: 0 0 16px;
+}
+
+.choice legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+/* One radio or checkbox with its words beside it (ADR 0030). */
+.option-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.option-row input {
+  margin-top: 4px;
+  flex: none;
+}
+
+.coin-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* The raw transaction view (ADR 0033). */
+.raw-list li {
+  margin: 8px 0;
+  font-size: 0.85rem;
+}
+
+/* The Node tab (ADR 0032). */
+.peers {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.peers th,
+.peers td {
+  text-align: left;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line);
+}
+
+.log-lines {
+  max-height: 360px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+
+.log-lines li {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.console-output {
+  max-height: 360px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  white-space: pre;
+}
+
+/* Someone else's text: kept inside its own box, so stacked accents or
+   odd glyphs cannot draw over the address or amount around it. */
+.untrusted {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.mono {
+  font-family: "DM Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9375rem;
+}
+
+.wrap {
+  overflow-wrap: anywhere;
+}
+
+.address {
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  user-select: all;
+}
+
+.qr {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  margin: 16px auto;
+  border-radius: 8px;
+}
+
+.advanced {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--line);
+}
+
+.state {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+
+.state-on {
+  color: var(--ok);
+}
+
+button.big {
+  font-size: 1.2rem;
+  padding: 14px 28px;
+  margin-bottom: 16px;
+}
+.balance-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+.incoming {
+  margin-bottom: 16px;
+}
+
+.incoming h2:first-child {
+  margin-top: 0;
+}
+
+/* A payment that has not confirmed yet: marked so it cannot be mistaken
+   for one that has. */
+.history li.arriving {
+  border-left: 4px solid var(--warn-text);
+  padding-left: 12px;
+}
+.staking-list {
+  margin-top: 16px;
+}
+
+.staking-list h2:first-child {
+  margin-top: 0;
+}
+/* Chat: messages are someone else's words, kept as plain text with their
+   line breaks, never stretching the page. */
+.badge-new {
+  background: var(--ok);
+  color: #fff;
+  border-color: transparent;
+}
+
+.chat-contact {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+
+.chat-messages {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+/* Names and amounts are theirs too: an unbroken one must wrap. */
+.chat-message,
+.chat-contact,
+.chat-name {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.chat-message {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 85%;
+}
+
+.chat-in {
+  border: 1px solid var(--line);
+}
+
+.chat-out {
+  margin-left: auto;
+  background: var(--bg);
+}
+
+.chat-message p {
+  margin: 4px 0;
+}
+
+.chat-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.coin-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* ---------- Home, the sidebar and lists (ux-guide §3–§5) ---------- */
+
+/* Sidebar: never scrolls at the normal text size; the sections take the
+   room and the always-visible figures sit compactly at the bottom. */
+.sidebar {
+  flex-basis: 264px;
+  gap: 4px;
+  padding: 20px 14px 14px;
+}
+
+.sidebar .brand {
+  padding: 2px 10px 10px;
+}
+
+.sidebar > .side-top > .badge,
+.sidebar .side-top .badge-wait {
+  display: block;
+  margin: 0 6px 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.side-top {
+  min-height: 0;
+}
+
+.side-item {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  font-weight: 500;
+}
+
+.side-current,
+.side-current:hover {
+  font-weight: 700;
+}
+
+.side-bottom {
+  gap: 0;
+}
+
+.sidebar .strip {
+  margin: 8px 0 4px;
+  padding: 12px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.sidebar .strip dt {
+  font-size: 0.75rem;
+}
+
+.sidebar .strip dd {
+  font-size: 0.875rem;
+}
+
+.sidebar .strip .money-kstd {
+  font-size: 0.875rem;
+}
+
+.sidebar .strip .muted {
+  font-size: 0.75rem;
+}
+
+.price-note {
+  margin: 0 6px 8px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+/* Advanced: a switch, not a bare checkbox. */
+.mode-switch {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.mode-switch .check {
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  font-weight: 600;
+}
+
+.mode-switch input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  width: 2.5rem;
+  height: 1.4rem;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mode-switch input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.mode-switch input[type="checkbox"]:checked {
+  background: var(--btn);
+}
+
+.mode-switch input[type="checkbox"]:checked::before {
+  transform: translateX(1.1rem);
+}
+
+.mode-switch .muted {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+/* Page */
+.content {
+  max-width: calc(1180px + 72px);
+}
+
+.page {
+  gap: 18px;
+}
+
+.home > h1 {
+  font-size: 1.5rem;
+}
+
+/* The headline: what can be spent, and beside it what can't yet. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+}
+
+.hero-split {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+}
+
+.hero-split > .pending {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.hero .balance-label {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hero .balance {
+  margin: 2px 0 10px;
+}
+
+.home .balance .money-kstd {
+  font-size: 3rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.money-lines {
+  gap: 4px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.money-why {
+  color: var(--muted);
+}
+
+.pending {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.pending-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.pending-figure {
+  margin: 2px 0 6px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--warn-icon);
+  font-variant-numeric: tabular-nums;
+}
+
+.pending-list {
+  margin: 0;
+}
+
+.pending-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.pending-list .money-kstd {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Five things to do */
+.action {
+  min-height: 60px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.action:hover:not(.primary) {
+  background: var(--soft);
+}
+
+/* Summary cards: borderless, quiet label, one big figure. */
+.panel.summary {
+  min-height: 0;
+  padding: 18px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  gap: 2px;
+  font-weight: 400;
+}
+
+.panel.summary:hover {
+  border-color: var(--line);
+}
+
+.panel.summary .muted {
+  font-size: 0.875rem;
+}
+
+.summary-figure {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.panel.summary > span:last-child {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Your coins: one row per coin; the whole row opens it. */
+.coins {
+  padding: 6px 20px;
+}
+
+.coins-title {
+  margin: 10px 0 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.coin-line {
+  margin: 0;
+}
+
+.coin-row {
+  padding: 14px 0;
+}
+
+button.coin-open {
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 14px 8px;
+  margin-left: -8px;
+  width: calc(100% + 16px);
+  border: none;
+  border-top: 1px solid var(--hair);
+  border-radius: 0;
+  background: transparent;
+  font-weight: 400;
+  text-align: left;
+}
+
+button.coin-open:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.coin-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.coin-label .muted {
+  font-size: 0.8125rem;
+}
+
+.coin-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.6875rem;
+}
+
+.coin-btc {
+  background: var(--btc-bg);
+  color: var(--btc-fg);
+}
+
+.coin-ltc {
+  background: var(--ltc-bg);
+  color: var(--ltc-fg);
+}
+
+.coin-sol {
+  background: var(--sol-bg);
+  color: var(--sol-fg);
+}
+
+.coin-eth {
+  background: var(--eth-bg);
+  color: var(--eth-fg);
+}
+
+.coin-usdc {
+  background: var(--usdc-bg);
+  color: var(--usdc-fg);
+}
+
+.coin-xmr {
+  background: var(--xmr-bg);
+  color: var(--xmr-fg);
+}
+
+.coin-amount .money-kstd {
+  font-weight: 600;
+}
+
+.coin-amount .muted,
+.coin-amount .money-fiat {
+  font-size: 0.8125rem;
+}
+
+/* Activity */
+.activity {
+  padding: 16px 20px 8px;
+}
+
+.activity h2 {
+  font-size: 1.125rem;
+}
+
+.filters {
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+
+.filters button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.history li {
+  padding: 0;
+  border-top: 1px solid var(--hair);
+}
+
+.history .row-open {
+  min-height: 0;
+  margin: 0 -8px;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 400;
+}
+
+.history .row-open:hover {
+  background: var(--soft);
+}
+
+.history .row-text {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+}
+
+.history .row-text > strong {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+.history .row-text > .muted {
+  display: inline;
+  font-size: 0.8125rem;
+}
+
+.history .money-kstd {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 1px 9px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.badge-wait {
+  color: var(--warn-text);
+}
+
+.safety-line {
+  margin: 0;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 1000px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-split > .pending {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 12px;
+  }
+}
+
+/* One scroll for the whole column if the window is short, never a
+   squeezed inner list that hides sections. */
+.sidebar {
+  overflow-y: auto;
+}
+
+.side-top {
+  flex: none;
+  overflow: visible;
+}
+
+.side-bottom {
+  margin-top: auto;
+}
+
+.history .money-kstd {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+
+
+.sidebar .strip dd,
+.sidebar .strip dd .money-kstd {
+  font-size: 0.8125rem;
+}
+
+.sidebar .strip dd > .muted {
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+
+/* Tabs: a darker track so the chosen tab clearly stands out. */
+.tabs {
+  background: var(--side);
+}
+
+.tabs [role="tab"] {
+  background: transparent;
+  color: var(--muted);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+/* Settings: readable width; grouped choices as soft panels, not boxes. */
+.settings-page {
+  max-width: 820px;
+}
+
+/* The section tabs wrap to a second row on a narrow window, rather than
+   scrolling off the edge, since there are several of them. */
+.settings-page .tabs {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+
+.settings-page > .card h2:first-child,
+.settings-page > section > h2:first-child {
+  margin-top: 0;
+}
+
+.choice {
+  margin: 12px 0;
+  padding: 12px 16px 8px;
+  border: none;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.choice legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 0.9375rem;
+}
+
+.choice legend + * {
+  clear: both;
+}
+
+.option-row,
+.check {
+  min-height: 36px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--btn);
+}
+
+/* Hints sit a little below their field. */
+.field-hint {
+  margin-top: 6px;
+  font-size: 0.875rem;
+}
+
+.field {
+  margin: 18px 0;
+}
+
+/* A screen whose title sits above its card (Mine). */
+.page > .card.narrow {
+  margin: 0;
+}
+
+/* Disabled primary: still clearly the main button, just dimmed. */
+button.primary:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- Round 2: closer to wallet-prototype.dc.html ---------- */
+
+/* Read by screen readers, not drawn: Home's title (the prototype has none). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scrollbars: thin and quiet, and none on the sidebar. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--line);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+.sidebar {
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The page sits centred in the space beside the sidebar. */
+.content {
+  max-width: none;
+  display: flex;
+  justify-content: center;
+}
+
+.content > * {
+  width: 100%;
+  max-width: 1180px;
+}
+
+.page .narrow {
+  max-width: 720px;
+}
+
+/* Sidebar figures: each label above its value, small and tidy. */
+.sidebar .strip {
+  gap: 10px;
+}
+
+.sidebar .strip > div {
+  display: block;
+}
+
+.sidebar .strip dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.sidebar .strip dd .muted {
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+
+/* High contrast: one clear mid-grey border, nothing harsher. */
+:root[data-contrast="high"] .card,
+:root[data-contrast="high"] .panel,
+:root[data-contrast="high"] .pending,
+:root[data-contrast="high"] .action {
+  border: 1px solid var(--line);
+}
+
+:root[data-contrast="high"] .advanced {
+  border-style: solid;
+}
+
+.advanced {
+  border-top: none;
+}
+
+/* Home's headline extras */
+.home {
+  gap: 20px;
+}
+
+.earned {
+  margin: -6px 0 8px;
+  color: var(--ok);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.checked {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  justify-self: start;
+}
+
+.checked svg {
+  color: var(--ok);
+}
+
+.checked-nodes svg {
+  color: var(--warn-icon);
+}
+
+/* Your KSTD over time */
+.chart {
+  padding: 16px 20px 12px;
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.chart-change {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.chart-change.up {
+  color: var(--ok);
+}
+
+.chart-change.down {
+  color: var(--down, #c2553b);
+}
+
+.chart-change .muted {
+  display: inline;
+  font-weight: 400;
+}
+
+.chart-ranges {
+  display: flex;
+  gap: 6px;
+}
+
+.chart-ranges button {
+  min-height: 34px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+}
+
+.chart-ranges button[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: 140px;
+  margin-top: 10px;
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-line.up {
+  stroke: var(--ok);
+}
+
+.chart-line.down {
+  stroke: var(--down, #c2553b);
+}
+
+.chart-area.up {
+  fill: var(--ok);
+  fill-opacity: 0.12;
+}
+
+.chart-area.down {
+  fill: var(--down, #c2553b);
+  fill-opacity: 0.12;
+}
+
+.chart-note {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+}
+
+/* Activity rows get a round mark for their kind */
+.history .row-open {
+  justify-content: flex-start;
+}
+
+.history .row-open > .money,
+.history .row-open > .muted:last-child {
+  margin-left: auto;
+}
+
+.row-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--text);
+}
+
+.row-icon-in,
+.row-icon-earn {
+  background: var(--kstd-bg);
+  color: var(--kstd-fg);
+}
+
+.row-icon-out {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.history .row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.show-all {
+  display: block;
+  margin: 8px auto 4px;
+  min-height: 40px;
+  font-size: 0.875rem;
+}
+
+.coin-kstd .key-mark {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--kstd-fg);
+}
+
+.safety-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.safety-line svg {
+  flex: none;
+  color: var(--warn-icon);
+}
+
+.content {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* The column fits a 900 px tall window without scrolling. */
+.sidebar {
+  gap: 2px;
+  padding-top: 16px;
+}
+
+.sidebar .brand {
+  padding-bottom: 6px;
+}
+
+.side-bottom .side-item {
+  min-height: 40px;
+  padding: 6px 12px;
+}
+
+.sidebar .strip {
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.mode-switch {
+  margin: 4px 0;
+  padding: 6px 12px;
+}
+
+/* The headline column keeps its natural spacing beside a tall card. */
+.hero-split {
+  grid-template-rows: repeat(5, auto) 1fr;
+}
+
+.hero-split > :not(.pending) {
+  grid-column: 1;
+}
+
+.hero-split > .pending {
+  grid-row: 1 / 7;
+}
+
+/* ---------- First run (wallet-prototype.dc.html, setup) ---------- */
+.app.setup {
+  max-width: 680px;
+  padding: 40px 20px 48px;
+}
+
+.setup > header {
+  padding: 0 0 14px;
+}
+
+.setup-step {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.setup-progress {
+  height: 6px;
+  margin: 0 0 18px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.setup-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--btn);
+  transition: width 0.3s;
+}
+
+.setup main > .card,
+.setup main > form.card,
+.setup main > section.card {
+  max-width: none;
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.setup main h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.setup .lead {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.setup .welcome-text {
+  color: var(--muted);
+}
+
+.setup .stack {
+  gap: 10px;
+}
+
+.setup .stack > button,
+.setup button.primary {
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+.setup .stack > button {
+  width: 100%;
+}
+
+/* Recovery words: each in its own soft box, three to a row. */
+.words {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+  padding: 0;
+  border: none;
+  list-style: none;
+  counter-reset: word;
+}
+
+.words li {
+  counter-increment: word;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-weight: 500;
+}
+
+.words li::before {
+  content: counter(word) ". ";
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.word-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+@media (max-width: 560px) {
+  .words,
+  .word-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.setup main .card > .check {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-weight: 600;
+}
+
+/* ---------- Send flow (ux-guide §4) ---------- */
+/* The coin choice and the form share one card. */
+.flow {
+  max-width: 720px;
+  padding: 24px 26px;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+:root[data-contrast="high"] .flow {
+  border: 1px solid var(--line);
+}
+
+.flow > .card,
+.flow > form.card,
+.flow > section.card {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* High contrast borders every .card; the form inside the flow is part of
+   the flow's own card, so it stays flat there too. */
+:root[data-contrast="high"] .flow > .card,
+:root[data-contrast="high"] .flow > form.card,
+:root[data-contrast="high"] .flow > section.card {
+  border: none;
+}
+
+.flow > .coin-chips {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.flow-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.flow-off {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.send-form h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+/* The amount is the biggest thing on the form. */
+.amount-field {
+  position: relative;
+  display: block;
+}
+
+.amount-input {
+  padding: 12px 72px 12px 14px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount-unit {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+button.wide {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+}
+
+/* Review: one centred card, the amount first. */
+.review {
+  max-width: 620px;
+  padding: 28px 30px;
+  border-radius: 16px;
+}
+
+.review .money-large .money-kstd {
+  font-size: 2.875rem;
+}
+
+.review .note-warn {
+  margin: 10px 0;
+  font-weight: 500;
+}
+
+
+/* Sent: a calm tick, one sentence, Done. */
+.done-card {
+  max-width: 620px;
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.done-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--kstd-bg);
+  color: var(--kstd-fg);
+}
+
+/* While reviewing or after sending, the coin can no longer be switched. */
+.flow:has(.review, .done-card) > .coin-chips,
+.flow:has(.review, .done-card) > .flow-label {
+  display: none;
+}
+
+.flow button.primary[type="submit"] {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+}
+
+/* ---------- Network strip on Home (ADR 0096) ---------- */
+.network {
+  padding: 14px 20px 12px;
+}
+
+.network-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.network-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.network-title svg {
+  color: var(--ok);
+}
+
+.network-sub {
+  display: inline;
+  font-size: 0.8125rem;
+}
+
+.network-lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lane {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.lane-name {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.lane-rate {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lane-who,
+.lane-blocks {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.lane-warn {
+  background: var(--warn-bg);
+}
+
+.lane-warn .lane-blocks {
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.network-note {
+  margin: 10px 0 0;
+  font-size: 0.75rem;
+}
+
+/* ---------- Mine ---------- */
+.mine-card {
+  padding: 24px 26px;
+  border-radius: 16px;
+}
+
+.mine-intro {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.mine-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+
+.mine-switch .state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.mine-switch .lanes {
+  margin: 4px 0 0 22px;
+  color: var(--muted);
+}
+
+.mine-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.mine-dot.on {
+  background: var(--ok);
+  box-shadow: 0 0 0 4px var(--kstd-bg);
+}
+
+button.mine-button {
+  min-width: 200px;
+  min-height: 56px;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.mine-stats ul.plain {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.mine-stats ul.plain + ul.plain {
+  margin-top: 12px;
+}
+
+.mine-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  font-weight: 600;
+}
+
+.mine-stats li .muted {
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+:root[data-contrast="high"] .mine-stats li {
+  border: 1px solid var(--line);
+}
+
+.mine-advanced {
+  padding: 22px 26px;
+  border-radius: 16px;
+}
+
+.mine-advanced h2:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Send, as the prototype has it (wallet-prototype.dc.html) ---------- */
+/* One column, 660 wide; no panel beside it. */
+.flow {
+  max-width: 660px;
+}
+
+/* The chosen tab is a dark pill, the other plain text. */
+.tabs [role="tab"][aria-selected="true"] {
+  background: var(--text);
+  color: var(--card);
+  box-shadow: none;
+}
+
+.flow .send-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flow .send-form > * {
+  margin: 0;
+}
+
+.flow .send-form .field {
+  margin: 0;
+}
+
+/* Who are you paying: a row per saved person, then "+ Someone new". */
+.payees-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.payees-head .flow-label {
+  margin: 0;
+}
+
+.link-button {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.payee-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.payee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--text);
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.payee[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.payee-coin {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--kstd-bg);
+  color: var(--kstd-fg);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.payee-name {
+  font-weight: 600;
+}
+
+.payee-addr {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.payee-new {
+  font-weight: 600;
+}
+
+.payee-edit .small {
+  margin-left: 8px;
+}
+
+.payee-chosen {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.payee-chosen strong {
+  color: var(--text);
+}
+
+/* The address, then Scan QR as a quiet link-sized button. */
+.scan-button {
+  align-self: flex-start;
+}
+
+.field-ok {
+  color: var(--ok);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Name it and save it, one row. */
+.save-contact-row {
+  display: flex;
+  gap: 8px;
+}
+
+.save-contact-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.save-contact-row button {
+  flex: none;
+}
+
+.combine-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.875rem;
+}
+
+.combine-note p {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+/* Review: the two choices side by side, the send one first. */
+.review .row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review .row .primary.big {
+  min-height: 56px;
+  padding: 0 26px;
+}
+
+.review .row > button {
+  height: 56px;
+  min-height: 56px;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.review .row {
+  align-items: center;
+}
+
+/* ======================================================================
+   Redesign to wallet-prototype.dc.html (all screens). Later rules here
+   replace the earlier ones above where they overlap.
+   ====================================================================== */
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  flex-basis: 236px;
+  gap: 0;
+  padding: 22px 14px 14px;
+}
+
+.sidebar .brand {
+  padding: 4px 10px 18px;
+  font-size: 1.125rem;
+}
+
+.sidebar nav {
+  gap: 4px;
+}
+
+.side-item {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.side-item > span:first-child {
+  flex: 1 1 auto;
+}
+
+.side-current,
+.side-current:hover {
+  background: var(--card);
+  font-weight: 600;
+}
+
+.side-item .soon {
+  flex: none;
+  padding: 2px 8px;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
+
+.side-item .count {
+  flex: none;
+}
+
+.side-bottom {
+  gap: 4px;
+  padding-top: 16px;
+}
+
+/* The theme and mode buttons: bordered, quiet (prototype). */
+.side-tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 2px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.side-tool:hover {
+  border-color: var(--muted);
+}
+
+.mode-button {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.mode-button:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mode-name {
+  font-size: 0.8125rem;
+}
+
+.mode-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* The always-visible figures (ux-guide.md §3): a compact list, not a card. */
+.sidebar .strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 4px;
+  padding: 0 10px;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.75rem;
+}
+
+.sidebar .strip > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .strip dt {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.sidebar .strip dd,
+.sidebar .strip dd .money-kstd {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sidebar .strip dd > .muted {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 400;
+}
+
+.price-note {
+  margin: 2px 10px 4px;
+  font-size: 0.6875rem;
+}
+
+.side-lock {
+  min-height: 40px;
+  font-size: 0.875rem;
+}
+
+/* One line per figure; the details behind each are on Home. */
+.sidebar .strip {
+  gap: 3px;
+  padding: 0 10px;
+}
+
+.sidebar .strip > div {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sidebar .strip dt {
+  flex: none;
+}
+
+.sidebar .strip dd {
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar .strip dd > .muted {
+  display: none;
+}
+
+.side-bottom .side-item {
+  min-height: 42px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.sidebar .strip dd {
+  white-space: normal;
+}
+
+/* ---------- Home ---------- */
+/* Top row: the money, the dashed not-yet card, the checked chip. */
+.hero.hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: none;
+  align-items: start;
+  gap: 16px 20px;
+}
+
+.hero-row > * {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+.hero-main {
+  min-width: 0;
+}
+
+.hero-main > * {
+  margin-top: 0;
+}
+
+.hero-row .balance-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.hero-row .balance {
+  margin: 0 0 2px;
+}
+
+.hero-row .earned {
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+}
+
+.hero-row .money-lines {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.hero-row .pending {
+  width: 300px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  background: transparent;
+}
+
+.pending .pending-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.pending .pending-figure {
+  margin: 0 0 6px;
+  color: var(--warn-icon);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.pending .pending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.pending .pending-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.pending .pending-list li > span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
+
+.pending .pending-list .money,
+.pending .pending-list .money-kstd {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* "Checked by…": a small chip in the top right (prototype "Balance verified";
+   ADR 0034 keeps the word checked). */
+.hero-row .checked {
+  max-width: 230px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .hero.hero-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-row .pending,
+  .hero-row .checked {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Network: one line under the chart. */
+.network {
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  text-align: center;
+}
+
+.net-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 20px;
+}
+
+.net-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.net-title svg {
+  align-self: center;
+  color: var(--accent);
+}
+
+.net-lanes {
+  display: contents;
+  list-style: none;
+}
+
+.net-lane {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.net-rate {
+  color: var(--text);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-weight: 500;
+}
+
+.net-est,
+.net-blocks {
+  font-size: 0.75rem;
+}
+
+.net-warn,
+.net-warn .net-rate {
+  color: var(--warn-icon);
+}
+
+.net-note {
+  max-width: 900px;
+  margin: 6px auto 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.net-note.net-warn {
+  font-weight: 600;
+}
+
+/* Activity */
+.activity-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.activity-head h2 {
+  margin: 0;
+}
+
+.filters .filter-chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.filters .filter-chip[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+  background: var(--kstd-bg);
+  color: var(--text);
+}
+
+.history .row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.history .row-text strong {
+  font-size: 0.9375rem;
+}
+
+.row-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* The state reads as words after the time, not as a pill. */
+.row-sub .badge {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.row-sub .badge::before {
+  content: "· ";
+}
+
+.row-sub .badge-wait {
+  color: var(--warn-icon);
+  font-weight: 600;
+}
+
+.history .money-kstd {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.history .row-in .money-kstd {
+  color: var(--ok);
+}
+
+.history .row-text {
+  flex: 1 1 auto;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.history .row-sub {
+  justify-content: flex-start;
+}
+
+.net-idle {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Row marks as the prototype colours them: money in and rewards green,
+   mining warm, money out neutral. */
+.row-icon-reward {
+  background: var(--kstd-bg);
+  color: var(--kstd-fg);
+}
+
+.row-icon-mined {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.row-icon-out {
+  background: var(--soft);
+  color: var(--text);
+}
+
+/* Activity: the title and Tax report on one row, the rest under them. */
+.panel.activity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.panel.activity > * {
+  grid-column: 1 / -1;
+}
+
+.panel.activity > h2 {
+  grid-column: 1;
+  margin: 0;
+}
+
+.panel.activity > .tax-button {
+  grid-column: 2;
+}
+
+/* ---------- Earn (prototype: stakes on the left, the chosen one right) ---------- */
+.earn-more {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+.earn-more .soon {
+  font-size: 0.6875rem;
+}
+
+.earn-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .earn-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.earn-split > .card {
+  max-width: none;
+  margin: 0;
+}
+
+.earn-list,
+.earn-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.earn-list h2,
+.earn-pane h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.earn-list h3,
+.earn-pane h3 {
+  margin: 6px 0 0;
+  font-size: 1rem;
+}
+
+.earn-list > *,
+.earn-pane > * {
+  margin: 0;
+}
+
+.stake-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stake-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+  font-weight: 400;
+  text-align: left;
+}
+
+.stake-card[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+  background: var(--kstd-bg);
+}
+
+.stake-card-top,
+.stake-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stake-card-top strong {
+  font-size: 1rem;
+}
+
+.stake-amount {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.stake-card-bottom {
+  font-size: 0.8125rem;
+}
+
+.stake-on {
+  color: var(--ok);
+}
+
+.stake-wait {
+  color: var(--warn-icon);
+  font-weight: 600;
+}
+
+.earn-list .primary[aria-pressed] {
+  min-height: 48px;
+}
+
+.earn-fine {
+  font-size: 0.75rem;
+}
+
+.earn-helper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px !important;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+.earn-helper > * {
+  margin: 0;
+}
+
+.earn-helper h3 .soon,
+.earn-way .soon {
+  margin-left: 6px;
+  font-size: 0.6875rem;
+  vertical-align: middle;
+}
+
+.earn-helper p {
+  font-size: 0.8125rem;
+}
+
+.earn-stake-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.earn-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.earn-tiles > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.earn-tiles .muted {
+  font-size: 0.75rem;
+}
+
+.earn-tiles strong {
+  font-size: 0.9375rem;
+}
+
+.earn-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.earn-way {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  font-size: 0.8125rem;
+}
+
+.earn-way strong {
+  font-size: 0.9375rem;
+}
+
+.earn-way-on {
+  border: 2px solid var(--accent);
+}
+
+/* As buttons: the stake's choice between this computer and a helper. */
+button.earn-way {
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  min-height: 52px;
+}
+
+.earn-helpers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.earn-helper-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  text-align: left;
+  padding: 12px 14px;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.earn-helper-row .badge {
+  margin-left: 8px;
+}
+
+/* A helper node's card (docs/design/helper-select-mock.html). */
+.earn-helper-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--field);
+}
+
+.earn-helper-chosen {
+  border: 2px solid var(--accent);
+}
+
+/* Status badges, as the mock colours them: working green, starting blue,
+   degraded amber; not working and retiring stay plain. */
+.badge-helper-working {
+  background: var(--kstd-bg);
+  color: var(--ok);
+}
+
+.badge-helper-starting {
+  background: var(--usdc-bg);
+  color: var(--usdc-fg);
+}
+
+.badge-helper-degraded {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.badge-founder {
+  background: var(--btc-bg);
+  color: var(--btc-fg);
+}
+
+.earn-helper-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.earn-helper-top strong {
+  font-size: 1rem;
+}
+
+.earn-helper-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+
+.earn-helper-stats > div {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+}
+
+.earn-helper-stats strong {
+  font-size: 0.9375rem;
+}
+
+.earn-verified {
+  color: var(--ok);
+  font-size: 0.75rem;
+}
+
+.earn-helper-cap {
+  margin-top: 10px;
+  font-size: 0.75rem;
+}
+
+.earn-helper-cap > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.earn-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.earn-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.earn-bar-full > span {
+  background: var(--warn-icon);
+}
+
+.earn-helper-act {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.earn-review-rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0 0 12px;
+}
+
+.earn-review-rows dt {
+  color: var(--muted);
+}
+
+.earn-review-rows dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.earn-way[aria-disabled="true"] {
+  opacity: 0.75;
+}
+
+.earn-add {
+  align-self: flex-start;
+}
+
+.earn-unstake {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+.earn-unstake p {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.danger-quiet {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--error);
+  font-weight: 700;
+}
+
+.earn-detail .field {
+  margin: 0;
+}
+
+/* ---------- Mine (prototype: one big round button) ---------- */
+.mine-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  padding: 30px 24px 26px;
+  text-align: center;
+}
+
+.mine-hero > * {
+  margin: 0;
+}
+
+.mine-orb {
+  width: 180px;
+  height: 180px;
+  margin-bottom: 8px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--accent);
+  font-size: 1.375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mine-orb:hover:not(:disabled) {
+  background: var(--kstd-bg);
+}
+
+.mine-orb-on {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btn-text);
+}
+
+.mine-orb-on:hover:not(:disabled) {
+  background: var(--btn);
+  filter: brightness(1.1);
+}
+
+.mine-hero .state {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.mine-hero .state-on {
+  color: var(--ok);
+}
+
+.mine-hero .lanes {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.mine-hero .mine-intro {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.mine-hero .note {
+  max-width: 560px;
+  text-align: left;
+}
+
+.mine-fine {
+  max-width: 640px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.mine-how {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: none;
+}
+
+.mine-how > * {
+  margin: 0;
+}
+
+.mine-how h2 {
+  font-size: 1.125rem;
+}
+
+.mine-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mine-way {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  font-size: 0.875rem;
+}
+
+.mine-way strong {
+  font-size: 1rem;
+}
+
+.mine-way .soon {
+  margin-left: 6px;
+  font-size: 0.6875rem;
+  vertical-align: middle;
+}
+
+.mine-way-on {
+  border: 2px solid var(--accent);
+}
+
+.mine-way[aria-disabled="true"] {
+  opacity: 0.8;
+}
+
+.mine-pools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mine-pools > * {
+  margin: 0;
+}
+
+.mine-pools ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mine-pool {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  font-size: 0.8125rem;
+}
+
+.mine-pool > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.mine-pool .mono {
+  font-size: 0.75rem;
+}
+
+.mine-pool-head {
+  padding-top: 0;
+  padding-bottom: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.mine-share {
+  font-weight: 700;
+}
+
+.mine-big {
+  color: var(--warn-icon);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .mine-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mine-pool {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .mine-pool-head {
+    display: none;
+  }
+}
+
+.mine-pool .muted {
+  font-size: 0.75rem;
+}
+
+/* The two ways and the pool rows are buttons (prototype: pick one). */
+button.mine-way,
+button.mine-pool {
+  width: 100%;
+  min-height: 52px;
+  color: var(--text);
+  font-weight: 400;
+  text-align: left;
+}
+
+button.mine-way {
+  min-height: 88px;
+  justify-content: flex-start;
+}
+
+button.mine-way-on,
+button.mine-way-on:hover:not(:disabled) {
+  border: 2px solid var(--accent);
+}
+
+button.mine-pool-on,
+button.mine-pool-on:hover:not(:disabled) {
+  border: 2px solid var(--accent);
+  background: var(--soft);
+}
+
+.mine-shares {
+  font-size: 0.8125rem;
+}
+
+/* ---------- Chat (prototype: list left, conversation right) ---------- */
+.chat-two {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  min-height: 560px;
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+:root[data-contrast="high"] .chat-two {
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .chat-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-right: 1px solid var(--hair);
+}
+
+.chat-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.chat-actions button {
+  min-height: 44px;
+}
+
+.chat-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 6px 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.chat-section .soon {
+  font-size: 0.625rem;
+}
+
+.chat-list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chat-list .chat-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+  width: 100%;
+  min-height: 0;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 400;
+  text-align: left;
+}
+
+.chat-list .chat-contact strong {
+  font-size: 0.9375rem;
+}
+
+.chat-list .chat-contact .muted {
+  font-size: 0.75rem;
+}
+
+.chat-list .chat-contact > .muted:first-of-type {
+  flex-basis: 100%;
+}
+
+.chat-list .chat-contact:hover {
+  background: var(--soft);
+}
+
+.chat-list .chat-contact[aria-pressed="true"] {
+  background: var(--soft);
+}
+
+.chat-none,
+.chat-fine {
+  margin: 4px 6px;
+  font-size: 0.75rem;
+}
+
+.chat-fine {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 22px;
+}
+
+/* A conversation fills the pane: no card inside the card. */
+.chat-main > .card,
+.chat-main > form.card,
+.chat-main > section.card {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.chat-main .chat-name {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.chat-main .row > button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+}
+
+.chat-empty {
+  margin: auto;
+  max-width: 420px;
+  text-align: center;
+}
+
+.chat-empty-title {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.chat-channel h2 .soon {
+  margin-left: 6px;
+  font-size: 0.6875rem;
+  vertical-align: middle;
+}
+
+:root[data-contrast="high"] .chat-main > .card,
+:root[data-contrast="high"] .chat-main > form.card,
+:root[data-contrast="high"] .chat-main > section.card {
+  border: none;
+}
+
+.chat-list .chat-contact .badge-new {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.chat-list .chat-contact .badge-wait {
+  font-size: 0.6875rem;
+}
+
+/* A conversation: its name on top, messages, the box to write at the foot. */
+.chat-main > section.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+}
+
+.chat-main > section.card > .row:first-child {
+  align-items: flex-start;
+  margin: -2px 0 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.chat-sub {
+  margin: 0;
+  color: var(--ok);
+  font-size: 0.75rem;
+}
+
+.chat-main details {
+  font-size: 0.8125rem;
+}
+
+.chat-compose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+}
+
+.chat-compose .field {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.chat-compose .field-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.chat-compose textarea {
+  min-height: 48px;
+  resize: vertical;
+}
+
+.chat-compose button {
+  min-height: 42px;
+}
+
+/* ---------- Notifications (prototype: one card each, a dot when new) ---------- */
+.notices-page {
+  max-width: 820px;
+}
+
+.notices-head h1 {
+  margin: 0;
+}
+
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notice-card {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+}
+
+.notice-new {
+  background: var(--card);
+}
+
+.notice-dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 0.45em;
+  border-radius: 50%;
+}
+
+.notice-new .notice-dot {
+  background: var(--accent);
+}
+
+.notice-card p {
+  margin: 0;
+}
+
+.notice-title {
+  font-size: 1rem;
+}
+
+.notice-body {
+  font-size: 0.9375rem;
+}
+
+.notice-when {
+  margin-top: 4px !important;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.notice-when .link-button {
+  font-size: 0.8125rem;
+}
+
+.notice-fine {
+  font-size: 0.8125rem;
+}
+
+.notice-empty {
+  margin: 0;
+}
+
+/* ---------- Settings (prototype: cards of rows, the control on the right) ---------- */
+.settings-page {
+  max-width: 820px;
+}
+
+.settings-page > .row h1 {
+  margin: 0;
+}
+
+.settings-page > .card {
+  max-width: none;
+  padding: 20px 22px;
+}
+
+.settings-page > .card > h2 {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 1.125rem;
+}
+
+/* A checkbox setting: its words on the left, a switch on the right. */
+.settings-page label.check {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hair);
+  font-weight: 500;
+}
+
+.settings-page label.check input[type="checkbox"] {
+  flex: none;
+  appearance: none;
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.settings-page label.check input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.settings-page label.check input[type="checkbox"]:checked {
+  background: var(--btn);
+}
+
+.settings-page label.check input[type="checkbox"]:checked::before {
+  transform: translateX(1.25rem);
+}
+
+.settings-page label.check input[type="checkbox"]:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.settings-page label.check input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A one-of-several setting: its name on the left, pills on the right. */
+.settings-page fieldset.choice-pills {
+  display: flow-root;
+  margin: 0;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+  background: transparent;
+}
+
+.settings-page fieldset.choice-pills > legend {
+  float: left;
+  margin: 0;
+  padding: 8px 0 0;
+  font-weight: 500;
+}
+
+.settings-page .choice-pills .pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.settings-page .choice-pills label.check {
+  flex-direction: row;
+  justify-content: center;
+  width: auto;
+  min-height: 38px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-page .choice-pills label.check:has(input:checked) {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--card);
+}
+
+.settings-page .choice-pills label.check:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.settings-page .choice-pills input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* The spending-safety groups: soft panels, as before. */
+.settings-page fieldset.choice:not(.choice-pills) label.check {
+  border-bottom: none;
+}
+
+.settings-page .card > p,
+.settings-page .card > .note {
+  font-size: 0.9375rem;
+}
+
+.settings-page .card > button,
+.settings-page .card > .row > button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
+/* A setting with an action: words on the left, the button on the right. */
+.set-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.set-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.set-row .muted {
+  font-size: 0.8125rem;
+}
+
+.set-row > button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
+/* Receive shares Send's one card; what is arriving sits under a rule. */
+.flow > .incoming {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+
+.flow > .incoming h2 {
+  font-size: 1rem;
+}
+
+.flow > section.card.incoming {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Another coin's row in Activity: its ticker as a small tag after the title. */
+.coin-tag {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+.coin-tag-btc {
+  background: var(--btc-bg);
+  color: var(--btc-fg);
+}
+
+.coin-tag-ltc {
+  background: var(--ltc-bg);
+  color: var(--ltc-fg);
+}
+
+.coin-tag-sol {
+  background: var(--sol-bg);
+  color: var(--sol-fg);
+}
+
+.coin-tag-eth {
+  background: var(--eth-bg);
+  color: var(--eth-fg);
+}
+
+.coin-tag-usdc {
+  background: var(--usdc-bg);
+  color: var(--usdc-fg);
+}
+
+.coin-tag-xmr {
+  background: var(--xmr-bg);
+  color: var(--xmr-fg);
+}
+
+/* The KSTD coin image in a coin row: the coin itself, no tinted disc. */
+.coin-icon.coin-kstd-img {
+  background: transparent;
+}
+
+.kstd-coin {
+  display: block;
+  border-radius: 50%;
+}
+
+.coin-icon .kstd-coin {
+  width: 100%;
+  height: 100%;
+}
+
+/* The coin beside the name: sidebar and setup header. */
+.brand .kstd-coin {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.sidebar .brand .kstd-coin {
+  width: 40px;
+  height: 40px;
+}
+
+/* Welcome and unlock: the coin large, centred above the greeting. */
+.login-coin {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 6px;
+}
+
+.login-coin .kstd-coin {
+  width: 120px;
+  height: 120px;
+}
+
+.login-card > h1 {
+  text-align: center;
+}
+
+.login-card > h1 + .lead {
+  text-align: center;
+}
+
+/* A shown secret (the XMR export, ADR 0059): nothing in it can be selected,
+   so nothing can be copied. */
+.secret-shown,
+.secret-shown * {
+  user-select: none;
+}
+
+/* Never printed (a PDF would hold the keys in the clear; review, M1). */
+@media print {
+  .secret-shown {
+    display: none !important;
+  }
+}
+
+/* Mine: "Have a mining machine (ASIC)?" */
+.mine-asic summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+.mine-asic summary h2 {
+  display: inline;
+  font-size: inherit;
+  margin: 0;
+}
+.mine-asic .asic-lane {
+  margin-top: 1rem;
+}
+.mine-asic .asic-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr auto;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  margin: 0.4rem 0;
+}
+.mine-asic .asic-value {
+  overflow-wrap: anywhere;
+}
+.mine-asic .asic-hint {
+  grid-column: 2 / -1;
+}
+.mine-asic .asic-details {
+  margin-top: 0.5rem;
+}
+@media (max-width: 40rem) {
+  .mine-asic .asic-row {
+    grid-template-columns: 1fr auto;
+  }
+  .mine-asic .asic-label,
+  .mine-asic .asic-hint {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The strip's figures are the last received while their call is slow. */
+.strip-updating {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+}
+
+/* Kept in the page while empty (a live region), taking no room. */
+.strip-updating:empty {
+  margin: 0;
+}

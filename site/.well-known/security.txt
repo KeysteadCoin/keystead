@@ -1,0 +1,10 @@
+# Keystead security contact (RFC 9116). Renew "Expires" each time this is
+# published. Once the project's PGP key exists, publish it at the
+# Encryption address, remove the "# " in front of that line, and
+# clear-sign this file with the key (gpg --clearsign).
+Contact: mailto:security@keysteadcoin.com
+Expires: 2027-11-01T00:00:00.000Z
+# Encryption: https://keysteadcoin.com/.well-known/pgp-key.txt
+Preferred-Languages: en
+Canonical: https://keysteadcoin.com/.well-known/security.txt
+Policy: https://keysteadcoin.com/security

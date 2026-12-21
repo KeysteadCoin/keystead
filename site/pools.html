@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keystead mining pools</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Keystead (KSTD): a fair-launch, self-custody Layer-1 coin. Hold, send, stake, mine, trade and chat from one app, with your keys on your own device.">
+<meta property="og:title" content="Keystead: your keys, your ground">
+<meta property="og:description" content="Keystead (KSTD): a fair-launch, self-custody Layer-1 coin. Hold, send, stake, mine, trade and chat from one app, with your keys on your own device.">
+<meta property="og:image" content="https://keysteadcoin.com/assets/kstd-coin-256.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/kstd-coin-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/kstd-coin-64.png">
+<link rel="apple-touch-icon" href="/assets/kstd-coin-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0E1211}
+a{color:#E2B958}a:hover{color:#F3D58E}
+</style>
+<style>
+.live{max-width:1200px;margin:0 auto;padding:64px 24px 88px;color:#C3CAC6;font-size:17px;line-height:1.6}
+.live h1{margin:0 0 8px;font-size:44px;line-height:1.1;letter-spacing:-.02em;color:#E7EAE8}
+.live h2{margin:44px 0 14px;font-size:26px;letter-spacing:-.01em;color:#E7EAE8}
+.live h3{margin:0 0 12px;font-size:20px;color:#E7EAE8}.live h4{margin:18px 0 8px;font-size:16px;color:#E7EAE8}
+.live p{margin:0 0 14px}.lead{font-size:19px;max-width:760px}
+.live-status{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9AA39F}
+.live-warn{color:#F3D58E;background:#231D0E;border:1px solid #4A3F22;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px}
+.live-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.live-tile,.live-card,.live-box{background:#161C1A;border:1px solid #2A3330;border-radius:16px;padding:18px 20px}
+.live-tile p{margin:0}.live-label{font-size:14px;color:#9AA39F}.live-value{font-size:24px;font-weight:700;color:#E7EAE8}.live-hint{font-size:13px;color:#8C9590}
+.live-scroll{overflow-x:auto;background:#161C1A;border:1px solid #2A3330;border-radius:16px}
+.live-card .live-scroll{background:transparent;border:0;border-radius:0}
+.live-table{width:100%;border-collapse:collapse;font-size:15px}
+.live-table th{text-align:left;font-weight:500;color:#9AA39F;font-size:13px;padding:12px 16px;border-bottom:1px solid #2A3330;white-space:nowrap}
+.live-table td{padding:12px 16px;border-top:1px solid #222A27;vertical-align:middle}
+.live-table tbody tr:first-child td{border-top:0}
+.mono,.live code{font-family:'IBM Plex Mono',monospace;font-size:14px}.break{word-break:break-all}
+.live-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#2A2312;color:#E2B958;font-size:12px;font-weight:600}
+.live-search{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.live-search input{flex:1 1 320px;min-width:0;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #3A4440;background:#121716;color:#E7EAE8;font:inherit;font-size:16px}
+.live-search button,.live-btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#D9AE4E;color:#14110A;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.live-list{margin:0;padding-left:20px}.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.live a{color:#E2B958}.live a.live-btn{color:#14110A}
+</style>
+</head>
+<body data-page="pools">
+<div style="background: #0E1211; color: #E7EAE8; font-family: 'IBM Plex Sans', system-ui, sans-serif; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #222A27">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E7EAE8">
+<img src="/assets/kstd-coin-64.png" width="34" height="34" alt="" style="display: block; border-radius: 50%">
+<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em">Keystead</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-size: 15px">
+<a href="/" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Home</a>
+<a href="/explorer" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Explorer</a>
+<a href="/pools" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Mining pools</a>
+<a href="/network" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Network</a>
+<a href="/exchanges" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Exchanges</a>
+<a href="/#roadmap" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Roadmap</a>
+<a href="/whitepaper" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Whitepaper</a>
+<a href="/download" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Download</a>
+<a href="/#join" style="background: #D9AE4E; color: #14110A; font-weight: 600; text-decoration: none; padding: 11px 18px; border-radius: 10px">Join the testnet</a>
+</nav>
+</div>
+</header>
+
+<main class="live">
+<h1>Mining pools</h1>
+<p class="lead">Mine Keystead together with other miners and get small, steady payouts. Or mine solo from the wallet's Mine screen.</p>
+<p id="pl-status" class="live-status" role="status">Loading…</p>
+<h2>Network hashrate</h2>
+<div id="pl-lanes"></div>
+<h2>Pools</h2>
+<div id="pl-pools"><div class="live-scroll"><table class="live-table"><thead><tr><th>Pool</th><th>Payouts</th><th>Fee</th><th>Min payout</th></tr></thead><tbody>
+<tr><td><strong>Keystead official pool</strong><span class="live-tag">Official</span></td><td>PPLNS, every 3 hours</td><td>1%</td><td>10 KSTD</td></tr>
+</tbody></table></div></div>
+<p style="margin-top:14px">The official pool pays KSTD, BTC and LTC. Monero miners can also merge-mine Keystead through P2Pool, which pays XMR straight to their own Monero address.</p>
+<p>The official pool's 1% fee goes half to the dev fund and half to the liquidity pool. A pool finding a large share of blocks is worth avoiding: spreading out keeps Keystead decentralized, and your payouts stay about the same over time.</p>
+<h2>Community pools</h2>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Pool</th><th>Lanes</th><th>Fee</th><th>Payouts</th></tr></thead><tbody>
+<tr><td colspan="4">None listed yet.</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">A pool is listed here when:</p>
+<ul class="live-list" style="margin-bottom:14px">
+<li>it is working on <strong>mainnet</strong> (testnet pools aren't listed);</li>
+<li>its fee is shown publicly;</li>
+<li>no payment is asked or taken for a listing.</li>
+</ul>
+<p>A listing is not an endorsement: Keystead doesn't check a pool's payouts or how it holds miners' coins.</p>
+<h2>How to join</h2>
+<div class="live-grid">
+<div class="live-box"><h3>From the wallet</h3><p>Open <strong>Mine</strong>, choose <strong>Join a pool</strong>, pick the Keystead official pool and press Start. The wallet uses your processor and, if it can, your graphics card.</p><a class="live-btn" href="/download">Download the wallet</a></div>
+<div class="live-box"><h3>From a rig</h3><p>Mining machines (ASICs) for SHA-256 or Scrypt connect to the official pool at the addresses below; the wallet's Mine screen shows the full settings. <code>kstd-miner</code>, Keystead's command-line miner, mines solo against your own node, or on the official pool with <code>kstd-miner pool</code> (from 0.2.5). Standard miners such as XMRig and kawpowminer aren't supported yet.</p><ul id="pl-connect" class="live-list"><li>Connection addresses appear here once the pool is live.</li></ul></div>
+</div>
+<h2>Run a pool</h2>
+<div class="live-box"><p>Pools that already merge-mine Namecoin or Dogecoin can add Keystead as one more aux chain, on the SHA-256 lane (Bitcoin parent) or the Scrypt lane (Litecoin parent), or mine those lanes with a standalone parent. The guide also covers Monero merged mining through P2Pool (not yet run live), native RandomX and KawPow pools (planned), paying miners, and how to test on the testnet today. Questions: <a href="mailto:pools@keysteadcoin.com">pools@keysteadcoin.com</a>.</p><a class="live-btn" href="/pool-operators">Read the pool operator guide</a></div>
+</main>
+<footer style="border-top: 1px solid #222A27">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 460px">
+<div style="font-weight: 700; font-size: 18px">Keystead</div>
+<div style="font-size: 14px; line-height: 1.6; color: #9AA39F">SC1E Network: the first Self-Custody, One-Ecosystem Layer-1 currency. The source code publishes under the MIT licence at mainnet launch. In development: testnet coins have no value, and nothing on this site is financial advice.</div>
+<div style="font-size: 14px; line-height: 1.6; color: #9AA39F"><strong style="color: #E7EAE8">keysteadcoin.com</strong> is the only official site. Download Keystead only from here or from inside the app, and check the file's signature. Report security bugs privately to <a href="mailto:security@keysteadcoin.com">security@keysteadcoin.com</a>.</div>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
+<a href="/explorer" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Explorer</a>
+<a href="/pools" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Mining pools</a>
+<a href="/network" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Network</a>
+<a href="/exchanges" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Exchanges</a>
+<a href="/whitepaper" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Whitepaper</a>
+<a href="/security" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Security</a>
+<a href="/#roadmap" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Roadmap</a>
+</nav>
+</div>
+</footer>
+
+</div>
+<script src="/assets/live.js" defer></script>
+</body>
+</html>

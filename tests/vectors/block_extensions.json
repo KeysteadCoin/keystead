@@ -1,0 +1,54 @@
+{
+  "comment": "ADR 0053. Computed by tests/vectors/block_extensions.py, a separate Python implementation of spec \u00a72, \u00a74, \u00a74.1 (header v4), \u00a74.2 rule 7 and \u00a74.9 (not by the Rust code).",
+  "extensions": [
+    {
+      "kind": 1,
+      "data": "abcd"
+    },
+    {
+      "kind": 7,
+      "data": ""
+    }
+  ],
+  "extensions_encoding": "020000000100000002000000abcd0700000000000000",
+  "extensions_leaf": "1ab52c179c210be693bf9c7d2ea4c55a26e5d802a97e9cd72156d06902361cd9",
+  "wtxid": "1111111111111111111111111111111111111111111111111111111111111111",
+  "empty_votes_leaf": "cd655ce02d3f82f826dda243df6e8a0f010b94501cb0849440e538b50c95cdad",
+  "empty_stake_change_leaf": "e062b4d123663d055587019bbd4e6e3ea324b47acad5fa522981f157be075bd0",
+  "merkle_root_with_extensions": "9657768b8c7cccbb251104852dfbd1ba34508ce7dc76629402ada88044d710ee",
+  "merkle_root_without_extensions": "71bc5a1cf6fe716bf31b0aaca717d349d4d902d00539af4097196a33bf60cc66",
+  "header_versions": [
+    {
+      "version": 4,
+      "format": 4,
+      "signals": []
+    },
+    {
+      "version": 260,
+      "format": 4,
+      "signals": [
+        0
+      ]
+    },
+    {
+      "version": 268443652,
+      "format": 4,
+      "signals": [
+        5,
+        20
+      ]
+    },
+    {
+      "version": 2684354564,
+      "format": 4,
+      "signals": []
+    },
+    {
+      "version": 261,
+      "format": 5,
+      "signals": [
+        0
+      ]
+    }
+  ]
+}

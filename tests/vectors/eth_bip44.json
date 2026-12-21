@@ -1,0 +1,37 @@
+{
+  "comment": "Ethereum vectors from tests/vectors/eth_bip44.py; the generator first reproduces Keccak-256 of '' and 'abc', BIP-32 vector 1, EIP-55's examples, and MetaMask's first account for the test phrase.",
+  "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "seed": "5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+  "accounts": [
+    {
+      "path": "m/44'/60'/0'/0/0",
+      "private_key": "1ab42cc412b618bdea3a599e3c9bae199ebf030895b039e9db1e30dafb12b727",
+      "public_key": "0437b0bb7a8288d38ed49a524b5dc98cff3eb5ca824c9f9dc0dfdb3d9cd600f299a6179912b7451c09896c4098eca7ce6b2e58330672795e847c4d6af44e024230",
+      "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94"
+    },
+    {
+      "path": "m/44'/60'/0'/0/1",
+      "private_key": "9a983cb3d832fbde5ab49d692b7a8bf5b5d232479c99333d0fc8e1d21f1b55b6",
+      "public_key": "049fd0991d0222b4e1339c1a1a5b5f6d9f6a96672a3247b638ee6156d9ea877a2f1735e3a9260940e4c2225c344a8cea6c7b6a6057d0eb90a9a875f446c131031d",
+      "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0"
+    },
+    {
+      "path": "m/44'/60'/0'/0/2",
+      "private_key": "5b824bd1104617939cd07c117ddc4301eb5beeca0904f964158963d69ab9d831",
+      "public_key": "04880bcb4bf46b49bdb071e307e282b11b9166907d9708f8c706092c44743f3e67cf16b2c08d5424a0c8b210b0d8df671a4f455adc49349ca06a1476c029b73847",
+      "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A"
+    },
+    {
+      "path": "m/44'/60'/0'/0/3",
+      "private_key": "9ffce93c14680776a0c319c76b4c25e7ad03bd780bf47f27ae9153324dcac585",
+      "public_key": "0471fd9d361f19065cb8e7be22dfd2ff3f7f265dcaf01f45cfcc956e55dba8b124ff0d2d6f290ecdf643eaccacf514baa7dc5ec94bb32ff878e9d0d6c13c2ac569",
+      "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E"
+    },
+    {
+      "path": "m/44'/60'/0'/0/4",
+      "private_key": "bd443149113127d73c350d0baeceedd2c83be3f10e3d57613a730649ddfaf0c0",
+      "public_key": "04b1692ae0dfea1c15ba4250f4feb903a6633a3458acffa46a5380ef55645d16958c441ff4c78f565837a06c22d9574b29c743cb39a39c035a82028227a16bdece",
+      "address": "0x51cA8ff9f1C0a99f88E86B8112eA3237F55374cA"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+/* Explorer (wallet-prototype.dc.html): search, four figures, a block table. */
+.explorer {
+  max-width: 1040px;
+}
+
+.explorer-search input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 1rem;
+}
+
+.explorer .stat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+
+.explorer-blocks {
+  padding: 10px 20px 8px;
+  overflow-x: auto;
+}
+
+.explorer-blocks table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.explorer-blocks th {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.explorer-blocks td {
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.explorer-wait {
+  color: var(--muted);
+}
+
+.explorer-final {
+  color: var(--ok);
+}
+
+.explorer-bad {
+  color: var(--error);
+}
+
+.explorer-none {
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

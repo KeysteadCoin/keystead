@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keystead public API</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Keystead's public read-only API: chain stats, supply and compatibility endpoints for coin trackers and listing sites.">
+<meta property="og:title" content="Keystead: your keys, your ground">
+<meta property="og:description" content="Keystead (KSTD): a fair-launch, self-custody Layer-1 coin. Hold, send, stake, mine, trade and chat from one app, with your keys on your own device.">
+<meta property="og:image" content="https://keysteadcoin.com/assets/kstd-coin-256.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/kstd-coin-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/kstd-coin-64.png">
+<link rel="apple-touch-icon" href="/assets/kstd-coin-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0E1211}
+a{color:#E2B958}a:hover{color:#F3D58E}
+</style>
+<style>
+.live{max-width:1200px;margin:0 auto;padding:64px 24px 88px;color:#C3CAC6;font-size:17px;line-height:1.6}
+.live h1{margin:0 0 8px;font-size:44px;line-height:1.1;letter-spacing:-.02em;color:#E7EAE8}
+.live h2{margin:44px 0 14px;font-size:26px;letter-spacing:-.01em;color:#E7EAE8}
+.live h3{margin:0 0 12px;font-size:20px;color:#E7EAE8}.live h4{margin:18px 0 8px;font-size:16px;color:#E7EAE8}
+.live p{margin:0 0 14px}.lead{font-size:19px;max-width:760px}
+.live-status{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9AA39F}
+.live-warn{color:#F3D58E;background:#231D0E;border:1px solid #4A3F22;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px}
+.live-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.live-tile,.live-card,.live-box{background:#161C1A;border:1px solid #2A3330;border-radius:16px;padding:18px 20px}
+.live-tile p{margin:0}.live-label{font-size:14px;color:#9AA39F}.live-value{font-size:24px;font-weight:700;color:#E7EAE8}.live-hint{font-size:13px;color:#8C9590}
+.live-scroll{overflow-x:auto;background:#161C1A;border:1px solid #2A3330;border-radius:16px}
+.live-card .live-scroll{background:transparent;border:0;border-radius:0}
+.live-table{width:100%;border-collapse:collapse;font-size:15px}
+.live-table th{text-align:left;font-weight:500;color:#9AA39F;font-size:13px;padding:12px 16px;border-bottom:1px solid #2A3330;white-space:nowrap}
+.live-table td{padding:12px 16px;border-top:1px solid #222A27;vertical-align:top}
+.live-table tbody tr:first-child td{border-top:0}
+.mono,.live code{font-family:'IBM Plex Mono',monospace;font-size:14px}.break{word-break:break-all}
+.live-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#2A2312;color:#E2B958;font-size:12px;font-weight:600}
+.live-search{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.live-search input{flex:1 1 320px;min-width:0;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #3A4440;background:#121716;color:#E7EAE8;font:inherit;font-size:16px}
+.live-search button,.live-btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#D9AE4E;color:#14110A;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.live-list{margin:0;padding-left:20px}.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.live a{color:#E2B958}.live a.live-btn{color:#14110A}
+.live pre{margin:0 0 18px;padding:14px 16px;background:#121716;border:1px solid #2A3330;border-radius:12px;overflow-x:auto;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.5;color:#C3CAC6}
+.live h2[id]{scroll-margin-top:16px}
+</style>
+</head>
+<body data-page="api">
+<div style="background: #0E1211; color: #E7EAE8; font-family: 'IBM Plex Sans', system-ui, sans-serif; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #222A27">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E7EAE8">
+<img src="/assets/kstd-coin-64.png" width="34" height="34" alt="" style="display: block; border-radius: 50%">
+<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em">Keystead</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-size: 15px">
+<a href="/" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Home</a>
+<a href="/explorer" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Explorer</a>
+<a href="/pools" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Mining pools</a>
+<a href="/network" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Network</a>
+<a href="/exchanges" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Exchanges</a>
+<a href="/#roadmap" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Roadmap</a>
+<a href="/whitepaper" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Whitepaper</a>
+<a href="/download" style="color: #C3CAC6; text-decoration: none; padding: 10px 0">Download</a>
+<a href="/#join" style="background: #D9AE4E; color: #14110A; font-weight: 600; text-decoration: none; padding: 11px 18px; border-radius: 10px">Join the testnet</a>
+</nav>
+</div>
+</header>
+
+<main class="live">
+<h1>Public API</h1>
+<p class="lead">Read-only figures about the Keystead chain, for coin trackers, listing sites and anyone who wants them. No keys, no accounts, no write access: every endpoint is a plain <code>GET</code>.</p>
+<p class="live-warn"><strong>Listing sites:</strong> use <code>/v1/supply/circulating</code> for circulating supply and <code>/v1/supply/total</code> for total supply. Mainnet has not launched yet: its endpoints say so, and the testnet's coins have no value. Please don't list testnet figures as KSTD.</p>
+
+<h2 id="base">Base addresses</h2>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Network</th><th>Base</th><th>Status</th></tr></thead><tbody>
+<tr><td>Testnet</td><td class="mono break">https://api.keysteadcoin.com/testnet/v1</td><td>Live. Test coins, no value.</td></tr>
+<tr><td>Mainnet</td><td class="mono break">https://api.keysteadcoin.com/mainnet/v1</td><td>Not launched yet. Every endpoint answers HTTP 404 with <code>"error": "not launched"</code>, or the text <code>mainnet not launched yet</code> where a bare number is expected, until the genesis block exists.</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Amounts are exact decimal strings in KSTD (<code>"1234.5"</code>), never floating-point numbers. Hashrates and difficulties are decimal strings too, because SHA-256 merge-mined hashrates pass what a JavaScript number holds exactly. Times are Unix seconds. <code>_bp</code> fields are basis points: 100 = 1%. The four mining lanes are named <code>sha256d</code>, <code>scrypt</code>, <code>randomx</code> and <code>kawpow</code>.</p>
+
+<h2 id="stats">GET /v1/stats</h2>
+<p>The chain's state in one answer (the examples on this page are the testnet's figures at block 30,830): height, best block, average block time, each mining lane's difficulty and estimated hashrate, staking and finality.</p>
+<pre>{
+  "network": "testnet",
+  "height": 30830,
+  "best_block_hash": "4b2a9d86c0d9874ebab38fbb004bad1c29ea59e79bfed4e296844a0238b2212e",
+  "best_block_time": 1797517121,
+  "avg_block_secs": "57.98",
+  "avg_block_window": 100,
+  "target_block_secs": 60,
+  "lanes": [
+    { "algo": "sha256d", "difficulty": "10923183", "hashrate_hps": "788723966660", "share_bp": 2000 },
+    { "algo": "scrypt",  "difficulty": "2687",     "hashrate_hps": "13052794",     "share_bp": 2400 },
+    { "algo": "randomx", "difficulty": "1",        "hashrate_hps": "434",          "share_bp": 3500 },
+    { "algo": "kawpow",  "difficulty": "61318",    "hashrate_hps": "13792470",     "share_bp": 2100 }
+  ],
+  "total_staked": "20460",
+  "stake_count": 34,
+  "voting_active": true,
+  "apr_bp": 3499,
+  "finalized_height": 30740
+}</pre>
+<ul class="live-list">
+<li><code>avg_block_secs</code>: the average time between the last <code>avg_block_window</code> blocks (100). The target is 60 seconds: each lane aims for one block every 240 seconds.</li>
+<li><code>difficulty</code>: how many times harder the lane's latest block was than the easiest allowed, as Bitcoin states difficulty.</li>
+<li><code>hashrate_hps</code>: an estimate from recent blocks' work and times, in hashes per second of that lane's own algorithm. The lanes can't be added together.</li>
+<li><code>share_bp</code>: the lane's share of the last 100 blocks.</li>
+<li><code>apr_bp</code>: the current staking rate; <code>null</code> until stake voting starts (block 20,160 on mainnet). <code>finalized_height</code>: <code>null</code> before finality.</li>
+</ul>
+
+<h2 id="supply">GET /v1/supply</h2>
+<p>Every supply figure, and what each one means.</p>
+<pre>{
+  "height": 30830,
+  "max": "21000000",
+  "total": "100795.34934254",
+  "circulating": "99032.83012878",
+  "staking_reserve": "53178.68010836",
+  "dev_fund": "881.2646061",
+  "lp_fund": "881.25460766",
+  "circulating_rule": "total_less_funds",
+  "definitions": { "max": "…", "total": "…", "circulating": "…", "staking_reserve": "…", "dev_fund": "…", "lp_fund": "…" }
+}</pre>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td class="mono">max</td><td>The hard cap enforced in consensus: 21,000,000 KSTD. There was no premine: the genesis block pays nothing.</td></tr>
+<tr><td class="mono">total</td><td>Every coin issued so far: block rewards and staking rewards paid out.</td></tr>
+<tr><td class="mono">circulating</td><td>Coins issued, less the dev fund's and the liquidity-pool fund's balances: what holders other than the project hold. Coins the funds spend become circulating as they leave the funds' addresses.</td></tr>
+<tr><td class="mono">staking_reserve</td><td>Staking budget not yet paid out. It is unissued, so it is never counted in <code>total</code> or <code>circulating</code>.</td></tr>
+<tr><td class="mono">dev_fund, lp_fund</td><td>The two funds' balances. Each receives 0.5% of every block reward, fee and staking reward, at an address fixed in consensus (see <code>/v1/funds</code>).</td></tr>
+</tbody></table></div>
+
+<h2 id="plain">GET /v1/supply/circulating and GET /v1/supply/total</h2>
+<p>The same two figures as a bare number in KSTD, as plain text, for sites that read one number:</p>
+<pre>99032.83012878</pre>
+
+<h2 id="aliases">Compatibility endpoints</h2>
+<p>Paths other block explorers use, for tools that already read them. They sit under the network, not <code>/v1</code>: <code>https://api.keysteadcoin.com/testnet/api/getblockcount</code>. Only these exist; any other path returns 404, so no tool reads a figure Keystead can't give truthfully.</p>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Path</th><th>Style</th><th>Answer</th></tr></thead><tbody>
+<tr><td class="mono">/api/getblockcount</td><td>Iquidus</td><td>The best block's height, as plain text.</td></tr>
+<tr><td class="mono">/api/blocks/tip/height</td><td>Esplora</td><td>The same.</td></tr>
+<tr><td class="mono">/api/blocks/tip/hash</td><td>Esplora</td><td>The best block's hash, as plain text.</td></tr>
+<tr><td class="mono">/api/getdifficulty</td><td>Iquidus</td><td>Each lane's difficulty, by lane: <code>{"sha256d": "10923183", "scrypt": "2687", "randomx": "1", "kawpow": "61318"}</code>. With <code>?algo=scrypt</code> (or another lane's name), that lane's alone, as plain text.</td></tr>
+<tr><td class="mono">/api/getnetworkhashps</td><td>Iquidus</td><td>Each lane's estimated hashrate, the same way. There is no single network total: the lanes run different algorithms, so their hashrates can't be added.</td></tr>
+<tr><td class="mono">/ext/getmoneysupply</td><td>Iquidus</td><td>Total supply (coins issued), as plain text.</td></tr>
+</tbody></table></div>
+
+<h2 id="more">Other endpoints</h2>
+<p>The same API serves this site's <a href="/explorer">Explorer</a> and <a href="/pools">Mining pools</a> pages, under the same base:</p>
+<div class="live-scroll"><table class="live-table"><thead><tr><th>Path</th><th>What it gives</th></tr></thead><tbody>
+<tr><td class="mono">/v1/summary</td><td>Height, supply, staking and each lane's figures, as the Explorer shows them.</td></tr>
+<tr><td class="mono">/v1/blocks?limit=N&amp;before=H</td><td>Recent blocks, newest first. <code>limit</code> 1 to 100 (default 15).</td></tr>
+<tr><td class="mono">/v1/block/{height or hash}</td><td>One block, its coinbase outputs and up to 200 transaction IDs.</td></tr>
+<tr><td class="mono">/v1/tx/{txid}</td><td>One transaction, mined or waiting.</td></tr>
+<tr><td class="mono">/v1/address/{address}?limit=N&amp;before=C</td><td>An address's balance and transactions, up to 100 a page.</td></tr>
+<tr><td class="mono">/v1/stake</td><td>Staking totals, and when voting starts.</td></tr>
+<tr><td class="mono">/v1/funds</td><td>The dev and LP funds' addresses and balances, the block reward and the halving schedule.</td></tr>
+<tr><td class="mono">/v1/pools</td><td>The mining pools the project has checked, with their figures.</td></tr>
+</tbody></table></div>
+
+<h2 id="limits">Caching, rate limits and errors</h2>
+<ul class="live-list">
+<li><strong>Caching:</strong> <code>/v1/stats</code>, <code>/v1/supply</code>, its plain numbers and the compatibility endpoints are refreshed at most every 30 seconds (<code>Cache-Control: max-age=30</code>); everything else every 5 seconds. A block comes about once a minute, so polling more often gains nothing.</li>
+<li><strong>Rate limit:</strong> 60 requests a minute per client (an IPv6 client counts by its /64). Past it, HTTP 429 with <code>Retry-After: 60</code>.</li>
+<li><strong>Bounds:</strong> lists return at most 100 items; requests longer than 256 characters, with unexpected characters, or with unknown query parameters get HTTP 400. Only <code>GET</code> is served.</li>
+<li><strong>Errors:</strong> 400 for malformed input, 404 for anything that doesn't exist (and for mainnet until it launches), 503 <code>{"error": "node unavailable"}</code> if the server can't read its node. Errors other than 404 are never cached.</li>
+<li><strong>Browsers:</strong> answers are readable from scripts on keysteadcoin.com only (CORS). Servers, scripts and command-line tools can read them from anywhere.</li>
+</ul>
+<p>The API is read-only: it holds no keys and can't move coins. The figures come from a Keystead full node, so you can check every one of them against your own node.</p>
+</main>
+<footer style="border-top: 1px solid #222A27">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 460px">
+<div style="font-weight: 700; font-size: 18px">Keystead</div>
+<div style="font-size: 14px; line-height: 1.6; color: #9AA39F">SC1E Network: the first Self-Custody, One-Ecosystem Layer-1 currency. The source code publishes under the MIT licence at mainnet launch. In development: testnet coins have no value, and nothing on this site is financial advice.</div>
+<div style="font-size: 14px; line-height: 1.6; color: #9AA39F"><strong style="color: #E7EAE8">keysteadcoin.com</strong> is the only official site. Download Keystead only from here or from inside the app, and check the file's signature. Report security bugs privately to <a href="mailto:security@keysteadcoin.com">security@keysteadcoin.com</a>.</div>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
+<a href="/explorer" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Explorer</a>
+<a href="/pools" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Mining pools</a>
+<a href="/network" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Network</a>
+<a href="/exchanges" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Exchanges</a>
+<a href="/api" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">API</a>
+<a href="/whitepaper" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Whitepaper</a>
+<a href="/security" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Security</a>
+<a href="/#roadmap" style="color: #C3CAC6; text-decoration: none; padding: 6px 0">Roadmap</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

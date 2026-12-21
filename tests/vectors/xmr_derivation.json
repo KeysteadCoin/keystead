@@ -1,0 +1,112 @@
+{
+  "adr": "0059",
+  "status": "Decided (ADR 0059, 2026-10-21): Cake Wallet's BIP-39 scheme",
+  "generator": "tests/vectors/xmr_derivation.py",
+  "scheme": {
+    "name": "cake_bip39",
+    "bip39": "PBKDF2-HMAC-SHA512, 2048 rounds, salt 'mnemonic' + passphrase (Keystead: empty)",
+    "path": "m/44'/128'/account'/0/0, BIP-32 over secp256k1, account = 0 for Keystead",
+    "spend": "sc_reduce32(k), k = the 32-byte BIP-32 private key, big-endian as serialised, then read little-endian for the reduction (no Keccak step)",
+    "view": "sc_reduce32(keccak256(spend))",
+    "keccak": "original Keccak-256 (pad 0x01), not SHA3-256",
+    "scalars": "32 bytes little-endian, reduced mod l = 2^252 + 27742317777372353535851937790883648493"
+  },
+  "published_checks_passed": [
+    "Ledger app-monero tests/test_crypto.py (abandon_12, account 0)",
+    "Trezor tests/device_tests/monero test_getaddress.py and test_getwatchkey.py (accounts 0-2)",
+    "Cake Wallet cw_monero/test/bip39_seed_test.dart (2 phrases, accounts 0-1)",
+    "Monero tests/functional_tests/wallet.py (view key, public keys, 25 words, address, subaddresses 0/1, 1/0, 1/1, 1/2, 2/0)"
+  ],
+  "not_cross_checked": [
+    "abandon_24 has no published Monero vector; it rests on the same code that reproduces every check above",
+    "stagenet and testnet addresses: only the Ledger stagenet primary address is published; the others differ only by the network prefix byte"
+  ],
+  "vectors": [
+    {
+      "name": "abandon_12",
+      "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+      "passphrase": "",
+      "account": 0,
+      "scheme": "cake_bip39",
+      "path": "m/44'/128'/0'/0/0",
+      "bip39_seed": "5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+      "node_private_key": "db9e57474be8b64118b6acf6ecebd13f8f7c326b3bc1b19f4546573d6bac9dcf",
+      "private_spend_key": "bfafd1eb0e43da200c5c11537d355e458e7c326b3bc1b19f4546573d6bac9d0f",
+      "private_view_key": "b92e5bd93ac8b259bd0e08417af9d7ed45a50a1548c2907c66ed7dd3e8436500",
+      "public_spend_key": "2fe2f4de346ab4c14954fdbda6503a3edc191d687198d39336e9a65c1b68914b",
+      "public_view_key": "66162ca57f4e20035e55fc5918de8d342ad2f8ee28b94135773c4afa8b2b2375",
+      "address_mainnet": "43SMrTtLZsyZL81653f6b3BWpU5u6XZ2SRdAaM1MxLCGDcTq6mKi9D11ZgN2hbmCdS9j66xu8Wz3J9wgiwkYssLnEK44756",
+      "address_stagenet": "53ePwJoJDV5ZL81653f6b3BWpU5u6XZ2SRdAaM1MxLCGDcTq6mKi9D11ZgN2hbmCdS9j66xu8Wz3J9wgiwkYssLnEExDU4i",
+      "address_testnet": "9tyuLiYbrF5ZL81653f6b3BWpU5u6XZ2SRdAaM1MxLCGDcTq6mKi9D11ZgN2hbmCdS9j66xu8Wz3J9wgiwkYssLnEG8e2D5",
+      "monero_mnemonic_25": "subtly emerge cucumber wield jester neutral echo guide problems hiding necklace tapestry offend tell erase ugly envy turnip click iguana pebbles idols listen nail cucumber",
+      "subaddresses_stagenet": {
+        "0,1": "7818A7U925viR45U7DJcFRP5YEQbg8T4EKhhYz7J5vg1YA17kxiQZyv6AMaMyW7yDhaKYTyDN6M5v8AAAVdtMEEB887czuH",
+        "0,2": "79UZNuG6v97Z58W3dp3dFjWYurmmNaSvuVNdeYxSJtUpdF5ghnTFkdCcJVWn4YeYNaSRagoBeL7fPVqsYg2oJRdGSqfsQbP",
+        "1,0": "75jZpDwZUegcmJsDyMH9xGNduwuLsoSS4eMA48s6GjKeRp2NjCUD7R6TtHuJ98XMAFD9oQQ4Ej2NnQXeNdWYH85GKcEeUQ4"
+      },
+      "subaddresses_mainnet": {
+        "0,1": "88DAExP6fh2iR45U7DJcFRP5YEQbg8T4EKhhYz7J5vg1YA17kxiQZyv6AMaMyW7yDhaKYTyDN6M5v8AAAVdtMEEB8AeZUEA",
+        "0,2": "89gbTkB4ZkDZ58W3dp3dFjWYurmmNaSvuVNdeYxSJtUpdF5ghnTFkdCcJVWn4YeYNaSRagoBeL7fPVqsYg2oJRdGSsgBCZE",
+        "1,0": "85wbu4rX8FncmJsDyMH9xGNduwuLsoSS4eMA48s6GjKeRp2NjCUD7R6TtHuJ98XMAFD9oQQ4Ej2NnQXeNdWYH85GKbM5wbM"
+      }
+    },
+    {
+      "name": "abandon_24",
+      "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+      "passphrase": "",
+      "account": 0,
+      "scheme": "cake_bip39",
+      "path": "m/44'/128'/0'/0/0",
+      "bip39_seed": "408b285c123836004f4b8842c89324c1f01382450c0d439af345ba7fc49acf705489c6fc77dbd4e3dc1dd8cc6bc9f043db8ada1e243c4a0eafb290d399480840",
+      "node_private_key": "165eca11bafe9f4e278ef2449448279ef310d8eb5daaf5b11af9591d79fc0a32",
+      "private_spend_key": "4fe2e8fa6ad56846a4b70b5cf85a8a5ff310d8eb5daaf5b11af9591d79fc0a02",
+      "private_view_key": "f6375bd99c5d6ba250660fe1bda555cf1eee558a5076207afb7b12602b66980b",
+      "public_spend_key": "32698cece58bce4fc230bfc85244917c046adc40abc88dd0952b1aac47b45022",
+      "public_view_key": "76064b01b75935a0936914a89af49f8756424f034350d6213ec8f216f3f649fb",
+      "address_mainnet": "43Xuqb8woKbELkxbc4U8ZEMk87rx8VingbtWmxXpFiJK6mKHJuK8bGGTrndC4y6DmGPdwQDyJaWgu6ZXCKNfeoRSVMTUBCX",
+      "address_stagenet": "53jwvS3uSvhELkxbc4U8ZEMk87rx8VingbtWmxXpFiJK6mKHJuK8bGGTrndC4y6DmGPdwQDyJaWgu6ZXCKNfeoRSVLJwjhE",
+      "address_testnet": "9u5TKqoD5ghELkxbc4U8ZEMk87rx8VingbtWmxXpFiJK6mKHJuK8bGGTrndC4y6DmGPdwQDyJaWgu6ZXCKNfeoRSVMsE8HG",
+      "monero_mnemonic_25": "coal gourmet geometry raking lilac sewage pawnshop rudely bays ascend gifts reinvest voted moisture kept podcast vocal paradise acidic espionage hijack wrap vogue waist sewage",
+      "subaddresses_stagenet": {
+        "0,1": "74EP5jZZaFbfxRo41T7TGD8WKCC3w6VjZW7uVLTMU7BLgqHnn2t59MW1qkhGU1rsC8bhsswDJaLyeQ9qbybxKWHq6NTCQYv",
+        "0,2": "73RRQQNBpA3ZYuEE1fZvdiMPWjWnZfdteLMQWdeyqDTUfWZ2SZNdeKp2AhaikuQussfpd8PY8zFFdD13gfSXqdmNTM4tw7v",
+        "1,0": "79UvKpvZAmPUMkcCGFJVo2VFkmLkugY8KGngNcXRMUa8d4MziN7W95MDkqAR5pPLyoShd3KH1EnG9gGWGJ1MpuKgCiqbtob"
+      },
+      "subaddresses_mainnet": {
+        "0,1": "84SRAaUXDrhfxRo41T7TGD8WKCC3w6VjZW7uVLTMU7BLgqHnn2t59MW1qkhGU1rsC8bhsswDJaLyeQ9qbybxKWHq6PKnQc4",
+        "0,2": "83dTVFH9Tm9ZYuEE1fZvdiMPWjWnZfdteLMQWdeyqDTUfWZ2SZNdeKp2AhaikuQussfpd8PY8zFFdD13gfSXqdmNTPZ2KwU",
+        "1,0": "89gxQfqWpNVUMkcCGFJVo2VFkmLkugY8KGngNcXRMUa8d4MziN7W95MDkqAR5pPLyoShd3KH1EnG9gGWGJ1MpuKgCgMTWf6"
+      }
+    }
+  ],
+  "other_schemes_for_comparison": [
+    {
+      "name": "abandon_12",
+      "scheme": "ledger",
+      "path": "m/44'/128'/0'/0/0",
+      "private_spend_key": "3b094ca7218f175e91fa2402b4ae239a2fe8262792a3e718533a1a357a1e4109",
+      "address_mainnet": "49vDbkSo7eve3J41sBdjvjaBUyz8qHohsQcGtRf63qEUTMBvmA45fpp5pSacMdSg7A3b71RejLzB8EkGbfjp5PELVF2N4Zn"
+    },
+    {
+      "name": "abandon_12",
+      "scheme": "trezor",
+      "path": "m/44'/128'/0'",
+      "private_spend_key": "8f2d521d4334f4d5d174c47aacb346e7633516416fae089d74ecfd0c389a6b08",
+      "address_mainnet": "44jKQv6ZKMd5ecLLmkNJGi7azgSptEq8ki7TFiat1TfLfdDQ1tQ7ZYa3cRh7X2uRwvLDjddWh97ajeyhR2seKSECQeDx1WR"
+    },
+    {
+      "name": "abandon_24",
+      "scheme": "ledger",
+      "path": "m/44'/128'/0'/0/0",
+      "private_spend_key": "a8a74bafd9b1d6c8078fc771c6c976d4aaad85a7cba949be4e4f55568fa2c60c",
+      "address_mainnet": "4AoBztrjij3U7dKo8AaQLLPG3haszmAH1TXwLbebyZdbUNUHs7Ly7ByG9PkxxPpZZEe1bhTBcJfze6qnBRvdjKG19KhWXfy"
+    },
+    {
+      "name": "abandon_24",
+      "scheme": "trezor",
+      "path": "m/44'/128'/0'",
+      "private_spend_key": "2a06fcf45634065ea883a2fc697179e738587b9974f465be95751491de886208",
+      "address_mainnet": "41ikscv8RiHiV37j6nGxYZBtHwKxqyYZtVrvViWynLBQPXUTagzEMNiipaWPKeihFWjWFEKpycAw9fSFoqA5uJeCQ6eFuMc"
+    }
+  ]
+}

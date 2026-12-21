@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Helper nodes — select & delegate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design mock: the Earn-screen helper-node picker — delegate a stake to an always-on helper (Keystead).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#FAFAF7;--card:#FFFFFF;--ink:#17140D;--ink2:#5E5A50;--ink3:#8C877A;--line:#E7E3D9;--line2:#EFEBE1;--gold:#C9962B;--gold-ink:#17140D;--gold-soft:#F4E7C6;--go:#2E7D52;--go-soft:#E3F1E8;--warn:#B4701A;--warn-soft:#FBEEDB;--blue:#3B5C86;--blue-soft:#E7EEF6;--field:#FBFAF5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121311;--card:#1A1C19;--ink:#ECEAE3;--ink2:#AFABA0;--ink3:#7E7A6E;--line:#2A2D28;--line2:#232621;--gold:#E2B958;--gold-ink:#17140D;--gold-soft:#3A3115;--go:#6FcF9b;--go-soft:#16271d;--warn:#E0A24E;--warn-soft:#2d2211;--blue:#8fb3e0;--blue-soft:#1b2838;--field:#15171400}}
+:root[data-theme="dark"]{--bg:#121311;--card:#1A1C19;--ink:#ECEAE3;--ink2:#AFABA0;--ink3:#7E7A6E;--line:#2A2D28;--line2:#232621;--gold:#E2B958;--gold-soft:#3A3115;--go:#6FcF9b;--go-soft:#16271d;--warn:#E0A24E;--warn-soft:#2d2211;--blue:#8fb3e0;--blue-soft:#1b2838;--field:#15171400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:26px 16px 64px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.eyebrow{font-size:12.5px;color:var(--ink3);margin:0 0 5px}
+h1{font-size:25px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.lede{font-size:14px;color:var(--ink2);margin:0 0 22px;max-width:52ch}
+h2{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin:26px 0 11px;font-weight:600}
+.stake{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-bottom:10px}
+.stake .amt{font-size:16px;font-weight:600}
+.stake .st{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.stake .st b{color:var(--go)}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:600;border-radius:10px}
+.btn.gold{background:var(--gold);color:var(--gold-ink);font-size:13.5px;padding:9px 16px}
+.btn.quiet{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:13px;padding:8px 14px}
+.helper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;margin-bottom:11px}
+.helper.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.htop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hname{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.badge.founder{background:var(--gold-soft);color:var(--gold)}
+.badge.active{background:var(--go-soft);color:var(--go)}
+.badge.new{background:var(--blue-soft);color:var(--blue)}
+.badge.degraded{background:var(--warn-soft);color:var(--warn)}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0 4px}
+.hstat .k{font-size:11.5px;color:var(--ink3)}
+.hstat .v{font-size:15px;font-weight:600}
+.cap{margin-top:12px}
+.cap .lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-bottom:4px}
+.bar{height:6px;border-radius:999px;background:var(--line2);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--gold)}
+.bar.full>span{background:var(--warn)}
+.hact{display:flex;justify-content:flex-end;margin-top:14px}
+.verified{font-size:11.5px;color:var(--go);display:inline-flex;align-items:center;gap:4px}
+/* confirm */
+.confirm{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:20px;margin-top:26px;box-shadow:0 0 0 3px var(--gold-soft)}
+.confirm h3{margin:0 0 4px;font-size:17px}
+.confirm .sum{font-size:14px;color:var(--ink2);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:11px;padding:13px 15px;margin:12px 0 16px}
+.confirm .row{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0}
+.confirm .row .k{color:var(--ink2)}.confirm .row .v{font-weight:600}
+.actions{display:flex;gap:10px;margin-top:16px}
+.actions .btn{flex:1;padding:13px;font-size:15px;text-align:center}
+.foot{font-size:12px;color:var(--ink3);text-align:center;margin-top:10px}
+.note{font-size:12px;color:var(--ink3);text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Earn · staking</p>
+  <h1>Helper nodes</h1>
+  <p class="lede">Delegate a stake to an always-on helper so it keeps voting on blocks even when your wallet is closed. Your coins never leave your wallet — the helper only signs votes, and takes a small cut of each vote's reward.</p>
+
+  <h2>Your stakes</h2>
+  <div class="stake">
+    <div><div class="amt mono">250.00 KSTD</div><div class="st">Not delegated · you must keep this wallet open to vote</div></div>
+    <button class="btn gold">Delegate</button>
+  </div>
+  <div class="stake">
+    <div><div class="amt mono">1,000.00 KSTD</div><div class="st"><b>Delegated to Keystead B</b> · votes even while you're offline</div></div>
+    <button class="btn quiet">Revoke</button>
+  </div>
+
+  <h2>Choose a helper</h2>
+
+  <!-- selected -->
+  <div class="helper sel">
+    <div class="htop">
+      <div class="hname">Keystead&nbsp;B <span class="badge founder">Founder-run</span> <span class="badge active">Active</span></div>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="k">Commission</div><div class="v">5%</div></div>
+      <div class="hstat"><div class="k">Votes carried <span title="this epoch">·&nbsp;epoch</span></div><div class="v">148 <span class="verified">✓</span></div></div>
+      <div class="hstat"><div class="k">Self-stake</div><div class="v mono">2,790</div></div>
+    </div>
+    <div class="cap"><div class="lab"><span>Capacity (toward the cap)</span><span>41%</span></div><div class="bar"><span style="width:41%"></span></div></div>
+    <div class="hact"><button class="btn gold">Delegate to Keystead B</button></div>
+  </div>
+
+  <!-- another founder -->
+  <div class="helper">
+    <div class="htop"><div class="hname">Keystead&nbsp;A <span class="badge founder">Founder-run</span> <span class="badge active">Active</span></div></div>
+    <div class="hstats">
+      <div class="hstat"><div class="k">Commission</div><div class="v">5%</div></div>
+      <div class="hstat"><div class="k">Votes carried · epoch</div><div class="v">151 <span class="verified">✓</span></div></div>
+      <div class="hstat"><div class="k">Self-stake</div><div class="v mono">2,790</div></div>
+    </div>
+    <div class="cap"><div class="lab"><span>Capacity (toward the cap)</span><span>39%</span></div><div class="bar"><span style="width:39%"></span></div></div>
+    <div class="hact"><button class="btn quiet">Delegate</button></div>
+  </div>
+
+  <!-- independent, near cap -->
+  <div class="helper">
+    <div class="htop"><div class="hname">bitstead.node <span class="badge new">New</span></div></div>
+    <div class="hstats">
+      <div class="hstat"><div class="k">Commission</div><div class="v">2%</div></div>
+      <div class="hstat"><div class="k">Votes carried · epoch</div><div class="v">33 <span class="verified">✓</span></div></div>
+      <div class="hstat"><div class="k">Self-stake</div><div class="v mono">150</div></div>
+    </div>
+    <div class="cap"><div class="lab"><span>Capacity (toward the cap)</span><span>92% — nearly full</span></div><div class="bar full"><span style="width:92%"></span></div></div>
+    <div class="hact"><button class="btn quiet">Delegate</button></div>
+  </div>
+
+  <p class="note">All figures are verified from the chain (✓). "Capacity" shows how close a helper is to the concentration cap — a nearly-full helper can't take much more.</p>
+
+  <!-- CONFIRM -->
+  <div class="confirm">
+    <h3>Delegate to Keystead B</h3>
+    <div class="row"><span class="k">Stake</span><span class="v mono">250.00 KSTD</span></div>
+    <div class="row"><span class="k">Helper</span><span class="v">Keystead B · founder-run</span></div>
+    <div class="row"><span class="k">Commission</span><span class="v">5% of each vote's reward</span></div>
+    <div class="row"><span class="k">Takes effect</span><span class="v">next epoch boundary (min–1 day)</span></div>
+    <div class="sum">Your coins stay in your wallet. Keystead B signs this stake's block votes and keeps 5% of each vote's reward. You can revoke any time; unstaking always ends it.</div>
+    <div class="actions"><button class="btn quiet">Cancel</button><button class="btn gold">Delegate</button></div>
+    <p class="foot">No password needed — this moves no coins, it only sets who signs your votes.</p>
+  </div>
+
+  <p class="note">Design mock · Keystead helper-node selection &amp; delegation (Earn screen)</p>
+</div>
+</body>
+</html>

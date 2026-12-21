@@ -1,0 +1,115 @@
+{
+  "invalid": [
+    {
+      "address": "rkstd1qpdwrwpxmlewvrgtxrg7wfj42zj3hutu2gq0q7vresgg4x70j69a6zpz8lp",
+      "message": "I own this address.",
+      "signature": "010001000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f00000000",
+      "why": "threshold 0"
+    },
+    {
+      "address": "rkstd1qr5e06ms6kdn0lpwqz8tm8wlgkmjf9vyp3yjkwg2jtcnlugena0mszhnp58",
+      "message": "I own this address.",
+      "signature": "010102000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f024d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d07660100000000f1d08423a58b857ca451214964dcb997e627bfb596d2b6245c79f2e7351389e3223bee8067fec84549915e36c34e49eac84e5c9cef84bf3854d3c01d6e6b3f63",
+      "why": "keys out of order"
+    },
+    {
+      "address": "rkstd1qpax8cuc0zu0x64scgntudqqst4deark7pvm7xf7nepc3t3ttmvfwhcsw4j",
+      "message": "I own this address.",
+      "signature": "010102000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f01000000009ad4d3ced8e7cbcd5b6d5a2319b075170ce35d78bf0c830027fd62e335683bc12458472b65cbcf21c1ac9358f4066d3531ca2c65da906fc04766bdb38c6dabcf",
+      "why": "duplicate keys"
+    },
+    {
+      "address": "rkstd1qqfzm5d8af0e8nyu2u60226d8e73hnual8q8svl5s2dnsscj6d6gyc4swf4",
+      "message": "I own this address.",
+      "signature": "01020300000002531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe33703462779ad4aad39514614751a71085f2f10e1c7a593e4e030efb5b8721ce55b0b0362c0a046dacce86ddd0343c6d3c7c79c2208ba0d9c9cf24a6d046d21d21f90f70100000000ca7f70fb7ab91284320f81bc7d2d4f701b5a1a7be0c138bc4a737c81740d550e3dadc8f179acbb77bec52eb1526deddf6dcfbd885ee909e857b9a049b34112dd",
+      "why": "fewer signatures than the threshold"
+    },
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "message": "I own this address.",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000001a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e13bd7886c3432b40040d99f96ae27ba7d24daaba8e6008e654301f9d1f8399228",
+      "why": "key index out of range"
+    },
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "message": "I own this address.",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000e3ae40b4881a03648e93ac1c4f2738719dc1597d8d43edaac40021188cd1ec9938bd031c0f6df2fe3568851c99be8734f83188b912bd8693490d4cf0fd9bb7e2",
+      "why": "signed for testnet"
+    },
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "message": "I own this address",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e13bd7886c3432b40040d99f96ae27ba7d24daaba8e6008e654301f9d1f8399228",
+      "why": "message changed"
+    },
+    {
+      "address": "rkstd1qzksfjfn93vl7jjz4f0lr6edta8hvj9df52mv6q7z6vujulqrdja6g2ye62",
+      "message": "I own this address.",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e13bd7886c3432b40040d99f96ae27ba7d24daaba8e6008e654301f9d1f8399228",
+      "why": "another address"
+    },
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "message": "I own this address.",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e13bd7886c3432b40040d99f96ae27ba7d24daaba8e6008e654301f9d1f8399229",
+      "why": "a signature byte changed"
+    },
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "message": "I own this address.",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e13bd7886c3432b40040d99f96ae27ba7d24daaba8e6008e654301f9d1f839922800",
+      "why": "a trailing byte"
+    },
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "message": "I own this address.",
+      "signature": "020101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e13bd7886c3432b40040d99f96ae27ba7d24daaba8e6008e654301f9d1f8399228",
+      "why": "version 2"
+    },
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "message": "",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e13bd7886c3432b40040d99f96ae27ba7d24daaba8e6008e654301f9d1f8399228",
+      "why": "empty message"
+    },
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "message": "I own this address.",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e1c4287793cbcd4bffbf26606951d8458195d4313dc94811d67cd064bad7fcaf19",
+      "why": "high-S form of a valid signature"
+    }
+  ],
+  "magic": "4b535452",
+  "network": "regtest",
+  "note": "Test keys only. Signatures are deterministic (RFC 6979). Every 'invalid' case must fail verification on regtest.",
+  "spec": "docs/spec/signed-messages.md",
+  "tag": "KSTD/signed-message/v1",
+  "valid": [
+    {
+      "address": "rkstd1qrke97az3h2pfcyhcmnqfc960vq76zsspl3hhdhr0em4v9z7sp82wz2a4sa",
+      "digest": "55da7cd07d1011d8f65542a1e8052b5be1c36be0b3337b8c533cb4e9dc46a3fe",
+      "message": "I own this address.",
+      "secret_key": "0101010101010101010101010101010101010101010101010101010101010101",
+      "signature": "010101000000031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f0100000000a946ff57a4be2f9a97de2fa759922923eb1151b5ebb11ec9ba883afb8ae327e13bd7886c3432b40040d99f96ae27ba7d24daaba8e6008e654301f9d1f8399228"
+    },
+    {
+      "address": "rkstd1qzksfjfn93vl7jjz4f0lr6edta8hvj9df52mv6q7z6vujulqrdja6g2ye62",
+      "digest": "3b8e15342b53251124690fafeb879d8d4a6982f4265e8868ffbd47bd9d074d40",
+      "message": "Keystead ✓ 鍵 — line one\nline two",
+      "secret_key": "0202020202020202020202020202020202020202020202020202020202020202",
+      "signature": "010101000000024d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d07660100000000fcba50cba0dc3a07abbc6730230834e41bfc0c4bf3d2ca86718ff30589cace1f23351ec5e770beccf0aabac6b97c80e37f97112bccb7be1ed8289d57f0e3556d"
+    },
+    {
+      "address": "rkstd1qqfzm5d8af0e8nyu2u60226d8e73hnual8q8svl5s2dnsscj6d6gyc4swf4",
+      "digest": "a77ebc31fb092578eac3f4565e3b29cf97ab2c2889d874bf0598482929f64fe8",
+      "message": "We both agree.",
+      "secret_keys": [
+        "0303030303030303030303030303030303030303030303030303030303030303",
+        "0404040404040404040404040404040404040404040404040404040404040404",
+        "0505050505050505050505050505050505050505050505050505050505050505"
+      ],
+      "signature": "01020300000002531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe33703462779ad4aad39514614751a71085f2f10e1c7a593e4e030efb5b8721ce55b0b0362c0a046dacce86ddd0343c6d3c7c79c2208ba0d9c9cf24a6d046d21d21f90f7020000000031e319ad095234229d1616966c460bd562c5271066ae9d1e0da66ce0e06542d558579fe0a8f8b35bab59823d567bc36e01c2139f244cdc934abd30837dea619d014e1a88c10fb05bbb5c61dce8a1f33d0080d2653835d157a7e3d54db7bfe449830735219539a68fca4ede43cb76bcf96e73c1e15896dc6d1e2045f6bd4d705307",
+      "threshold": 2
+    }
+  ]
+}

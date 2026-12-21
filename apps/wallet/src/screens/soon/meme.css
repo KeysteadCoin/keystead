@@ -1,0 +1,665 @@
+/* Meme Markets (MemeMarkets.tsx). Laid out as wallet-prototype.dc.html;
+   colours from the app's tokens so light, dark and high contrast follow. */
+
+.meme {
+  max-width: 1040px;
+}
+
+.meme-risk {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.meme-risk strong {
+  color: inherit;
+}
+
+.meme .tabs {
+  align-self: flex-start;
+}
+
+/* Explore: search and stage filters on one row, then the sort. */
+.meme-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.meme-search {
+  flex: 1 1 320px;
+}
+
+.meme-search input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.meme-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 4px;
+  margin-top: -6px;
+  font-size: 0.8125rem;
+}
+
+.meme-sort > .muted:first-child {
+  margin-right: 4px;
+}
+
+.meme-sort-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.meme-sort-btn[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--card);
+}
+
+.meme-sort-why {
+  margin-left: 4px;
+}
+
+.meme-list,
+.meme-mine {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* A token in a list: tile, name, stage, progress. */
+.meme-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 400;
+  text-align: left;
+}
+
+.meme-row:hover {
+  border-color: var(--muted);
+}
+
+.meme-row-name,
+.meme-row-stage,
+.meme-row-prog,
+.meme-held-bal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.meme-row-stage {
+  align-items: flex-start;
+}
+
+.meme-held {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.meme-held-bal {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.meme-name {
+  font-weight: 700;
+}
+
+.meme-tick {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.meme-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.meme-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.meme-tile-large {
+  width: 54px;
+  height: 54px;
+  font-size: 1.25rem;
+}
+
+.meme-stage {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.meme-stage-batch {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.meme-stage-grad {
+  background: var(--kstd-bg);
+  color: var(--kstd-fg);
+}
+
+.meme-bar {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.meme-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ok);
+}
+
+.meme-lock-ok,
+.meme-lock-no {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.meme-lock-ok {
+  color: var(--ok);
+}
+
+.meme-lock-no {
+  color: var(--error);
+}
+
+/* Token page. */
+.meme-back {
+  align-self: flex-start;
+  font-size: 0.875rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.meme-detail,
+.meme-create {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .meme-detail,
+  .meme-create {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.meme-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meme-about {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meme-about > p {
+  margin: 0;
+}
+
+.meme-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meme-big-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.meme-preview-name {
+  font-size: 1.0625rem;
+}
+
+.meme-desc {
+  font-size: 0.875rem;
+}
+
+.meme-stage-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meme-prog-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: -4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.meme-facts,
+.meme-summary {
+  margin: 0;
+}
+
+.meme-facts > div,
+.meme-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 0.875rem;
+}
+
+.meme-facts > div:last-child {
+  border-bottom: none;
+}
+
+.meme-summary > div:first-child {
+  border-top: 1px solid var(--hair);
+}
+
+.meme-facts dt,
+.meme-summary dt {
+  color: var(--muted);
+}
+
+.meme-facts dd,
+.meme-summary dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.meme-note {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 400;
+}
+
+.meme-warn-text {
+  color: var(--warn-icon);
+}
+
+.meme-lock {
+  border: 1.5px solid var(--line);
+}
+
+.meme-lock-open {
+  border-color: var(--error);
+}
+
+.meme-lock p {
+  margin: 0;
+}
+
+.meme-lock-big {
+  margin: 4px 0 !important;
+  font-size: 1.25rem !important;
+}
+
+.meme-trade {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meme-trade > * {
+  margin: 0;
+}
+
+.meme-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meme-est {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.meme-slip {
+  align-items: center;
+}
+
+/* Create. */
+.meme-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meme-form > * {
+  margin: 0;
+}
+
+.meme-form .field {
+  margin: 0;
+}
+
+.meme-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meme-steps li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.meme-steps li[aria-current="step"] {
+  background: var(--text);
+  color: var(--card);
+}
+
+.meme-q {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+}
+
+.meme-h {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.meme-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+  gap: 8px;
+}
+
+.meme-kind {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+}
+
+.meme-kind[aria-pressed="true"] {
+  border: 2px solid var(--ok);
+  padding: 11px;
+  background: var(--kstd-bg);
+}
+
+.meme-kind-label {
+  font-weight: 700;
+}
+
+.meme-kind-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.meme-name-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.meme-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.meme-color {
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.meme-color[aria-pressed="true"] {
+  border: 3px solid var(--text);
+}
+
+.meme-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.meme-box > p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.meme-box > button {
+  align-self: flex-start;
+}
+
+.meme-box-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.meme-kip {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.meme-tick-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.meme-tick-row input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--ok);
+}
+
+.meme-small {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.meme-split {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.meme-lock-preview {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--kstd-bg);
+  color: var(--kstd-fg);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.meme-lock-preview-no {
+  background: var(--warn-bg);
+  color: var(--error);
+}
+
+.meme-adv {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.meme-adv > p {
+  margin: 0;
+}
+
+.meme-sub {
+  margin: -4px 0 0 32px;
+}
+
+.meme-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.meme-nav > button {
+  min-height: 52px;
+}
+
+.meme-nav > .primary {
+  flex: 1;
+}
+
+.meme-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meme-aside-label {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.meme-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--line);
+}
+
+.meme-preview > p {
+  margin: 0;
+}
+
+.meme-strong {
+  font-size: 0.875rem;
+}
+
+.meme-fair ul {
+  margin: 8px 0 0;
+}
+
+.meme-fair li {
+  margin: 4px 0;
+  font-size: 0.8125rem;
+}
+
+.meme-fair li::before {
+  content: "· ";
+}
+
+/* My tokens. */
+.meme-section {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.meme-none {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .meme-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .meme-row-stage,
+  .meme-row-prog {
+    grid-column: 2;
+  }
+}
+
+.meme-meta .mono {
+  font-size: inherit;
+}
+
+/* Field labels as the prototype's: plain, the size of the other questions. */
+.meme .field-label {
+  font-size: 0.875rem;
+  font-weight: 400;
+}

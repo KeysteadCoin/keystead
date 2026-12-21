@@ -1,0 +1,14 @@
+{
+  "name": "plain-flower-19a5",
+  "compatibility_date": "2026-11-01",
+  // Runs before every `wrangler deploy`: refuses to publish a download page
+  // whose commit, version or hashes don't match the release manifest
+  // (tools/site/release.py, tools/site/releases/testnet.json).
+  "build": {
+    "command": "python tools/site/release.py check"
+  },
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}

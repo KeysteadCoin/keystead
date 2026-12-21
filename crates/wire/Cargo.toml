@@ -1,0 +1,19 @@
+[package]
+name = "keystead-wire"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keystead P2P wire format, shared by the full node and the light client"
+
+[dependencies]
+keystead-common.workspace = true
+keystead-consensus.workspace = true
+thiserror.workspace = true
+# Signs and checks official-channel messages (`room`): the audited
+# Ed25519 library the relay and chat already use.
+ed25519-dalek.workspace = true
+
+[dev-dependencies]
+# Hostile-input tests for the wire format (any bytes, any command).
+proptest.workspace = true

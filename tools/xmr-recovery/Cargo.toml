@@ -1,0 +1,27 @@
+[package]
+name = "kstd-xmr-recover"
+description = "Get a Keystead wallet's Monero (XMR) without Keystead: the 12 or 24 words in, the 25-word Monero seed and the address out. Offline."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "kstd-xmr-recover"
+path = "src/main.rs"
+
+[dependencies]
+# Keystead's own XMR keys (ADR 0059's scheme) without its node client: no
+# network code anywhere in this tool's dependency tree ("net" is off).
+keystead-xmr = { path = "../../crates/xmr", default-features = false }
+bip39.workspace = true
+zeroize.workspace = true
+# Reads the words with the terminal's echo off, so they aren't shown or
+# kept in the scrollback. Doing this by hand is platform code with `unsafe`
+# on Windows, macOS and Linux; rpassword is the standard crate for it (its
+# own dependencies: libc, windows-sys and its author's rtoolbox).
+rpassword = "=7.5.4"
+
+[dev-dependencies]
+serde_json.workspace = true

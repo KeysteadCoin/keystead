@@ -1,0 +1,45 @@
+# Cloudflare Pages headers for updates.keysteadcoin.com (ADR 0100).
+# The manifest and announcements change in place, so they are never cached
+# for long; installers carry their version in their name and never change.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+
+/testnet/*.json
+  Cache-Control: no-cache
+  Content-Type: application/json; charset=utf-8
+
+# Mainnet's manifest and announcements (from 1.0.0), as testnet's.
+/mainnet/*.json
+  Cache-Control: no-cache
+  Content-Type: application/json; charset=utf-8
+
+/mainnet/*.exe
+  Cache-Control: public, max-age=86400
+
+/mainnet/*.deb
+  Cache-Control: public, max-age=86400
+  Content-Type: application/vnd.debian.binary-package
+
+/mainnet/SHA256SUMS
+  ! Cache-Control
+  Cache-Control: public, max-age=300
+
+/testnet/*.exe
+  Cache-Control: public, max-age=86400
+
+/testnet/*.deb
+  Cache-Control: public, max-age=86400
+  Content-Type: application/vnd.debian.binary-package
+
+# The command-line tools are replaced in place under fixed names (and
+# SHA256SUMS with them), so a long cache would serve old binaries against
+# new hashes.
+/testnet/binaries/*
+  ! Cache-Control
+  Cache-Control: public, max-age=300
+
+/testnet/SHA256SUMS
+  ! Cache-Control
+  Cache-Control: public, max-age=300

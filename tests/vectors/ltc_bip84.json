@@ -1,0 +1,67 @@
+{
+  "comment": "Litecoin BIP84 vectors from tests/vectors/ltc_bip84.py; the generator first reproduces BIP84's Bitcoin vectors.",
+  "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "mainnet": {
+    "hrp": "ltc",
+    "coin_type": 2,
+    "addresses": [
+      {
+        "path": "m/84'/2'/0'/0/0",
+        "pubkey": "02e49c9b9b5d0f127235dc26a0c252814c52fb333d651a946773f59d72c2da9904",
+        "address": "ltc1qjmxnz78nmc8nq77wuxh25n2es7rzm5c2rkk4wh"
+      },
+      {
+        "path": "m/84'/2'/0'/0/1",
+        "pubkey": "021c1750d4a5ad543967b30e9447e50da7a5873e8be133eb25f2ce0ea5638b9d17",
+        "address": "ltc1qwlezpr3890hcp6vva9twqh27mr6edadreqvhnn"
+      },
+      {
+        "path": "m/84'/2'/0'/1/0",
+        "pubkey": "029857513f0fe1dc125f219ffef22098e14c653c4bcb0a2aaeff47b3a252569f1a",
+        "address": "ltc1qyeljcy9v88jg8sqvnqh0m5q390xruc5r98q9yy"
+      }
+    ]
+  },
+  "testnet": {
+    "hrp": "tltc",
+    "coin_type": 1,
+    "addresses": [
+      {
+        "path": "m/84'/1'/0'/0/0",
+        "pubkey": "02e7ab2537b5d49e970309aae06e9e49f36ce1c9febbd44ec8e0d1cca0b4f9c319",
+        "address": "tltc1q6rz28mcfaxtmd6v789l9rrlrusdprr9pesrjxk"
+      },
+      {
+        "path": "m/84'/1'/0'/0/1",
+        "pubkey": "03eeed205a69022fed4a62a02457f3699b19c06bf74bf801acc6d9ae84bc16a9e1",
+        "address": "tltc1qd7spv5q28348xl4myc8zmh983w5jx32ctl5d4h"
+      },
+      {
+        "path": "m/84'/1'/0'/1/0",
+        "pubkey": "035d49eccd54d0099e43676277c7a6d4625d611da88a5df49bf9517a7791a777a5",
+        "address": "tltc1q9u62588spffmq4dzjxsr5l297znf3z6jdfgyhw"
+      }
+    ]
+  },
+  "regtest": {
+    "hrp": "rltc",
+    "coin_type": 1,
+    "addresses": [
+      {
+        "path": "m/84'/1'/0'/0/0",
+        "pubkey": "02e7ab2537b5d49e970309aae06e9e49f36ce1c9febbd44ec8e0d1cca0b4f9c319",
+        "address": "rltc1q6rz28mcfaxtmd6v789l9rrlrusdprr9puuzgkg"
+      },
+      {
+        "path": "m/84'/1'/0'/0/1",
+        "pubkey": "03eeed205a69022fed4a62a02457f3699b19c06bf74bf801acc6d9ae84bc16a9e1",
+        "address": "rltc1qd7spv5q28348xl4myc8zmh983w5jx32cwn4h9f"
+      },
+      {
+        "path": "m/84'/1'/0'/1/0",
+        "pubkey": "035d49eccd54d0099e43676277c7a6d4625d611da88a5df49bf9517a7791a777a5",
+        "address": "rltc1q9u62588spffmq4dzjxsr5l297znf3z6jg9f78s"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+[package]
+name = "keystead-pow-algos"
+publish = false
+description = "Proof-of-work hash functions for the four algorithms (multi-algo.md §3): scrypt, RandomX and KawPow, from audited or reference implementations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+links = "kstd_kawpow"
+
+[dependencies]
+# RandomX: builds and links tevador's reference C++ library (the one Monero
+# runs), pinned by Cargo.lock. We call its C API directly (src/lib.rs says
+# why). Never our own RandomX (engineering-rules.md, "never roll your own").
+randomx-rs = "1.6"
+# scrypt: RustCrypto's implementation, Litecoin's parameters.
+scrypt = { version = "0.11", default-features = false }
+thiserror.workspace = true
+
+[build-dependencies]
+# Compiles Ravencoin's KawPow reference C++ (vendor/, pinned and hashed).
+cc = "1"
+sha2.workspace = true
+
+[dev-dependencies]
+hex.workspace = true
+primitive-types.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[features]
+# Sanitizer runs only (tools/ci/sanitizers.sh): RandomX without its JIT,
+# whose run-time code sanitizers can't see. Never for release builds.
+no-jit = []

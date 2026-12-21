@@ -1,0 +1,34 @@
+{
+  "note": "Test keys and passwords only, with weak Argon2id settings so the check is fast; real files use the keystore's defaults. A real write draws its salt and nonce fresh from the operating system. 'file' is the whole encrypted helper node key file; loading it for 'network' with 'password' gives 'public_key'.",
+  "spec": "crates/wallet-core/src/service_key.rs (module docs: the encrypted file's layout); ADR 0109 #75, checklist 8.2",
+  "vectors": [
+    {
+      "file": "4b5354442d534b01076d61696e6e65744000000001000000010000002222222222222222222222222222222201333333333333333333333333333333333333333333333333fa3adad38eca47351fef587c60f1efced3815c2813de9c00c78a3e2c7600a0a9a972f8223c984af7ace84efa6bb32000",
+      "kdf": {
+        "iterations": 1,
+        "memory_kib": 64,
+        "parallelism": 1
+      },
+      "network": "mainnet",
+      "nonce": "333333333333333333333333333333333333333333333333",
+      "password": "correct horse battery",
+      "public_key": "034f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aa",
+      "salt": "22222222222222222222222222222222",
+      "secret_key": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "file": "4b5354442d534b0107746573746e65744000000001000000010000005555555555555555555555555555555501666666666666666666666666666666666666666666666666e63ae8ad58b6ec31437a71186ea5d79da3d15b4f7ab09b29a774e060b281fac23d9d66fcfb64db63d94c3a2098c438b8",
+      "kdf": {
+        "iterations": 1,
+        "memory_kib": 64,
+        "parallelism": 1
+      },
+      "network": "testnet",
+      "nonce": "666666666666666666666666666666666666666666666666",
+      "password": "correct horse battery",
+      "public_key": "032c0b7cf95324a07d05398b240174dc0c2be444d96b159aa6c7f7b1e668680991",
+      "salt": "55555555555555555555555555555555",
+      "secret_key": "4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  ]
+}

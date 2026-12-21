@@ -1,0 +1,39 @@
+[package]
+name = "keystead-consensus"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+keystead-common.workspace = true
+# The four algorithms' proof-of-work functions (multi-algo §3).
+keystead-pow-algos.workspace = true
+primitive-types.workspace = true
+# libsecp256k1 bindings: the same audited library Bitcoin Core uses.
+secp256k1 = { workspace = true, features = ["global-context"] }
+# SipHash-2-4 for block filters (BIP158 construction). Not our own crypto.
+siphasher.workspace = true
+# Keccak-256 for Monero merge-mining proofs (multi-algo §8.3, ADR 0071).
+sha3.workspace = true
+thiserror.workspace = true
+# BLS12-381 signatures for finality (finality.md §1, owner decision B1): the
+# audited library, so no pairing, hash-to-curve or subgroup code of our own.
+blst.workspace = true
+# The finality state's lists share their unchanged parts between states,
+# so the per-block clone is cheap at mainnet registry sizes (ADR 0109 #72
+# (2)). Ordered maps and a chunked list: iteration order, and so every
+# encoding and commitment, is exactly the BTreeMap's and Vec's.
+imbl.workspace = true
+
+[features]
+# Helpers that make finality keys and deposit signatures from fixed seeds,
+# for tests in this and other crates. Never in a release build.
+test-util = []
+
+[dev-dependencies]
+# This crate's own integration tests use the test helpers.
+keystead-consensus = { path = ".", features = ["test-util"] }
+hex.workspace = true
+proptest.workspace = true
+serde_json.workspace = true
