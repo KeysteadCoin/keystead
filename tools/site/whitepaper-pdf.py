@@ -22,7 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "site" / "whitepaper.html"
-OUT = ROOT / "site" / "assets" / "keystead-whitepaper.pdf"
+# A published PDF is never replaced in place (owner, 2026-12-24): pass a new,
+# dated file name, e.g. site/assets/keystead-whitepaper-2026-12-24.pdf.
+OUT = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "site/assets/keystead-whitepaper.pdf")
 
 CSS = """
 @page { size: Letter; margin: 0.75in 0.8in; }

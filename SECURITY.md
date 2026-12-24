@@ -63,7 +63,7 @@ If a bug is being actively exploited, we may move faster and publish less detail
 
 ## 5. Rewards
 
-Paid in **KSTD**. Amounts are set by severity and actual impact, not by the effort it took. Rewards are paid from the **dev fund**. The founder may choose to add their own mined KSTD to pay some of them sooner, but doesn't promise to. These are the launch amounts: **they grow as the dev fund grows,** and this table is updated publicly when they do. Because they are in KSTD, their value rises with the coin's.
+Paid in **KSTD**. Amounts are set by severity and actual impact, not by the effort it took. Rewards are paid from the **dev fund**. The founder may choose to add their own mined KSTD to pay some of them sooner, but doesn't promise to. These are the launch amounts: **they grow as the dev fund grows,** and this table is updated publicly when they do. Rewards are a fixed amount of KSTD. We make no promise about what KSTD will be worth.
 
 | Severity | Examples | Mainnet (launch amounts) |
 |---|---|---|
