@@ -1,4 +1,4 @@
-"""Regenerate site/assets/keystead-whitepaper.pdf from site/whitepaper.html.
+"""Print the whitepaper PDF from the live site's whitepaper page.
 
 The site page is the source of truth; the PDF is its text in a plain,
 printable layout (white, no navigation). Run after every whitepaper edit,
@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "site" / "whitepaper.html"
 # A published PDF is never replaced in place (owner, 2026-12-24): pass a new,
 # dated file name, e.g. site/assets/keystead-whitepaper-2026-12-24.pdf.
-OUT = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "site/assets/keystead-whitepaper.pdf")
+_ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+OUT = ROOT / (_ARGS[0] if _ARGS else "site/assets/keystead-whitepaper.pdf")
 
 CSS = """
 @page { size: Letter; margin: 0.75in 0.8in; }
@@ -47,6 +48,9 @@ a { color: #222; text-decoration: none; }
 """
 
 
+LIVE = "https://keysteadcoin.com/whitepaper"
+
+
 def printable(page: str) -> str:
     """The page's <article>, without its inline (dark-theme) styling."""
     a = page.index(">", page.index("<article")) + 1
@@ -54,7 +58,7 @@ def printable(page: str) -> str:
     body = re.sub(r'\s+style="[^"]*"', "", body)
     body = re.sub(r'<a\b[^>]*href="#[^"]*"[^>]*>(.*?)</a>', r"\1", body, flags=re.S)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Keystead Whitepaper</title><style>{CSS}</style></head><body>
+<title>Keystead Whitepaper</title><base href="https://keysteadcoin.com/whitepaper"><style>{CSS}</style></head><body>
 <h1>Keystead Whitepaper</h1>
 <p class="sub"><em>Your keys, your ground.</em> Draft, October 2026</p>
 <p class="sub"><strong>SC1E Network:</strong> the first Self-Custody, One-Ecosystem Layer-1 currency.</p>
@@ -78,8 +82,25 @@ def browser() -> str:
     sys.exit("no Chromium browser found; set KEYSTEAD_BROWSER")
 
 
+def web_links_only(pdf: Path) -> None:
+    """Every link in the PDF must be a real https address: a relative link
+    printed from a local file becomes file:///C:/... (owner, 2026-12-24)."""
+    data = pdf.read_bytes()
+    bad = sorted(set(re.findall(rb"/URI\s*\(([^)]*)\)", data)) - {u for u in set(re.findall(rb"/URI\s*\(([^)]*)\)", data)) if u.startswith(b"https://")})
+    if bad:
+        sys.exit(f"the PDF has links that aren't https addresses: {bad}")
+
+
 def main() -> None:
-    page = SRC.read_text(encoding="utf-8")
+    # Printed from the live page by default (owner, 2026-12-24), so the PDF
+    # matches what people read; --local prints site/whitepaper.html instead.
+    if "--local" in sys.argv:
+        page = SRC.read_text(encoding="utf-8")
+    else:
+        import urllib.request
+        req = urllib.request.Request(LIVE, headers={"User-Agent": "keystead-whitepaper-pdf", "Cache-Control": "no-cache"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            page = r.read().decode("utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         html = Path(tmp) / "whitepaper-print.html"
         html.write_text(printable(page), encoding="utf-8")
@@ -99,6 +120,9 @@ def main() -> None:
         )
         if not pdf.exists() or pdf.stat().st_size == 0:
             sys.exit("the browser wrote no PDF")
+        web_links_only(pdf)
+        if OUT.exists():
+            sys.exit(f"{OUT.relative_to(ROOT)} exists: a published PDF is never replaced; use a new name")
         shutil.copyfile(pdf, OUT)
     print(f"wrote {OUT.relative_to(ROOT)}")
 
