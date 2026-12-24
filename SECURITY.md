@@ -24,7 +24,7 @@ Keystead holds people's money. If you find a way to break it, we want to hear fr
 | We confirm we received it | 3 days |
 | First assessment (is it real, how severe) | 10 days |
 | Fix released, or a plan with a date | Critical: as fast as possible · High: 30 days · Medium/Low: next regular release |
-| Reward paid | Within 14 days after the fix ships |
+| Reward paid | Reports received from 25 December 2026 (UTC): monthly, in the order confirmed (§5, "The yearly budget"). Earlier reports: within 14 days after the fix ships, or, if the fund is short, in instalments finishing within 90 days |
 | Public write-up (with your credit, if you want it) | After the fix has been out long enough for nodes and wallets to update |
 
 If a bug is being actively exploited, we may move faster and publish less detail at first.
@@ -63,7 +63,7 @@ If a bug is being actively exploited, we may move faster and publish less detail
 
 ## 5. Rewards
 
-Paid in **KSTD**. Amounts are set by severity and actual impact, not by the effort it took. Every reward comes from the **dev fund** (and, while it is small, the founder's own mined KSTD), so these are the launch amounts: **they grow as the dev fund grows,** and this table is updated publicly when they do. Because they are in KSTD, their value rises with the coin's.
+Paid in **KSTD**. Amounts are set by severity and actual impact, not by the effort it took. Rewards are paid from the **dev fund**. The founder may choose to add their own mined KSTD to pay some of them sooner, but doesn't promise to. These are the launch amounts: **they grow as the dev fund grows,** and this table is updated publicly when they do. Because they are in KSTD, their value rises with the coin's.
 
 | Severity | Examples | Mainnet (launch amounts) |
 |---|---|---|
@@ -74,7 +74,7 @@ Paid in **KSTD**. Amounts are set by severity and actual impact, not by the effo
 
 **Testnet bugs count.** Finding problems before mainnet is exactly the point. Valid testnet reports are recorded publicly when they're confirmed and paid at **half the mainnet amount, in mainnet KSTD**, after launch. No KSTD exists before then, so nothing can be paid sooner.
 
-**The yearly budget.** Rewards are paid from at most **a quarter of the dev fund's income** each year, about 2,300 KSTD in the first years (the fund earns about 9,200 KSTD a year from mining, plus fees). If a payout is larger than what's in the fund, it's paid in instalments from the fund's income as it arrives, finishing within 90 days, and the schedule is published. A reward is never cancelled for lack of funds; it only waits.
+**The yearly budget.** Rewards for reports received from 25 December 2026 (UTC) are paid monthly, in the order they are confirmed, from at most **a quarter of the dev fund's income**: about 2,300 KSTD a year in the first years (the fund earns about 9,200 KSTD a year from mining, plus fees). A reward that doesn't fit in one month's share carries over to the next month, ahead of rewards confirmed later. A reward is never cancelled for lack of funds; it only waits, and the schedule is published. Reports received before 25 December 2026 (UTC) are paid as promised when they were made: in instalments from the fund's income, finishing within 90 days, unless the reporter agrees to a longer schedule.
 
 **Where the money comes from:** the **dev fund multisig**, by the published dev-fund rules. **Every payout is published** with its transaction ID (reporter named only if they agree), so anyone can check it was paid.
 
